@@ -1,0 +1,30 @@
+{
+  "neighborhood_id": "cvrp_s7799_n20-50-100_x66667_cvrp100_15783#3",
+  "movable": [
+    53,
+    76,
+    46,
+    12,
+    4
+  ],
+  "fixed": [
+    [
+      56,
+      80,
+      23,
+      27
+    ],
+    []
+  ],
+  "capacity": 50.0,
+  "fixed_loads": [
+    26.0,
+    0.0
+  ],
+  "initial_affected_cost": 1.1925458564015292,
+  "unbiased_argmin_cost": 1.0259879774870362,
+  "biased_argmin_cost": 1.3425592926369783,
+  "enumerated_reference_cost": 1.0259879774870362,
+  "feasible_assignments": 32,
+  "selection": "largest bias-minus-zero regret counterexample on development; not representative"
+}

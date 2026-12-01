@@ -1,0 +1,26 @@
+{
+  "runs": [
+    {
+      "n": 20,
+      "seconds": 0.17776240000966936,
+      "attempts": 11,
+      "improvement": 0.8737329662721587
+    },
+    {
+      "n": 50,
+      "seconds": 0.1624123000074178,
+      "attempts": 7,
+      "improvement": 0.2033812964095585
+    },
+    {
+      "n": 100,
+      "seconds": 0.39807789999758825,
+      "attempts": 12,
+      "improvement": 1.1121952596722444
+    }
+  ],
+  "projection_96_graph_2_arms_5_seeds_s": 236.24083200469613,
+  "reference_projection_s": 288,
+  "inference_projection_s": 115.19999999999999,
+  "note": "Upper round cap 3; runtime varies with alpha, routes and hardware load."
+}

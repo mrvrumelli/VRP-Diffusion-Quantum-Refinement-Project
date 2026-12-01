@@ -1,0 +1,74 @@
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{A. Can membership predictions influence a local assignment energy?}
+The unary-affinity and pairwise preference terms provide an explicit
+translation from fixed membership scores to QUBO coefficients. The
+capacity bound establishes feasible ground-state assignments under the
+stated integral-data assumptions. On selected development assignments,
+graph-weighted rank agreement increases, with a positive correlation
+interval. The accompanying prior controls leave the additional information
+beyond geometry or shuffling unresolved. This local insight is therefore
+about the tested coefficient mapping and selected cases; it does not
+establish a general benefit for every learned prior.
+
+\paragraph{B. How does alignment reach the returned route?}
+Energy ranking, energy argmin, reconstructed route order and accepted
+incumbent are different stages. Argmin regret changes in only 14 of the
+96 development neighborhoods, although correlations can change more
+widely. Independent insertion and pairwise grouping terms approximate
+joint moves without directly representing their NN/2-opt ordering.
+Repair can alter a sampled assignment, and true-cost reranking can
+recover candidates ranked below the energy minimum. Constant energy
+shifts cannot supply a routing benefit. These observations explain why
+correlation and top-four retrieval should be interpreted alongside
+regret and stage-specific costs. Conditional repair/rescoring gains use
+different eligible subsets and cannot be added into causal shares.
+
+The fresh primary interval leaves transfer to final routing cost
+unresolved under the frozen protocol. Five refinement seeds quantify
+sampler variability within graph, not uncertainty across independently
+trained models. Development alpha selection, the short full-loop cap
+and a partly prior-dependent proposal pool further delimit the result.
+Secondary contrasts remain exploratory without multiplicity correction.
+An interval containing zero supplies neither equivalence nor a claim
+about all diffusion-assisted routing systems.
+
+\paragraph{C. What do the classical references teach us?}
+Exact local enumeration identifies the best assignment under the chosen
+reconstruction, so it separates the representation from the sampler.
+LS, SA and uniform controls calibrate the module's operational search
+and postprocessing. Direct PyVRP establishes full-instance quality and
+compute context; its lower observed cost and time in the fresh table
+show the practical distance between this proof-of-concept module and a
+mature solver. These references make the formulation's behavior
+interpretable without assigning identical purposes or budgets to every
+method. The historical quantum tables likewise retain the stronger
+observed classical references on their own panels.
+
+Timing conclusions concern recorded operating points: neural totals
+exclude loading and training, some local build times are missing, and
+sampling-only clocks differ from reconstruction-inclusive search clocks.
+Reference generation partly overlapped development execution. There is
+no isolated-machine utilization trace or complete training amortization.
+The uniform fresh panel also leaves spatial OOD regimes, larger CVRPLIB
+instances and other vehicle constraints for later evaluation.
+
+\paragraph{D. What should bounded quantum-compatible optimization test next?}
+Slack bits, dense couplings and coefficient dynamic range determine the
+logical subproblem presented to a backend. The historical 16-qubit cutoff
+and depth-one statevectors expose these constraints; they do not model
+a device's connectivity, noise or finite-shot expectation cost. Compact
+or slack-free feasibility encodings and constraint-preserving
+mixers~\cite{hadfield2019alternating} are testable future alternatives.
+They would need an explicit capacity-feasibility analysis and separate
+resource accounting before a physical-device comparison.
+
+Another future direction is to learn quadratic coefficients against the
+cost produced by the actual reconstruction procedure, while preserving
+an independently verified feasibility interface. Learned surrogate
+formulations already have relevant precedents~\cite{xue2026formulate,okada2026charging}.
+No reconstruction-aligned learned replacement, calibrated variant or
+feasible-state mixer is implemented or evaluated here. Each requires a
+new versioned method, development data, frozen selection and untouched
+test panel. Hardware restrictions motivate bounded experiments with
+classical references; they do not predict future quantum competitiveness.

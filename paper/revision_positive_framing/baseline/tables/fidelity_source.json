@@ -1,0 +1,57 @@
+[
+  {
+    "metric": "rho",
+    "zero_graph_mean": 0.3666171259910274,
+    "bias_graph_mean": 0.4096721778053934,
+    "difference": 0.04305505181436597,
+    "ci95": [
+      0.021944438934727535,
+      0.06823872691993434
+    ],
+    "graphs": 24
+  },
+  {
+    "metric": "tau_b",
+    "zero_graph_mean": 0.2899825870474272,
+    "bias_graph_mean": 0.3167876058406037,
+    "difference": 0.026805018793176563,
+    "ci95": [
+      0.010048512123806932,
+      0.04563394297670745
+    ],
+    "graphs": 24
+  },
+  {
+    "metric": "regret_at_argmin",
+    "zero_graph_mean": 0.0670826558241223,
+    "bias_graph_mean": 0.053388379659091934,
+    "difference": -0.013694276165030364,
+    "ci95": [
+      -0.032196874940931305,
+      0.0021461860737352306
+    ],
+    "graphs": 24
+  },
+  {
+    "metric": "exact_hit",
+    "zero_graph_mean": 0.46875,
+    "bias_graph_mean": 0.53125,
+    "difference": 0.0625,
+    "ci95": [
+      0.0,
+      0.13541666666666666
+    ],
+    "graphs": 24
+  },
+  {
+    "metric": "top4_contains_true_optimum",
+    "zero_graph_mean": 0.75,
+    "bias_graph_mean": 0.7916666666666666,
+    "difference": 0.041666666666666664,
+    "ci95": [
+      0.010416666666666664,
+      0.08333333333333331
+    ],
+    "graphs": 24
+  }
+]

@@ -1,0 +1,136 @@
+\section{Additional diagnostics and historical comparisons}
+\subsection{Calibration}
+\label{app:calibration}
+\begin{table}[H]
+\centering\small
+\caption{Actual diffusion prior on the 24-graph development subset, eight
+graphs per size. Metrics use off-diagonal unordered customer pairs,
+then equal graph weights. Labels are heuristic-reference route membership.
+ECE uses ten fixed-width probability bins; one cached prior per graph,
+not five independent prior samples.}
+\label{tab:calibration}\papertable{calibration}
+\end{table}
+\begin{figure}[tbp]
+\centering\includegraphics[width=.72\linewidth]{prior_reliability.pdf}
+\caption{Development reliability diagram for eight graphs per size.
+Within each displayed bin, predictions and heuristic-reference membership
+frequencies are weighted by the numbers of customer pairs. The ECE table
+instead averages graph-level ECE, so these plotting and summary weights
+are explicitly different. This is not calibration against a unique
+certified-optimum partition.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Fixed-subproblem solver diagnostics}
+\label{app:fixed}
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Development fixed-subproblem controls: 24 graphs, 96 exchanges,
+five solver seeds. Each classical restart count is kept separate.
+Reference hit means the retained cost reaches or beats the best
+enumerated reconstructed assignment; it is not a global optimality hit.
+Times are observed proposal elapsed measurements. For the timed SA/random
+controls, a 25\,ms sampling cap precedes reconstruction, whereas the timed
+classical cap includes reconstruction; these are not equal total budgets.}
+\label{tab:fixed}\papertable{fixed_solvers}
+\end{table}
+The fixed-count uniform control reaches or beats the local reference in
+64.79\% of retained outcomes, compared with 51.04\% for unbiased SA and
+55.00\% for biased SA. Five-start classical search reaches 90.21\%.
+These descriptive rates reinforce the need to account for reconstruction
+and repair; they do not provide a new confirmatory or equal-runtime ranking.
+Uniform fixed-count sampling draws eight bitstrings per setting and uses
+the shared capacity repair and route reconstruction. Timed uniform sampling can
+generate many more states but retains at most eight energy-ranked states.
+The observed counts are not equivalent to common full-objective
+evaluations: SA flip-energy updates, classical reconstructed-assignment
+cache evaluations and statevector expectation calls are different work.
+Unmeasured development random/timed build time is not imputed as zero.
+These diagnostics complement the full fresh time/quality comparison,
+rather than establishing exact runtime-matched superiority.
+
+\subsection{Archived QAOA and SQA}
+\label{app:quantum}
+\begin{table}[H]
+\centering\small
+\caption{Historical reserved-test results, recovered from original
+per-graph rows: 96 previously examined graphs, seed zero, alpha zero.
+Maximum reorder/exchange sizes are 4/6, with 10 proposals per selector and
+up to 30 rounds. QAOA uses depth one, four COBYLA starts, 1,024 terminal
+samples, 50 retained distinct low-energy states and a 16-qubit cutoff.
+Time is mean recorded refinement wall time, excluding neural inference
+and loading; skips count over-cutoff proposals. These are not fresh positive-alpha
+measurements.}
+\label{tab:archived-qaoa}\papertable{archived_qaoa}
+\end{table}
+The QAOA implementation simulates statevectors in NumPy, optimizes exact
+energy expectations and samples only after angle optimization. Objective
+construction, expectation optimization and decoding are classical costs;
+1,024 terminal samples do not measure the shot cost of physical
+expectation estimation. The random control shares its retained-state
+rule, reconstruction and qubit cutoff. Exact local solving combines
+Held--Karp reorder paths with exhaustive exchange assignments under the
+shared reconstruction rule. At these small limits, local exact classical
+solving is a necessary comparison, not an unattainable global oracle.
+
+\begin{table}[H]
+\centering\small
+\caption{Historical development exchange diagnostics: 430 frozen local
+problems from the 72-graph development archive, one solver seed, nominal
+0.25\,s solver budgets. Hit rates include failed runs; excess cost averages
+only runs with defined excess (SQA has 36 missing/failed cases).
+Measured elapsed time can exceed the requested budget. These historical
+SQA simulations use a path-integral Monte Carlo backend, not a QPU.}
+\label{tab:archived-sqa}\papertable{archived_sqa}
+\end{table}
+SQA uses coupled Trotter replicas with a decreasing transverse-field
+schedule and disabled coefficient bias. The archive's shared alpha 0.5
+option configures its separate biased-SA arm, not the SQA constructor. The new program does not repeat this secondary arm. Its archived
+failure count and conditional excess distinguish solver coverage from
+successful-run quality; an undefined excess is not a zero-cost solution.
+No speed ratio from these simulations is interpreted as hardware latency.
+
+\subsection{Historical larger-loop context}
+The older reserved panel has mean neural reference gap 19.2154\%, reduced
+to 9.6880\% by classical one-start refinement and 4.1370\% by the larger
+classical restarted configuration. The old spatial panel has baseline
+16.5270\% and larger-restarted gap 3.5436\%. These recovered archived
+measurements use different panels, references and limits from the fresh
+three-round exchange protocol. The larger configuration uses reorder size
+10, exchange size 16, up to 30 proposals per selector and up to 30 rounds.
+It is not legitimate to combine its gap with the smaller protocol's timing
+or to attribute its gains to a positive-alpha objective. The old final
+SA/QAOA configurations have alpha zero even when an unused CLI alpha
+default is nonzero.
+
+\subsection{Selected objective-to-route counterexample}
+\label{app:counterexample}
+\begin{figure}[tbp]
+\centering\includegraphics[width=.96\linewidth]{worked_exchange.pdf}
+\caption{Hand-selected development counterexample, not a representative
+success: graph \texttt{cvrp100\_15783}, neighborhood \texttt{\#3} from the
+frozen s7799 panel. Circled customers are movable; other plotted customers
+retain membership. The heatmap is fixed $P$, and the coefficient panel
+shows bias-only assignment increments, excluding penalty widening.
+The 32 feasible assignments are enumerated, with no solver seed. The
+biased argmin is reconstructed before strict incumbent acceptance; full
+customer IDs, assignments, costs and capacity are in the figure manifest.}
+\label{fig:worked}
+\end{figure}
+\begin{figure}[tbp]
+\centering\includegraphics[width=.96\linewidth]{energy_counterexample.pdf}
+\caption{Energy versus reconstructed two-route length for the same selected
+development counterexample as Fig.~\ref{fig:worked}; 32 feasible assignments
+per panel, no stochastic solver. Lower is better on both axes. Bias changes
+the energy ranking, while reconstructed costs depend on shared deterministic
+nearest-neighbor/2-opt ordering. Energies from differently biased objectives
+are not directly comparable routing improvements.}
+\label{fig:fidelity}
+\end{figure}
+For this selected case, the incumbent affected-route cost is 1.192546.
+The unbiased energy minimum reconstructs to 1.025988, the enumerated
+reference, whereas the biased minimum reconstructs to 1.342559.
+Strict incumbent retention rejects the biased candidate. This is an
+objective-to-route disagreement, not an annealer failing to find the
+energy minimum.
+

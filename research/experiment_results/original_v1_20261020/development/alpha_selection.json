@@ -1,0 +1,28 @@
+{
+  "selected_positive_alpha": 0.25,
+  "rule": "graph-weighted mean regret; ties smaller alpha",
+  "oracle_excluded": true,
+  "development_only": true,
+  "scores": [
+    {
+      "alpha": 0.25,
+      "graph_mean_argmin_regret": 0.05338837965909196
+    },
+    {
+      "alpha": 0.5,
+      "graph_mean_argmin_regret": 0.05588779671145725
+    },
+    {
+      "alpha": 1.0,
+      "graph_mean_argmin_regret": 0.0556560240384083
+    },
+    {
+      "alpha": 2.0,
+      "graph_mean_argmin_regret": 0.061423313741134244
+    },
+    {
+      "alpha": 4.0,
+      "graph_mean_argmin_regret": 0.07614158178975937
+    }
+  ]
+}

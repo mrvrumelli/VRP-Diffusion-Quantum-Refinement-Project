@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-10-20T14:08:36.394192+00:00",
+  "source_commit": "3c0cb684546ee5e048f6f7e273c556f31bf50c20",
+  "protocol_sha256": "be03693f2ea796363cfe474e5a505aa936a0ec5c44e0e9a158981eac16fc02c5",
+  "frozen_code_hash": "a6a5f15460819de684ac14f0bedb68faa9f1c5df6c5e130b58b004f9103dc1de",
+  "recovery_source_sha256": "3c718f95054a337f41e00f44eb0fed7f76f0a4f66a40781fc64232b0c18ec151",
+  "incident": "record_loop step raw_energy=NaN when no sample was repairable; json.dumps(allow_nan=False) raised ValueError after a graph row was written",
+  "fix": "logging only: nonfinite optional floats become JSON null",
+  "scientific_source_unchanged": true,
+  "complete_graphs_preserved": [
+    "fresh20261020_n20_0000",
+    "fresh20261020_n20_0001",
+    "fresh20261020_n20_0002"
+  ],
+  "partial_graphs_recomputed_with_identical_settings": [
+    "fresh20261020_n20_0003"
+  ],
+  "original_graph_rows_sha256": "2efe2aefb2c0284a631714158624e7c95ccf15b474593c0e6e1c43f2186de65f",
+  "original_steps_sha256": "8626db97d1bf134cd60c7b9855662c713a3796e45514d830c2f7e148f31b80f2",
+  "remaining_graphs": 93,
+  "no_training_generation_or_retuning": true
+}

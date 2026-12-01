@@ -1,0 +1,23 @@
+{
+  "wall_including_model_loading_warmup_s": 342.2316928000073,
+  "command": [
+    "C:\\Users\\Administrator\\Documents\\GitHub\\VRP-Diffusion-Quantum-Refinement-Project\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\Administrator\\Documents\\GitHub\\VRP-Diffusion-Quantum-Refinement-Project\\scripts\\solve_with_baseline.py",
+    "--examples",
+    "C:\\Users\\Administrator\\Documents\\GitHub\\VRP-Diffusion-Quantum-Refinement-Project\\research\\experiment_results\\original_v1_20261020\\rob_07\\dataset_manifest.json",
+    "--assignment",
+    "C:\\Users\\Administrator\\Documents\\GitHub\\VRP-Diffusion-Quantum-Refinement-Project\\outputs\\baseline_freeze_20261001\\frozen_assignment.json",
+    "--output",
+    "C:\\Users\\Administrator\\Documents\\GitHub\\VRP-Diffusion-Quantum-Refinement-Project\\research\\experiment_results\\original_v1_20261020\\rob_07\\initial",
+    "--starts",
+    "16",
+    "--steps",
+    "50",
+    "--seed",
+    "0",
+    "--warmup",
+    "2",
+    "--once"
+  ],
+  "per_instance_inference": "initial/*.json; synchronized prior_seconds and policy_seconds"
+}

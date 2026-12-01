@@ -1,0 +1,29 @@
+{
+  "existing_targeted_tests": {
+    "passed": 108,
+    "skipped": 1,
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_qubo_exchange.py tests/test_qubo_reorder.py tests/test_qubo_bias.py tests/test_quantum_acceptance.py tests/test_quantum_refinement.py tests/test_quantum_neighborhoods.py tests/test_quantum_annealing_solver.py -q --basetemp .test-tmp/cvrp_experiments_20261020",
+    "warning": "pytest cache write denied; test execution passed",
+    "skip_reason": "optional dimod dependency unavailable"
+  },
+  "mathematical_checks": {
+    "configurations": 36,
+    "passed": true,
+    "source": "mat_01/checks.json"
+  },
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "selector_smoke": "two strategies; matched sizes; feasible improving loops",
+  "pyvrp_index_conversion": "passed",
+  "reporting_tests": {
+    "passed": 5,
+    "command": ".venv/Scripts/python.exe -m pytest research/analysis/test_reporting.py -q -p no:cacheprovider",
+    "checks": [
+      "equal graph weighting despite 100 correlated repeats",
+      "deterministic stratified bootstrap",
+      "slack minimization versus full enumeration",
+      "flat prior changes only energy offset",
+      "missing energy becomes null without changing costs/routes"
+    ]
+  }
+}

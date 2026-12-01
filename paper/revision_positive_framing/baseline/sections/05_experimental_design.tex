@@ -1,0 +1,162 @@
+\section{Experimental design}
+\label{sec:design}
+\subsection{Evidence tiers and independent graph identities}
+Table~\ref{tab:panels} separates the development selection panel, the
+previously examined historical panels and the newly generated holdout.
+The old reserved panel cannot serve as untouched confirmation after its
+results have informed a manuscript. The new panel contains 32 independent
+graphs at each of $n=20,50,100$, with respective capacities $30,40,50$.
+Depot and customer coordinates are uniform in the unit square; demands
+are uniform integers from 1 through 9. A new seed stream generates base
+instances directly, rather than repartitioning old graphs.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Evidence panels. Graph counts refer to independent base identities,
+not neighborhoods or solver repeats. Historical references and graph sets
+are distinct from the fresh panel. No reference is a certified global optimum.}
+\label{tab:panels}
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+Panel & Graphs & Per-size counts & Role and fixed reference\\
+\midrule
+Archived training & 1,500 & 500/500/500 & Distinct input fingerprints;
+frozen training, with repeated labeled partitions\\
+Development archive & 72 & 24/24/24 & Prior selection history; instance labels\\
+New local-fidelity subset & 24 & 8/8/8 & 96 frozen exchanges; exact assignment
+enumeration under deterministic reconstruction\\
+Archived validation & 45 & 16/16/13 & Previously examined validation; instance labels\\
+Old reserved & 96 & 32/32/32 & Historical outcomes only; strengthened heuristic references\\
+Old spatial stress & 72 & 24/24/24 & Previously examined R/C/RC regimes;
+heuristic instance labels\\
+Fresh independent & 96 & 32/32/32 & Frozen primary contrast; best of two direct
+PyVRP runs per graph\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The positive alpha is selected on 24 development graphs, with four
+exchange neighborhoods per graph and at most eight movable customers.
+The declared grid is $\{0,0.25,0.5,1,2,4\}$ in probability mode. Among
+positive values, $0.25$ minimizes the graph-weighted mean regret of the
+feasible energy-minimum assignment; ties favor smaller alpha. Reference
+membership is used only for a labeled oracle diagnostic, never as a
+deployable prior or for alpha selection. Development effects are therefore
+exploratory and may be optimistic.
+
+At 13:54:04 UTC on 20 October 2026, the protocol, original-v1 scientific
+source hashes, checkpoints, comparison, seeds and output location were
+frozen before generation of fresh graphs. The master seed is 2026102017,
+with size/index child streams. All fresh coordinate/demand fingerprints
+are distinct from the 285 known prior evaluation graphs checked. This is
+evidence of independent generation, not an exhaustive content audit of
+every historical training file. Exact regeneration of the 96 input arrays
+and their hashes is verified in the final validation record.
+
+For each fresh graph, the reference $C_g^{\mathrm{ref}}$ is the lesser
+continuous Euclidean cost of feasible PyVRP runs requesting 1\,s with seed
+2112 and 3\,s with seed 2113. Internally PyVRP uses distances rounded after
+scaling by 1000; all routes are rescored continuously for this study.
+The same reference is used for every method on a graph. Including the
+direct competitor in this heuristic reference makes its reference gap
+small by construction; absolute route costs and observed elapsed times
+remain meaningful comparisons.
+
+\subsection{Frozen primary contrast and secondary arms}
+The primary comparison is guided SA with $\alpha=0.25$ minus guided SA
+with $\alpha=0$. Both use the same cached constructive routes and $P$,
+solver seeds $0,\ldots,4$, eight reads of 32 sweeps, at most six movable
+customers, two proposed neighborhoods per round, and a three-round cap.
+The bias and its mathematically necessary capacity-penalty widening are
+the only primary-arm changes. The short cap is part of the tested
+protocol, not convergence of a fully optimized practical solver.
+
+Four additional frozen arms are exploratory: the two SA bias settings
+with matched-random ranking, guided classical relocate/swap with five
+starts, and guided biased SA followed by a separate classical five-start
+polishing loop. Each polishing stage has its own stopping rule. There are
+six arms and five solver seeds, producing 2,880 final graph/seed/arm rows.
+The same reference and initialization do not imply that later adaptive
+neighborhoods are identical. Direct PyVRP is an independent full-CVRP
+competitor, not a local solver restricted to the neural incumbent.
+
+\subsection{Fixed-subproblem controls and effort accounting}
+For the 96 frozen development exchanges, all $2^m$ assignments are
+enumerated; capacities are checked directly and slack is minimized
+consistently. Only common feasible assignments enter rank and regret
+metrics. The local reconstructed reference is $C^*=\min_{y\in\F}C(\rho(y))$.
+This isolates the formulation from stochastic solver behavior.
+
+We then vary only the prior or the necessary penalty while retaining the
+extracted neighborhood, reconstruction and SA seeds. Controls are actual
+diffusion, flat $p=0.5$, shuffled upper-triangle scores with symmetric
+reassembly, geometry-ranked scores with the same marginal distribution,
+no bias, and an unbiased objective with the positive-bias capacity penalty.
+An oracle membership matrix from the heuristic reference is diagnostic
+only. Geometry ranking uses distance and no reference labels. Shuffling
+preserves the pair-score distribution but can change the distribution of
+route affinities; it is not a calibration-preserving null. A separate
+supervised non-diffusion checkpoint was not identified and is not evaluated.
+
+The fixed-read comparison uses eight SA reads and five seeds. Additional
+controls use a requested 25\,ms sampling clock, uniform random bitstrings,
+one/five-start classical local search, and timed classical restarts.
+At least one SA read is completed, so a time cap can be exceeded. Timed
+sampling retains at most eight low-energy states; uniform and SA engines
+can generate different counts. Classical timed search includes
+reconstruction in its clock, while SA reconstructs afterward. Some
+development random/timed rows lack separately measured QUBO construction
+time. Consequently these measurements are sampling-budget diagnostics,
+not claims of exactly matched total computation or objective-evaluation
+counts. Appendix~\ref{app:fixed} reports the observed scopes and counts.
+
+\subsection{Metrics and statistical units}
+The heuristic-reference gap is
+\begin{equation}
+g_g(\R)=100\frac{C(\R)-C_g^{\mathrm{ref}}}{C_g^{\mathrm{ref}}}.
+\end{equation}
+It is not an optimality gap. The primary effect is the graph-paired
+positive-minus-zero gap difference in \emph{percentage points}; we also
+report paired absolute cost differences. Solver repeats are averaged
+within graph first. A percentile bootstrap uses 10,000 graph resamples,
+seed 20261020, preserving size strata for the fresh primary comparison.
+There are 96 independent fresh graphs, not 480 independent observations.
+Per-size intervals use 32 graphs each. No equivalence margin is specified;
+an interval containing zero is inconclusive. Secondary intervals are
+exploratory without multiplicity correction or a new winning-method claim.
+
+Fidelity uses Spearman correlation with average ranks for ties and Kendall
+tau-b. Both have the same low-is-good direction for energy and cost.
+Constant vectors yield missing correlations, not zero; 12 of the 96
+subproblems have undefined correlations in both primary fidelity arms.
+Energy-argmin ties use energy rounded to ten decimal places and then
+lexicographic assignment order. Best/worst tie regret is also retained in
+the artifacts. Regret is $C(\rho(\widehat y_E))-C^*$ before incumbent
+retention. Top-four recall asks whether four energy-ranked feasible
+assignments contain any reconstructed reference minimizer. Development
+intervals average neighborhoods within graph before resampling.
+
+\subsection{Timing, recovery and available scope}
+Neural inference uses an NVIDIA GeForce RTX 3060 Ti; refinement is CPU
+code on Windows 11 with 12 reported logical processors. The recorded
+environment uses Python 3.12.10, PyTorch 2.11.0+cu128, NumPy 2.5.2, SciPy
+1.18.0 and PyVRP 0.14.0. Fresh total elapsed time includes synchronized
+prior inference, policy construction and the complete refinement call,
+including selection, QUBO building, sampling, reconstruction, repair and
+acceptance. Cached inference time is charged to each arm. Loading,
+warm-up, serialization and report generation are excluded. Aggregate
+subproblem time is not an isolated annealer clock. Pure model-loading
+latency and complete historical training/amortization cost were not
+isolated. Development controls overlapped part of reference generation;
+there is no dedicated-machine utilization trace. These are observed
+wall-time comparisons, not isolated hardware benchmarks.
+
+The initial writer stopped when an absent sampled energy was represented
+as NaN and rejected by strict JSON serialization. Original partial files
+were preserved; a logging-only recovery wrote absent energies as null,
+retained complete graphs and recomputed incomplete graphs with unchanged
+scientific source and settings. All 25 overlapping partial-arm costs and
+routes matched exactly. Canonical recovered rows, source hashes and the
+incident manifest identify the complete evaluation. No model or alpha
+was changed after observing fresh outcomes. New SQA/QAOA runs, a fresh
+OOD/CVRPLIB panel and training-seed replication remain unrun.

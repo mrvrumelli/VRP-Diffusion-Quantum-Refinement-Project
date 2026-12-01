@@ -1,0 +1,151 @@
+\section{Artifact record and reproducibility}
+\label{app:repro}
+The original-v1 scientific snapshot is repository commit
+\texttt{3c0cb684546ee5e048f6f7e273c556f31bf50c20}, with uncommitted
+experiment scripts identified by their separately frozen source hashes.
+The combined frozen content hash is
+\begin{center}\small
+\texttt{a6a5f15460819de684ac14f0bedb68faa9f1c5df6c5e130b58b004f9103dc1de}.
+\end{center}
+This content identity, rather than an assertion that the commit alone
+contains every experimental script, defines the run. The prior and policy
+checkpoint hashes match the archived freeze; no checkpoint was altered.
+
+\begin{small}
+\begin{longtable}{@{}p{.28\linewidth}p{.67\linewidth}@{}}
+\caption{Repository-relative evidence map. Long root directories are
+abbreviated in the text below. Public availability of private data or
+checkpoints is not asserted.}\label{tab:artifacts}\\
+\toprule Content & Artifact\\\midrule\endfirsthead
+\toprule Content & Artifact\\\midrule\endhead
+\bottomrule\endfoot
+Frozen design & \artifact{research/experiment_plan/protocol_frozen.json}
+and \artifact{protocol_frozen.md} in the same directory\\
+Algebra and source locations & \artifact{research/experiment_plan/mathematical_audit.md},
+\artifact{code_traceability.csv}, \artifact{coefficient_line_map.csv}\\
+Completed/partial coverage & \artifact{research/experiment_plan/experiment_registry.csv}
+and results-root \artifact{completion_manifest.json}\\
+Fresh independent identities & Results-root
+\artifact{rob_07/dataset_manifest.json}, \artifact{rob_07/examples/}\\
+Canonical fresh outcomes & Results-root
+\artifact{rob_07/recovered/graph_rows.jsonl} and
+\artifact{rob_07/recovered/loop_steps.jsonl}\\
+Logging recovery & Results-root
+\artifact{rob_07/resume_01/recovery_manifest.json}, original prefix,
+and \artifact{rob_07/recovered/finished.json}\\
+Frozen local inputs & Results-root
+\artifact{development/frozen_subproblems.json} and
+\artifact{development/enumerations.jsonl.gz}\\
+Prior/repair sample records & Results-root
+\artifact{selected_controls/rows.jsonl} and \artifact{selected_controls/samples.jsonl}\\
+Mathematical check outputs & Results-root
+\artifact{mat_01/checks.json}, \artifact{mat_01/reorder_proxy_rows.csv}\\
+Timing qualifications & \artifact{research/experiment_plan/timing_and_schema_notes.md}\\
+Paper figures/tables and checks & \artifact{paper/scripts/build_assets.py},
+\artifact{paper/asset_provenance.json}, \artifact{paper/evidence_map.md},
+\artifact{paper/claim_audit.md}\\
+\end{longtable}
+\end{small}
+Here ``results-root'' means
+\artifact{research/experiment_results/original_v1_20261020/}.
+The canonical recovered file contains all 2,880 graph/seed/arm rows.
+The shorter original \artifact{rob_07/graph_rows.jsonl} is deliberately
+preserved as a failed-writer prefix and must not be treated as the complete
+panel. Twenty-five recomputed overlapping arm outcomes agree exactly in
+cost and routes. Only serialization of missing energy changed to null;
+the original frozen scientific source remains unchanged.
+
+The mathematical and existing targeted refinement checks recorded 108
+passing repository tests and one optional-dependency skip. Five additional
+reporting/recovery tests passed. The final data audit independently
+recomputed feasibility and route costs for every fresh final row, verified
+all 96 input hashes and regenerated input arrays from their seed streams.
+The manuscript asset builder repeats the fresh cost/count checks and
+recomputes its primary point estimate before producing tables. These are
+validation checks, not additional experimental observations.
+
+To rebuild manuscript assets without rerunning solvers, execute
+\begin{quote}\ttfamily\small
+.venv/Scripts/python.exe paper/scripts/build\_assets.py
+\end{quote}
+The paper README gives the BibTeX/LaTeX build sequence, provenance checks
+and the author metadata still requiring confirmation. The registry marks
+solver/generalization coverage partial and the optional new formulation
+unrun. Source and local artifact paths support reproducibility within the
+provided repository; they are not a claim of a public code/data release.
+
+\subsection{Full evidence-panel inventory}
+\begin{table}[tbp]
+\centering\small
+\caption{Evidence panels. Graph counts refer to independent base identities,
+not neighborhoods or solver repeats. Historical references and graph sets
+are distinct from the fresh panel. No reference is a certified global optimum.}
+\label{tab:panels}
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+Panel & Graphs & Per-size counts & Role and fixed reference\\
+\midrule
+Archived training & 1,500 & 500/500/500 & Distinct input fingerprints;
+frozen training, with repeated labeled partitions\\
+Development archive & 72 & 24/24/24 & Prior selection history; instance labels\\
+New local-fidelity subset & 24 & 8/8/8 & 96 frozen exchanges; exact assignment
+enumeration under deterministic reconstruction\\
+Archived validation & 45 & 16/16/13 & Previously examined validation; instance labels\\
+Old reserved & 96 & 32/32/32 & Historical outcomes only; strengthened heuristic references\\
+Old spatial stress & 72 & 24/24/24 & Previously examined R/C/RC regimes;
+heuristic instance labels\\
+Fresh independent & 96 & 32/32/32 & Frozen primary contrast; best of two direct
+PyVRP runs per graph\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Protocol identities and implementation details}
+At 13:54:04 UTC on 20 October 2026, the protocol, original-v1 scientific
+source hashes, checkpoints, comparison, seeds and output location were
+frozen before generation of fresh graphs. The master seed is 2026102017,
+with size/index child streams. All fresh coordinate/demand fingerprints
+are distinct from the 285 known prior evaluation graphs checked. This is
+evidence of independent generation, not an exhaustive content audit of
+every historical training file. Exact regeneration of the 96 input arrays
+and their hashes is verified in the final validation record.
+
+
+The fixed-read comparison uses eight SA reads and five seeds. Additional
+controls use a requested 25\,ms sampling clock, uniform random bitstrings,
+one/five-start classical local search, and timed classical restarts.
+At least one SA read is completed, so a time cap can be exceeded. Timed
+sampling retains at most eight low-energy states; uniform and SA engines
+can generate different counts. Classical timed search includes
+reconstruction in its clock, while SA reconstructs afterward. Some
+development random/timed rows lack separately measured QUBO construction
+time. Consequently these measurements are sampling-budget diagnostics,
+not claims of exactly matched total computation or objective-evaluation
+counts. Appendix~\ref{app:fixed} reports the observed scopes and counts.
+
+
+Fidelity uses Spearman correlation with average ranks for ties and Kendall
+tau-b. Both have the same low-is-good direction for energy and cost.
+Constant vectors yield missing correlations, not zero; 12 of the 96
+subproblems have undefined correlations in both primary fidelity arms.
+Energy-argmin ties use energy rounded to ten decimal places and then
+lexicographic assignment order. Best/worst tie regret is also retained in
+the artifacts. Regret is $C(\rho(\widehat y_E))-C^*$ before incumbent
+retention. Top-four recall asks whether four energy-ranked feasible
+assignments contain any reconstructed reference minimizer. Development
+intervals average neighborhoods within graph before resampling.
+
+
+Neural inference uses an NVIDIA GeForce RTX 3060 Ti; refinement is CPU
+code on Windows 11 with 12 reported logical processors. The recorded
+environment uses Python 3.12.10, PyTorch 2.11.0+cu128, NumPy 2.5.2, SciPy
+1.18.0 and PyVRP 0.14.0. Fresh total elapsed time includes synchronized
+prior inference, policy construction and the complete refinement call,
+including selection, QUBO building, sampling, reconstruction, repair and
+acceptance. Cached inference time is charged to each arm. Loading,
+warm-up, serialization and report generation are excluded. Aggregate
+subproblem time is not an isolated annealer clock. Pure model-loading
+latency and complete historical training/amortization cost were not
+isolated. Development controls overlapped part of reference generation;
+there is no dedicated-machine utilization trace. These are observed
+wall-time comparisons, not isolated hardware benchmarks.
+

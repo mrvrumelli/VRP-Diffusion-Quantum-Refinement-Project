@@ -1,0 +1,72 @@
+\providecommand{\paperroot}{./}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{float}
+\graphicspath{{\paperroot figures/}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\artifact}[1]{\path{#1}}
+\newcommand{\papertable}[1]{\input{\paperroot tables/#1.tex}}
+\newtheorem{proposition}{Proposition}
+\title{Diffusion-Conditioned QUBO Refinement for Capacitated Vehicle Routing:\\
+Formulation and Benchmark Evaluation}
+\author{Merve \and Hassan \and Mustafa Mert}
+\date{20 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Learned route-membership predictions provide structural information for
+local customer reassignment in capacitated vehicle routing. We formulate
+a diffusion-conditioned two-route exchange QUBO that converts a fixed
+same-route probability matrix into unary route-affinity and pairwise
+co-assignment coefficients. Conventional assignment and capacity-slack
+bits are optimized, with an explicit penalty bound that prioritizes
+capacity-feasible ground states under stated integrality assumptions.
+A solver-independent interface separates sampling, feasibility repair,
+deterministic route reconstruction and strict true-cost acceptance.
+Evaluation combines exhaustive local-assignment analysis, prior and
+classical reference controls, an independent graph-paired test, and
+separate historical simulated QAOA and quantum-annealing diagnostics.
+On 96 frozen development neighborhoods from 24 graphs, the selected bias
+raises graph-weighted Spearman correlation from 0.367 to 0.410, a paired
+increase of 0.043 with a 95\% graph-bootstrap interval of $[0.022,0.068]$;
+this is an exploratory, post-selection finding. On 96 fresh independent
+graphs with five SA seeds averaged within graph, the primary
+heuristic-reference gap difference is $-0.131$ percentage points,
+interval $[-0.321,0.032]$, leaving the final-cost effect unresolved;
+the quantum diagnostics remain historical simulations under restricted
+logical resources. The formulation and benchmark framework connect learned
+structural information to inspectable quadratic objectives and identify
+where route reconstruction and postprocessing affect its downstream value.
+\end{abstract}
+\noindent\textbf{Keywords:} capacitated vehicle routing; learned guidance;
+diffusion; QUBO; surrogate fidelity; local search; reproducibility.
+
+\input{\paperroot sections/01_introduction.tex}
+\input{\paperroot sections/02_related_work.tex}
+\input{\paperroot sections/03_problem_and_baseline.tex}
+\input{\paperroot sections/04_qubo_method.tex}
+\input{\paperroot sections/05_refinement_framework.tex}
+\input{\paperroot sections/05_experimental_design.tex}
+\input{\paperroot sections/06_results.tex}
+\input{\paperroot sections/07_discussion.tex}
+\input{\paperroot sections/08_conclusion.tex}
+\bibliographystyle{plainnat}
+\bibliography{\paperroot references}
+\appendix
+\input{\paperroot appendix/01_algebra_and_model.tex}
+\input{\paperroot appendix/02_secondary_results.tex}
+\input{\paperroot appendix/03_reproducibility.tex}
+\end{document}

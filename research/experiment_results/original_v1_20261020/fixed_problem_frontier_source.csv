@@ -1,0 +1,10 @@
+solver,prior_type,alpha,budget_type,runtime_total_s,kept_excess_cost
+classical_relocate_swap,none,0.0,fixed_restarts,0.057631710625749594,0.018937423887918175
+classical_relocate_swap,none,0.0,wall_including_reconstruction,0.048908430626094436,0.02288805207360575
+random,diffusion,0.0,fixed_reads,0.03048048375064051,0.04004943998333213
+random,diffusion,0.0,fixed_solver_time,0.07076717708508416,0.04516413542866364
+sa,diffusion,0.0,fixed_reads,0.045453833751768494,0.04612414792097704
+sa,diffusion,0.0,fixed_solver_time,0.06668998416692679,0.04553178865629343
+sa,diffusion,0.25,fixed_reads,0.04654332395669674,0.044543691161539924
+sa,diffusion,0.25,fixed_solver_time,0.07572559104076694,0.04376252090715204
+sa,no_bias,0.0,fixed_solver_time,0.07593427312343314,0.04602581426341893

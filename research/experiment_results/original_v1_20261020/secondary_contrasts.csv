@@ -1,0 +1,13 @@
+left,right,metric,graphs,mean_difference,ci95_low,ci95_high,inference
+"('sa', 'diffusion_affinity_margin', 0.25)","('classical_5', 'diffusion_affinity_margin', 0.0)",final_true_cost,96,0.035447859322110475,0.014074900751287936,0.057730595757217264,exploratory
+"('sa', 'diffusion_affinity_margin', 0.25)","('classical_5', 'diffusion_affinity_margin', 0.0)",reference_gap_percent,96,0.505203074222374,0.25519205580114235,0.7663645512319163,exploratory
+"('sa', 'diffusion_affinity_margin', 0.25)","('classical_5', 'diffusion_affinity_margin', 0.0)",runtime_total_s,96,-0.2418628881239783,-0.2842138219936381,-0.203325214529882,exploratory
+"('sa_then_classical_5', 'diffusion_affinity_margin', 0.25)","('classical_5', 'diffusion_affinity_margin', 0.0)",final_true_cost,96,-0.016523768262175675,-0.03422543024007915,-0.0015209882796064914,exploratory
+"('sa_then_classical_5', 'diffusion_affinity_margin', 0.25)","('classical_5', 'diffusion_affinity_margin', 0.0)",reference_gap_percent,96,-0.11279591252436028,-0.28702052412798307,0.04635221041434033,exploratory
+"('sa_then_classical_5', 'diffusion_affinity_margin', 0.25)","('classical_5', 'diffusion_affinity_margin', 0.0)",runtime_total_s,96,0.024426290834162517,-0.004844418488987674,0.05499536151663959,exploratory
+"('sa', 'diffusion_affinity_margin', 0.0)","('sa', 'matched_random', 0.0)",final_true_cost,96,0.08377045956509677,0.03767862970244864,0.12919986800974081,exploratory
+"('sa', 'diffusion_affinity_margin', 0.0)","('sa', 'matched_random', 0.0)",reference_gap_percent,96,0.8124095825030614,0.3996925669967405,1.2248656821111914,exploratory
+"('sa', 'diffusion_affinity_margin', 0.0)","('sa', 'matched_random', 0.0)",runtime_total_s,96,-0.004927116251019495,-0.015555179411817345,0.005980985040952587,exploratory
+"('sa', 'diffusion_affinity_margin', 0.25)","('sa', 'matched_random', 0.25)",final_true_cost,96,0.07079489111694272,0.025649749459227045,0.11563277642136648,exploratory
+"('sa', 'diffusion_affinity_margin', 0.25)","('sa', 'matched_random', 0.25)",reference_gap_percent,96,0.6769065332887454,0.26639683029971745,1.0832526035852892,exploratory
+"('sa', 'diffusion_affinity_margin', 0.25)","('sa', 'matched_random', 0.25)",runtime_total_s,96,-0.0016819289590178459,-0.012624155465809929,0.00961477101958433,exploratory

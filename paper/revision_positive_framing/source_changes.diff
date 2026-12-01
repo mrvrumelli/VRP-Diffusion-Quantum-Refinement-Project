@@ -1,0 +1,1285 @@
+--- baseline/change_log_from_october_draft.md
++++ revised/change_log_from_october_draft.md
+@@ -46,3 +46,13 @@
+   and target venue need author confirmation.
+ 
+ No commit, submission, public posting or external communication was performed.
++
++## Subsequent editorial revision
++
++The current title is *Diffusion-Conditioned QUBO Refinement for Capacitated
++Vehicle Routing: Formulation and Benchmark Evaluation*. The pre-editorial v1
++paper is preserved in `revision_positive_framing/baseline/`. Its replacement
++contribution framing, new formation/distribution displays, graph-weighted headline,
++explicit solver interface and historical quantum scope are documented there.
++No scientific formula or existing result estimate changed. The QAOA table adds
++recorded historical wall time; all fresh comparisons remain the original v1.
+--- baseline/claim_audit.md
++++ revised/claim_audit.md
+@@ -39,5 +39,7 @@
+ 
+ Abstract, introduction and conclusion use the same inconclusive primary verdict.
+ There are three bounded contributions. No affiliation, full author name, grant,
+-funding or ethics declaration was invented. The principal reviewer objection,
+-practical classical dominance, is discussed in the main text.
++funding or ethics declaration was invented. The main text presents the practical classical benchmark comparison once
++clearly, alongside the mechanism analysis and limits of the independent test.
++The editorial revision preserves those outcomes and foregrounds the coefficient
++mapping, representation-to-objective analysis and benchmark framework.
+--- baseline/evidence_map.md
++++ revised/evidence_map.md
+@@ -18,35 +18,43 @@
+ | C07 | 4 | Flat probability bias is constant sm/2 and does not widen its span | `quantum/qubo_bias.py`; `research/analysis/test_reporting.py` | ER/selected_controls/rows.jsonl | Flat p=.5 | Constant energy offset | 96 neighborhoods × five seeds | alpha .25 | VERIFIED | Confidence-mode flat bias is zero |
+ | C08 | 4, appendix A | Reorder uses k² bits and has exact path cost on valid unbiased permutations | `quantum/qubo_reorder.py`; `local_search/baselines.py` | ER/mat_01/checks.json | k=3 exhaustive check | Path length | 512 bitstrings per toy setting | Both bias modes | VERIFIED | No universal custom-penalty theorem |
+ | C09 | Appendix A | Perfect same-route oracle has no ordering bias variation across 24 orders despite path costs 3.309508–4.702943 | `research/analysis/supplemental.py` | ER/mat_01/reorder_proxy_rows.csv and diagnostic JSON | Four-customer illustrative instance | Route length | 24 permutations | Deterministic | VERIFIED | Toy counterexample, not representative performance |
+-| C10 | 5 | Development selection uses 24 graphs, four neighborhoods per graph and positive alpha selected from .25/.5/1/2/4 | `run_experiments.py:development` | ER/development/config.json, alpha_selection.json, frozen_subproblems.json | Eight graphs per size; probability mode | Graph-mean energy-argmin regret | 24 graphs / 96 neighborhoods | Lexicographic alpha tie rule | VERIFIED | Development effects are selected and exploratory |
+-| C11 | 5 | Freeze predates all 96 newly generated input graphs | `run_followup.py:freeze`, `fresh` | EP/protocol_frozen.json; ER/rob_07/dataset_manifest.json; ER/final_validation.json | Master seed 2026102017 | Time/hash/identity | 32 fresh graphs per size | Child seed by size/index | VERIFIED | 285 known evaluation fingerprints checked; not an exhaustive training-file overlap audit |
+-| C12 | 5 | Primary repeats are nested within graphs and bootstrap preserves size strata | `build_reports.py:primary_interval`, `fresh_results` | ER/primary_paired_graph_rows.csv; primary_confidence_intervals.csv | 10,000 draws | Paired cost and gap pp | 96 graphs / five seeds | Bootstrap 20261020 | VERIFIED | Not 480 independent experimental units |
+-| C13 | Abstract, 6.1 | Subproblem mean rho .374→.418; graph-weighted rho .367→.410; graph-paired change .043 with CI [.022,.068] | `build_reports.py:fidelity`; paper/scripts/build_assets.py:fidelity_tables | ER/fidelity_paired.csv; paper/tables/fidelity_source.json | alpha .25 vs 0 | Spearman correlation | 84 defined pairs / 96 total / 24 graphs | Development | VERIFIED | Twelve constant-vector cases excluded; different weights explicitly identified |
+-| C14 | 6.1 | Argmin regret .0671→.0534; graph-mean difference −.0137, CI [−.0322,.0021] | Same as C13 | Same raw pairs and enumerations | Exact feasible assignment ranking | Local cost regret | 96 neighborhoods / 24 graphs | Development | VERIFIED | CI crosses zero; exact reconstruction reference, not global optimum |
+-| C15 | 6.1 | Bias improves nine, worsens five and leaves 82 regrets unchanged; reference hits 45→51 | `build_reports.py:fidelity` | ER/fidelity_paired.csv | Same feasible candidate sets | Counts | 96 neighborhoods | alpha .25 vs 0 | VERIFIED | Energy ties use rounded-10-decimal key then assignment order |
+-| C16 | 6.1, figures 2–3 | Worked case is the largest development regret-worsening example | paper/scripts/build_assets.py:worked_case | ER/development/frozen_subproblems.json; graph cvrp100_15783#3; paper/figures/worked_case_manifest.json | Five movable customers, all 32 assignments feasible | Two-route length, bias-only coefficients | One deliberately selected example | Deterministic | VERIFIED | Not representative; exact original tie rule is enforced |
+-| C17 | 6.2 | All pooled fixed-read actual-minus-control cost intervals include zero | `build_reports.py:controls`; paper/scripts/build_assets.py:fidelity_tables | ER/selected_controls/rows.jsonl; prior_paired_contrasts.csv | Eight reads/32 sweeps, five seeds | Retained reconstructed cost | 96 neighborhoods / 24 graphs | alpha .25 | VERIFIED | Does not establish equivalence or diffusion-specific benefit |
+-| C18 | 6.2 | Actual minus geometry is −.000016, CI [−.004183,.004497] | Same as C17 | ER/prior_paired_contrasts.csv | Distribution-matched distance ranking | Local retained cost | 24 graphs | Development | VERIFIED | Geometry reuses score distribution, not labels |
+-| C19 | 6.2 | First-round factorial compares equal-count/m strata in a common frozen eligible pool | `run_experiments.py:development`, `build_reports.py:controls` | ER/development/factorial_selection.csv; factorial_first_round_rows.csv | Four-candidate archive subset | Retained cost change | 24 graphs, five seeds | Hash-ranked comparator | VERIFIED | Individual arm CIs do not prove selector superiority |
+-| C20 | 6.2 | Fresh guided-minus-random gap is +.812 pp at zero and +.677 pp at .25 | `build_reports.py:fresh_results` | Canonical fresh rows; ER/secondary_contrasts.csv | Same frozen pool construction/ranking factors | Gap pp | 96 graphs, five seeds | Exploratory secondary | VERIFIED | Adaptive trajectories diverge; no multiplicity adjustment |
+-| C21 | Abstract, 6.3, conclusion | Primary gap difference −.131230 pp, CI [−.320941,.032141], inconclusive | `build_reports.py:primary_interval`; independent paper asset recomputation | Canonical fresh rows; ER/primary_paired_graph_rows.csv | Guided SA .25 minus zero | Heuristic-reference gap pp | 96 independent graphs | Five solver seeds | VERIFIED | CI crossing zero is not equivalence |
+-| C22 | 6.3 | Primary absolute difference −.012539, CI [−.028508,.001307]; per-N intervals all cross zero | Same as C21 | ER/primary_confidence_intervals.csv | Same primary contrast | Absolute Euclidean cost | 32 per N, 96 pooled | Five solver seeds | VERIFIED | Mixed-size absolute and normalized outcomes are both reported |
+-| C23 | 6.3 | 38 graphs favor bias, 30 favor no bias, 28 are unchanged; standardized gap effect −.149 | Same as C21 | ER/primary_paired_graph_rows.csv and intervals | Repeats averaged within graph | Counts / paired standardized effect | 96 graphs | Tolerance 1e-9 | VERIFIED | Not counts of solver seeds |
+-| C24 | 6.3, table E | All 2,880 fresh final routes are feasible; mean costs, gaps and elapsed times reproduce canonical rows | paper/scripts/build_assets.py:main, main_tables | Canonical rows; ER/rob_07/direct_pyvrp.jsonl | Six arms × five seeds × 96 | Cost / percent / seconds | 96 graphs | Frozen protocol | VERIFIED | Neural timing excludes loading/warm-up; direct solver seeds fewer |
+-| C25 | 6.3 | Direct 3s PyVRP mean cost 10.806 at 3.042s versus biased guided SA 12.756 at 3.398s | Same as C24 | Same as C24; ER/timing_results.csv | Different full-pipeline methods | Observed mean quality/time | 96 graphs | Direct seed 2113 | VERIFIED | Means dominate at tested budgets; reference includes direct runs; not a dedicated-machine speed ratio |
+-| C26 | 6.3 | Biased SA versus LS5 gap +.505 pp; hybrid gap versus LS5 −.113 pp with CI crossing zero | `build_reports.py:fresh_results` | ER/secondary_contrasts.csv | Frozen secondary arms | Gap pp / seconds | 96 graphs, five seeds | Exploratory | VERIFIED | Hybrid absolute endpoint differs; report both rather than cherry-pick |
+-| C27 | 6.4 | Raw capacity/slack feasibility, repair failures and conditional rescoring gains are separate measured stages | `run_experiments.py:sample_diagnostic`, `build_reports.py:controls` | ER/selected_controls/rows.jsonl and samples.jsonl; repair_results.csv | Eight fixed reads | Sample percentages / conditional costs | 3,840 samples per arm / 24 graphs | Five seeds | VERIFIED | Conditional denominators differ; not additive causal effects |
+-| C28 | 6.4, table F | Assignment plus slack can exceed 16 logical bits; density and cutoff fractions are measured | `run_experiments.py:coefficients`; `research/analysis/supplemental.py` | ER/development/fidelity_results.csv; logical_resources.csv | m≤8, alpha .25 | Bits / density / percent | 32 neighborhoods per size | Original-v1 | VERIFIED | Hypothetical coverage; no new quantum run |
++| C10 | 6 | Development selection uses 24 graphs, four neighborhoods per graph and positive alpha selected from .25/.5/1/2/4 | `run_experiments.py:development` | ER/development/config.json, alpha_selection.json, frozen_subproblems.json | Eight graphs per size; probability mode | Graph-mean energy-argmin regret | 24 graphs / 96 neighborhoods | Lexicographic alpha tie rule | VERIFIED | Development effects are selected and exploratory |
++| C11 | 6 | Freeze predates all 96 newly generated input graphs | `run_followup.py:freeze`, `fresh` | EP/protocol_frozen.json; ER/rob_07/dataset_manifest.json; ER/final_validation.json | Master seed 2026102017 | Time/hash/identity | 32 fresh graphs per size | Child seed by size/index | VERIFIED | 285 known evaluation fingerprints checked; not an exhaustive training-file overlap audit |
++| C12 | 6 | Primary repeats are nested within graphs and bootstrap preserves size strata | `build_reports.py:primary_interval`, `fresh_results` | ER/primary_paired_graph_rows.csv; primary_confidence_intervals.csv | 10,000 draws | Paired cost and gap pp | 96 graphs / five seeds | Bootstrap 20261020 | VERIFIED | Not 480 independent experimental units |
++| C13 | Abstract, 7.1 | Subproblem mean rho .374→.418; graph-weighted rho .367→.410; graph-paired change .043 with CI [.022,.068] | `build_reports.py:fidelity`; paper/scripts/build_assets.py:fidelity_tables | ER/fidelity_paired.csv; paper/tables/fidelity_source.json | alpha .25 vs 0 | Spearman correlation | 84 defined pairs / 96 total / 24 graphs | Development | VERIFIED | Twelve constant-vector cases excluded; different weights explicitly identified |
++| C14 | 7.1 | Argmin regret .0671→.0534; graph-mean difference −.0137, CI [−.0322,.0021] | Same as C13 | Same raw pairs and enumerations | Exact feasible assignment ranking | Local cost regret | 96 neighborhoods / 24 graphs | Development | VERIFIED | CI crosses zero; exact reconstruction reference, not global optimum |
++| C15 | 7.1 | Bias improves nine, worsens five and leaves 82 regrets unchanged; reference hits 45→51 | `build_reports.py:fidelity` | ER/fidelity_paired.csv | Same feasible candidate sets | Counts | 96 neighborhoods | alpha .25 vs 0 | VERIFIED | Energy ties use rounded-10-decimal key then assignment order |
++| C16 | 7.1, figures 2–3 | Worked case is the largest development regret-worsening example | paper/scripts/build_assets.py:worked_case | ER/development/frozen_subproblems.json; graph cvrp100_15783#3; paper/figures/worked_case_manifest.json | Five movable customers, all 32 assignments feasible | Two-route length, bias-only coefficients | One deliberately selected example | Deterministic | VERIFIED | Not representative; exact original tie rule is enforced |
++| C17 | 7.2 | All pooled fixed-read actual-minus-control cost intervals include zero | `build_reports.py:controls`; paper/scripts/build_assets.py:fidelity_tables | ER/selected_controls/rows.jsonl; prior_paired_contrasts.csv | Eight reads/32 sweeps, five seeds | Retained reconstructed cost | 96 neighborhoods / 24 graphs | alpha .25 | VERIFIED | Does not establish equivalence or diffusion-specific benefit |
++| C18 | 7.2 | Actual minus geometry is −.000016, CI [−.004183,.004497] | Same as C17 | ER/prior_paired_contrasts.csv | Distribution-matched distance ranking | Local retained cost | 24 graphs | Development | VERIFIED | Geometry reuses score distribution, not labels |
++| C19 | 7.2 | First-round factorial compares equal-count/m strata in a common frozen eligible pool | `run_experiments.py:development`, `build_reports.py:controls` | ER/development/factorial_selection.csv; factorial_first_round_rows.csv | Four-candidate archive subset | Retained cost change | 24 graphs, five seeds | Hash-ranked comparator | VERIFIED | Individual arm CIs do not prove selector superiority |
++| C20 | 7.2 | Fresh guided-minus-random gap is +.812 pp at zero and +.677 pp at .25 | `build_reports.py:fresh_results` | Canonical fresh rows; ER/secondary_contrasts.csv | Same frozen pool construction/ranking factors | Gap pp | 96 graphs, five seeds | Exploratory secondary | VERIFIED | Adaptive trajectories diverge; no multiplicity adjustment |
++| C21 | Abstract, 7.3, conclusion | Primary gap difference −.131230 pp, CI [−.320941,.032141], inconclusive | `build_reports.py:primary_interval`; independent paper asset recomputation | Canonical fresh rows; ER/primary_paired_graph_rows.csv | Guided SA .25 minus zero | Heuristic-reference gap pp | 96 independent graphs | Five solver seeds | VERIFIED | CI crossing zero is not equivalence |
++| C22 | 7.3 | Primary absolute difference −.012539, CI [−.028508,.001307]; per-N intervals all cross zero | Same as C21 | ER/primary_confidence_intervals.csv | Same primary contrast | Absolute Euclidean cost | 32 per N, 96 pooled | Five solver seeds | VERIFIED | Mixed-size absolute and normalized outcomes are both reported |
++| C23 | 7.3 | 38 graphs favor bias, 30 favor no bias, 28 are unchanged; standardized gap effect −.149 | Same as C21 | ER/primary_paired_graph_rows.csv and intervals | Repeats averaged within graph | Counts / paired standardized effect | 96 graphs | Tolerance 1e-9 | VERIFIED | Not counts of solver seeds |
++| C24 | 7.3, table E | All 2,880 fresh final routes are feasible; mean costs, gaps and elapsed times reproduce canonical rows | paper/scripts/build_assets.py:main, main_tables | Canonical rows; ER/rob_07/direct_pyvrp.jsonl | Six arms × five seeds × 96 | Cost / percent / seconds | 96 graphs | Frozen protocol | VERIFIED | Neural timing excludes loading/warm-up; direct solver seeds fewer |
++| C25 | 7.3 | Direct 3s PyVRP mean cost 10.806 at 3.042s versus biased guided SA 12.756 at 3.398s | Same as C24 | Same as C24; ER/timing_results.csv | Different full-pipeline methods | Observed mean quality/time | 96 graphs | Direct seed 2113 | VERIFIED | Means dominate at tested budgets; reference includes direct runs; not a dedicated-machine speed ratio |
++| C26 | 7.3 | Biased SA versus LS5 gap +.505 pp; hybrid gap versus LS5 −.113 pp with CI crossing zero | `build_reports.py:fresh_results` | ER/secondary_contrasts.csv | Frozen secondary arms | Gap pp / seconds | 96 graphs, five seeds | Exploratory | VERIFIED | Hybrid absolute endpoint differs; report both rather than cherry-pick |
++| C27 | 7.4 | Raw capacity/slack feasibility, repair failures and conditional rescoring gains are separate measured stages | `run_experiments.py:sample_diagnostic`, `build_reports.py:controls` | ER/selected_controls/rows.jsonl and samples.jsonl; repair_results.csv | Eight fixed reads | Sample percentages / conditional costs | 3,840 samples per arm / 24 graphs | Five seeds | VERIFIED | Conditional denominators differ; not additive causal effects |
++| C28 | 7.4, table F | Assignment plus slack can exceed 16 logical bits; density and cutoff fractions are measured | `run_experiments.py:coefficients`; `research/analysis/supplemental.py` | ER/development/fidelity_results.csv; logical_resources.csv | m≤8, alpha .25 | Bits / density / percent | 32 neighborhoods per size | Original-v1 | VERIFIED | Hypothetical coverage; no new quantum run |
+ | C29 | Appendix B | Brier/ECE measure one cached prior against reference membership | `run_experiments.py:calibration` | ER/development/calibration.json; calibration_results.csv | Ten fixed bins | Mean score / prevalence / Brier / ECE | Eight graphs per N | One prior per graph | VERIFIED | Heuristic labels and graph/plot weights explicitly distinguished |
+-| C30 | 6.5, appendix B | Archived QAOA is alpha zero, depth one, exact statevector with ≤16-bit coverage | `quantum/qaoa_solver.py`; `scripts/run_refinement_loop.py` | `outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl`; original protocol | 1024 terminal samples, keep50, four optimizer starts | Historical gap / skips | 96 previously inspected graphs | Solver seed0 | VERIFIED | Not a new positive-alpha or QPU result |
+-| C31 | 6.5 | Archived QAOA-minus-random −.34 CI[−.76,.02]; minus local exact +.09 CI[−.18,.35] | Archived analysis script and final protocol | docs/evidence/phase6_20261001/final/analysis_reserved.json and raw final rows | Original small-neighborhood final protocol | Gap pp, archived rounded CIs | 96 graphs | Historical | VERIFIED | Neither interval resolves an advantage |
++| C30 | 7.5, appendix B | Archived QAOA is alpha zero, depth one, exact statevector with ≤16-bit coverage | `quantum/qaoa_solver.py`; `scripts/run_refinement_loop.py` | `outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl`; original protocol | 1024 terminal samples, keep50, four optimizer starts | Historical gap / skips | 96 previously inspected graphs | Solver seed0 | VERIFIED | Not a new positive-alpha or QPU result |
++| C31 | 7.5 | Archived QAOA-minus-random −.34 CI[−.76,.02]; minus local exact +.09 CI[−.18,.35] | Archived analysis script and final protocol | docs/evidence/phase6_20261001/final/analysis_reserved.json and raw final rows | Original small-neighborhood final protocol | Gap pp, archived rounded CIs | 96 graphs | Historical | VERIFIED | Neither interval resolves an advantage |
+ | C32 | Appendix B | Archived SQA has 36 failed/missing excess cases out of 430 exchanges | `quantum/annealing_solver.py`; original experiment script | outputs/phase6_20261001/experiment_development_sqa/rows.jsonl and summary | Nominal .25s solver cap | Hit / conditional excess / elapsed time | 430 subproblems from 72-graph archive | One solver seed | VERIFIED | Conditional excess excludes failures, hit rate includes them |
+ | C33 | Appendix B | Old gaps 19.2154→9.6880/4.1370 reserved and 16.5270→3.5436 OOD are historical | Original refinement scripts | ER/aud_00/historical_recomputed.csv and linked archived rows | Larger 10/16/30 classical configuration differs from new protocol | Heuristic-reference gap percent | 96 old reserved / 72 old OOD | Historical seed0 | VERIFIED | Do not pair these costs with fresh short-loop timings |
+ | C34 | Appendix A | Training pools have 500 unique base fingerprints each and 500/536/1268 partitions | paper/scripts/build_assets.py:training_inventory | data/processed/s7799_audit_policy_v1_n20/n50/n100; paper/tables/training_pool_inventory.csv | Archived frozen training inputs | Graph/partition counts | 1500 distinct size-specific bases | No new training | VERIFIED | Repeated partitions are correlated, not new instances |
+-| C35 | 5, appendix C | Logging-only recovery preserves original source and matches 25 overlapping outcomes exactly | research/analysis/resume_and_report.py | ER/rob_07/resume_01/recovery_manifest.json; recovered/finished.json | NaN missing energy→null | Hash / cost / routes | 25 overlapping arm rows | No parameter changes | VERIFIED | Original incomplete prefix is not canonical |
++| C35 | 6, appendix C | Logging-only recovery preserves original source and matches 25 overlapping outcomes exactly | research/analysis/resume_and_report.py | ER/rob_07/resume_01/recovery_manifest.json; recovered/finished.json | NaN missing energy→null | Hash / cost / routes | 25 overlapping arm rows | No parameter changes | VERIFIED | Original incomplete prefix is not canonical |
+ | C36 | Discussion, conclusion | No reliable final-cost bias benefit; no broad superiority, public release or quantum advantage claimed | Sections 6–8 and claim audit | Primary/control records and explicit NOT_RUN inventory | Tested protocol only | Scope statement | As above | original-v1 | VERIFIED | Inconclusive results do not prove universal failure |
+ 
+ The manuscript's mathematical proposition is conditional on the stated integral
+ capacity assumptions. Its graph bootstrap is an experimental uncertainty estimate,
+ not a theorem about arbitrary CVRP distributions. Bibliographic mechanisms are
+ separately traceable in `related_work_matrix.md` and `reference_verification.md`.
++
++Editorial additions (same v1 evidence; no solver runs):
++
++| Claim ID | Section | Exact statement | Code | Raw artifact / graph IDs | Configuration | Metric | N | Version | Status | Caveat |
++|---|---|---|---|---|---|---|---|---|---|---|
++| C37 | 5, 8 | Quantum compatibility is a formulation/interface property; historical simulations do not measure device performance | `paper/sections/05_refinement_framework.tex`; source QAOA/SQA constructors | Historical reserved/development rows and scripts | Alpha-zero simulated backends; exact expectation QAOA | Logical resource / evaluation semantics | Distinct historical panels | v1 | VERIFIED | No device, embedding, noise or future performance inference |
++| C38 | 4, 7 | Formation example selected lexicographically with m>=4 and nonempty fixed sets; fidelity distribution averages within graph | `paper/scripts/revision_figures.py` | ER/development/frozen_subproblems.json; ER/fidelity_paired.csv; formation_manifest.json | Selected alpha .25; no new tuning | Coefficients, loads, local cost and paired graph deltas | One illustrative case / 24 development graphs | v1 records | VERIFIED | Illustration does not estimate representative gains; fidelity is post-selection |
++| C39 | 2, 8 | Learned routing surrogates and quadratic coefficient learning have precedents; reconstruction-aligned coefficients and feasible mixers are future variants here | `paper/references.bib`; revision novelty audit | Xue/Gao 2026; Okada et al. 2026; Hadfield et al. 2019 primary sources | Literature positioning | Mechanisms only | Not a new experimental result | Through manuscript date | VERIFIED | No priority, implementation or empirical claim for future v2 |
+--- baseline/figure_review.md
++++ revised/figure_review.md
+@@ -18,3 +18,14 @@
+ Manuscript captions specify panels, sample counts, solver repeats and important
+ denominator/timing limitations. Generated asset hashes are recorded in
+ `asset_provenance.json`; source checks are in `validation_report.json`.
++
++## Editorial revision inspection
++
++The revised pipeline, new formation example and new fidelity-distribution PNGs
++were opened and inspected. The formation figure uses two columns for readable
++coefficients and route IDs; full numeric arrays and identity are in its manifest.
++The distribution displays every graph mean and its aggregate CI, with zero lines.
++The pipeline separates fresh paths and dashed historical simulation paths.
++Unchanged six figure previews retain the initial review above; the original
++worked/counterexample figures remain available in the appendix. Nine figures
++are referenced in the revised manuscript. No compiled-page inspection is asserted.
+--- baseline/main.tex
++++ revised/main.tex
+@@ -20,34 +20,36 @@
+ \newcommand{\artifact}[1]{\path{#1}}
+ \newcommand{\papertable}[1]{\input{\paperroot tables/#1.tex}}
+ \newtheorem{proposition}{Proposition}
+-\title{A Controlled Study of Diffusion-Guided Local QUBO Optimization\\
+-for Capacitated Vehicle Routing}
++\title{Diffusion-Conditioned QUBO Refinement for Capacitated Vehicle Routing:\\
++Formulation and Benchmark Evaluation}
+ \author{Merve \and Hassan \and Mustafa Mert}
+ \date{20 October 2026}
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+-Predicted customer route membership can guide constructive vehicle routing,
+-but its value as a local optimization objective is less direct. We examine
+-a diffusion-conditioned two-route exchange QUBO whose binary variables
+-assign movable customers to routes; a fixed learned probability matrix
+-changes its linear and quadratic coefficients. Independent equation checks
+-and exhaustive assignment enumeration distinguish surrogate energy from
+-the cost of deterministically reconstructed feasible routes. On 96 frozen
+-development subproblems from 24 graphs, a selected positive bias increases
+-mean subproblem Spearman correlation from 0.374 to 0.418, but its change in
+-graph-averaged energy-minimum routing regret remains inconclusive. After
+-freezing the protocol, we generate 96 independent graphs with 20, 50, or
+-100 customers and compare biased and unbiased simulated annealing using
+-five solver seeds. The mean paired heuristic-reference gap difference is
+-$-0.131$ percentage points, with a 95\% graph-bootstrap interval of
+-$[-0.321,0.032]$. Development controls do not resolve an advantage over
+-geometry-derived or shuffled priors. Direct PyVRP achieves substantially
+-better routing quality with lower observed mean elapsed time than the
+-tested learned pipeline. These results establish neither reliable
+-final-cost improvement from the bias nor quantum advantage. They identify
+-surrogate fidelity, classical reconstruction, and computation accounting
+-as necessary parts of evaluating learned local QUBO guidance.
++Learned route-membership predictions provide structural information for
++local customer reassignment in capacitated vehicle routing. We formulate
++a diffusion-conditioned two-route exchange QUBO that converts a fixed
++same-route probability matrix into unary route-affinity and pairwise
++co-assignment coefficients. Conventional assignment and capacity-slack
++bits are optimized, with an explicit penalty bound that prioritizes
++capacity-feasible ground states under stated integrality assumptions.
++A solver-independent interface separates sampling, feasibility repair,
++deterministic route reconstruction and strict true-cost acceptance.
++Evaluation combines exhaustive local-assignment analysis, prior and
++classical reference controls, an independent graph-paired test, and
++separate historical simulated QAOA and quantum-annealing diagnostics.
++On 96 frozen development neighborhoods from 24 graphs, the selected bias
++raises graph-weighted Spearman correlation from 0.367 to 0.410, a paired
++increase of 0.043 with a 95\% graph-bootstrap interval of $[0.022,0.068]$;
++this is an exploratory, post-selection finding. On 96 fresh independent
++graphs with five SA seeds averaged within graph, the primary
++heuristic-reference gap difference is $-0.131$ percentage points,
++interval $[-0.321,0.032]$, leaving the final-cost effect unresolved;
++the quantum diagnostics remain historical simulations under restricted
++logical resources. The formulation and benchmark framework connect learned
++structural information to inspectable quadratic objectives and identify
++where route reconstruction and postprocessing affect its downstream value.
+ \end{abstract}
+ \noindent\textbf{Keywords:} capacitated vehicle routing; learned guidance;
+ diffusion; QUBO; surrogate fidelity; local search; reproducibility.
+@@ -56,6 +58,7 @@
+ \input{\paperroot sections/02_related_work.tex}
+ \input{\paperroot sections/03_problem_and_baseline.tex}
+ \input{\paperroot sections/04_qubo_method.tex}
++\input{\paperroot sections/05_refinement_framework.tex}
+ \input{\paperroot sections/05_experimental_design.tex}
+ \input{\paperroot sections/06_results.tex}
+ \input{\paperroot sections/07_discussion.tex}
+--- baseline/README.md
++++ revised/README.md
+@@ -1,8 +1,10 @@
+-# Controlled CVRP manuscript
++# Diffusion-conditioned QUBO manuscript
++
++**Title:** Diffusion-Conditioned QUBO Refinement for Capacitated Vehicle Routing: Formulation and Benchmark Evaluation.
+ 
+ Canonical source: **[main.tex](main.tex)**. The IDE entry `docs/article/main.tex`
+ includes it. The original October draft and README are preserved in `archive/`.
+-Eight modular sections, appendices, BibTeX, generated tables/vector figures and
++Nine modular sections, appendices, BibTeX, generated tables/vector figures and
+ claim/reviewer audits are included.
+ 
+ The primary contrast on 96 fresh graphs and five solver seeds is inconclusive:
+@@ -52,6 +54,16 @@
+ The `docs/article/` wrapper also compiles using the same command sequence while
+ it has access to the adjacent `paper/` directory.
+ 
++## Editorial revision
++
++`revision_positive_framing/` contains the preserved pre-edit baseline, source map,
++claim comparison, quantum/citation audits, narrative change summary and review
++checklist. The revised abstract uses graph-weighted fidelity consistently. New
++formation/distribution plots reuse frozen development records; no experiments
++were rerun. `scripts/revision_figures.py` regenerates these through the main builder.
++Run `.venv/Scripts/python.exe paper/scripts/check_revision.py` after the source
++checker for mathematical/table/input invariants and the original-versus-revised diff.
++
+ ## Scientific and author review
+ 
+ - `evidence_map.md`, `table_claims.md`: prose and table-row traceability.
+--- baseline/references.bib
++++ revised/references.bib
+@@ -94,3 +94,22 @@
+   year={2026}, doi={10.1007/s42484-026-00375-8},
+   url={https://arxiv.org/abs/2501.12652}
+ }
++@article{hadfield2019alternating,
++  author={Hadfield, Stuart and Wang, Zhihui and O'Gorman, Bryan and Rieffel, Eleanor G. and Venturelli, Davide and Biswas, Rupak},
++  title={From the Quantum Approximate Optimization Algorithm to a Quantum Alternating Operator Ansatz},
++  journal={Algorithms}, volume={12}, number={2}, pages={34}, year={2019},
++  doi={10.3390/a12020034}, url={https://arxiv.org/abs/1709.03489}
++}
++@article{okada2026charging,
++  author={Okada, Akihisa and Otaki, Keisuke and Yoshida, Hiroaki},
++  title={Joint optimization of electric vehicle routes and charging locations through learning charge constraints using {QUBO} solvers},
++  journal={Scientific Reports}, volume={16}, pages={25090}, year={2026},
++  doi={10.1038/s41598-026-55392-1}, url={https://www.nature.com/articles/s41598-026-55392-1}
++}
++@article{xue2026formulate,
++  author={Xue, Sen and Gao, Chuanhou},
++  title={Learn to Formulate: A Surrogate Model Framework for Generalized Assignment Problem with Routing Constraints},
++  journal={INFORMS Journal on Computing}, year={2026},
++  note={Articles in Advance; published online 19 May 2026},
++  doi={10.1287/ijoc.2024.0736}, url={https://pubsonline.informs.org/doi/10.1287/ijoc.2024.0736}
++}
+--- baseline/reference_verification.md
++++ revised/reference_verification.md
+@@ -28,3 +28,19 @@
+ the published metadata. This limitation does not justify claiming independently
+ reproduced hardware performance. No external paper's reported numerical solver
+ result is used as this project's experimental measurement.
++
++## Editorial revision verification
++
++The focused primary-source search was refreshed on 20 October 2026.
++The Springer HQTS publisher page was accessible in this follow-up and confirmed
++the existing author/title/year/DOI record; the earlier fetch limitation above
++describes the first audit. No metadata discrepancy changed an experimental claim.
++
++| Added key | Primary source | Verified scope |
++|---|---|---|
++| hadfield2019alternating | https://arxiv.org/abs/1709.03489 and publisher DOI record https://doi.org/10.3390/a12020034 | Six authors in listed order, Algorithms12(2):34,2019; constraint-preserving alternating operators; full publisher-page fetch unavailable |
++| okada2026charging | https://www.nature.com/articles/s41598-026-55392-1 | Okada/Otaki/Yoshida; Scientific Reports16:25090,2026; DOI and learned station-bit quadratic objective verified |
++| xue2026formulate | https://pubsonline.informs.org/doi/10.1287/ijoc.2024.0736 | Xue/Gao; 19 May2026 Articles in Advance, title and DOI; no guessed volume/pages; mechanism scoped to abstract |
++
++See `revision_positive_framing/novelty_and_citation_audit.md` for search scope and
++the consequences for formulation/novelty positioning.
+--- baseline/related_work_matrix.md
++++ revised/related_work_matrix.md
+@@ -3,8 +3,14 @@
+ Primary-source search performed 20 October 2026. The scope is a focused comparison,
+ not a systematic review or proof of novelty. No priority claim is made.
+ 
++The editorial revision adds direct routing-surrogate/QUBO-learning precedents and
++constraint-preserving operators below; their mechanisms delimit future-work claims.
++
+ | Work | Problem | Binary variable semantics | Learned structural input | Local/full optimization | Solver/hardware | Feasibility treatment | Overlap with verified contribution | Citation |
+ |---|---|---|---|---|---|---|---|---|
++| Xue/Gao (2026) | Generalized assignment with routing constraints | Reduced assignment surrogate; detailed encoding not inferred from abstract | Learned surrogate parameters | Routing-related surrogate optimization | Classical framework | Reconstructed constraints | Existing learned routing formulation; no general surrogate-learning priority | [Publisher](https://pubsonline.informs.org/doi/10.1287/ijoc.2024.0736) |
++| Okada/Otaki/Yoshida (2026) | EV routes and charging placement | Station bits in learned response; separate routing decisions | Bayesian learned quadratic response | Sequential station search with routing evaluator | Reported QA acquisition / classical solvers | Separate battery evaluation | Existing routing-related QUBO coefficient learning; present v1 uses fixed analytic affinity mapping | [Publisher](https://www.nature.com/articles/s41598-026-55392-1) |
++| Hadfield et al. (2019) | Constrained combinatorial optimization | Problem-specific binary encodings | No route-membership learning | Alternating-operator search | Quantum algorithm design | Mixers restricted to desired subspace | Future alternative to slack penalties, untested here | [Primary paper](https://arxiv.org/abs/1709.03489) |
+ | Wang et al., CMD (2026) | Vehicle routing | Membership matrix is predicted structure, not this paper's exchange decision vector | Denoised route co-membership and structural attention | Constructive neural routing | Neural inference | Routing decoder constructs solutions | Direct foundation for membership prediction and global/local construction; these ideas are attributed | [arXiv:2603.07568](https://arxiv.org/abs/2603.07568) |
+ | Sun and Yang, DIFUSCO (2023) | TSP, MIS | Binary combinatorial solution representations | Graph diffusion outputs | Full solution generation with decoding | Neural diffusion | Problem-specific decoding/postprocessing | Prior discrete graph-diffusion optimization; different variable and target semantics | [arXiv:2302.08224](https://arxiv.org/abs/2302.08224) |
+ | Kool et al. (2019) | Routing incl. CVRP | Sequential visits, no local QUBO | Attention node representations | Construction | Autoregressive neural policy | Feasible-action masks | Established attention construction foundation | [arXiv:1803.08475](https://arxiv.org/abs/1803.08475) |
+--- baseline/reviewer_risk_report.md
++++ revised/reviewer_risk_report.md
+@@ -2,7 +2,7 @@
+ 
+ | Criticism | Response/evidence | Addressed? | Remaining work |
+ |---|---|---|---|
+-| No reliable routing gain from bias | Fresh 96-graph cost/gap intervals cross zero | Addressed by negative-study framing, not solved algorithmically | Stronger claims need a new method/protocol and fresh evidence |
++| No reliable routing gain from bias | Fresh 96-graph cost/gap intervals cross zero | Addressed by explicit independent-test uncertainty; mechanism-centered framing does not establish a gain | Stronger claims need a new method/protocol and fresh evidence |
+ | Direct classical routing dominates | PyVRP cost10.806/time3.042s vs biased guided SA12.756/3.398s | Explicit main result | No practical competitiveness claim |
+ | Learned signal not isolated from geometry/regularization | Flat/shuffle/geometry/penalty controls; pooled CIs cross zero | Controls completed; no positive information claim | Supervised non-diffusion and calibrated variants unrun |
+ | Correlation improvement is selected development evidence | Alpha chosen on development regret; fresh primary inconclusive | Explicit distinction | Independent fidelity confirmation unrun |
+@@ -19,4 +19,4 @@
+ 
+ The bias remains inconclusive, controls unresolved and direct classical solving
+ stronger. The paper does not imply these objections have been algorithmically
+-eliminated. It is a controlled-study draft for author review.
++eliminated. It is a formulation-and-benchmark manuscript for author review.
+--- baseline/table_claims.md
++++ revised/table_claims.md
+@@ -67,12 +67,12 @@
+ | T061 | appendix / historical SQA: `archived_sqa` | `Timed classical LS & 93.26 & 0.126 & 0.272 & 0` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/experiment_development_sqa/rows.jsonl | 430 exchange subproblems from 72 archived graphs, 1 seed | Hit (%), excess (%), seconds, failures; SQA excess conditional on 394 successes, 36 failures excluded from excess only | VERIFIED |
+ | T062 | appendix / historical SQA: `archived_sqa` | `SA, no bias & 73.95 & 2.453 & 0.330 & 0` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/experiment_development_sqa/rows.jsonl | 430 exchange subproblems from 72 archived graphs, 1 seed | Hit (%), excess (%), seconds, failures; SQA excess conditional on 394 successes, 36 failures excluded from excess only | VERIFIED |
+ | T063 | appendix / historical SQA: `archived_sqa` | `SQA simulation & 35.12 & 5.623 & 0.301 & 36` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/experiment_development_sqa/rows.jsonl | 430 exchange subproblems from 72 archived graphs, 1 seed | Hit (%), excess (%), seconds, failures; SQA excess conditional on 394 successes, 36 failures excluded from excess only | VERIFIED |
+-| T064 | appendix / historical QAOA: `archived_qaoa` | `Archived reserved method & Gap (\%) & Skipped proposals` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
+-| T065 | appendix / historical QAOA: `archived_qaoa` | `Exact reconstructed local reference & 7.027 & 0` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
+-| T066 | appendix / historical QAOA: `archived_qaoa` | `Classical restarts & 7.194 & 0` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
+-| T067 | appendix / historical QAOA: `archived_qaoa` | `Uniform QUBO samples & 7.456 & 61` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
+-| T068 | appendix / historical QAOA: `archived_qaoa` | `Statevector QAOA & 7.121 & 76` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
+-| T069 | appendix / historical QAOA: `archived_qaoa` | `QAOA + classical polish & 6.986 & 76` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
++| T064 | appendix / historical QAOA: `archived_qaoa` | `Archived reserved method & Gap (\%) & Refine (s) & Skipped proposals` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
++| T065 | appendix / historical QAOA: `archived_qaoa` | `Exact reconstructed local reference & 7.027 & 6.018 & 0` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
++| T066 | appendix / historical QAOA: `archived_qaoa` | `Classical restarts & 7.194 & 28.175 & 0` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
++| T067 | appendix / historical QAOA: `archived_qaoa` | `Uniform QUBO samples & 7.456 & 10.673 & 61` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
++| T068 | appendix / historical QAOA: `archived_qaoa` | `Statevector QAOA & 7.121 & 244.822 & 76` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
++| T069 | appendix / historical QAOA: `archived_qaoa` | `QAOA + classical polish & 6.986 & 251.850 & 76` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/phase6_20261001/final/reserved_t6_t9/rows.jsonl | 96 archived reserved graphs/method, seed 0, alpha 0 | Gap (%), refinement seconds and skipped attempts; depth 1, at most 16 statevector qubits, not a new positive-alpha test | VERIFIED |
+ | T070 | appendix / model configuration: `model` | `$n$ & Denoiser width & Layers & Policy width & Train starts & Epoch cap` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/baseline_freeze_20261001/freeze_manifest.json and linked YAMLs | 3 size-specific archived checkpoint pairs | Frozen configuration values, including training ceilings; not measured training duration or a component ablation | VERIFIED |
+ | T071 | appendix / model configuration: `model` | `20 & 192 & 8 & 128 & 8 & 15` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/baseline_freeze_20261001/freeze_manifest.json and linked YAMLs | 3 size-specific archived checkpoint pairs | Frozen configuration values, including training ceilings; not measured training duration or a component ablation | VERIFIED |
+ | T072 | appendix / model configuration: `model` | `50 & 192 & 8 & 128 & 8 & 8` | `paper/scripts/build_assets.py:635` | ARCHIVE: outputs/baseline_freeze_20261001/freeze_manifest.json and linked YAMLs | 3 size-specific archived checkpoint pairs | Frozen configuration values, including training ceilings; not measured training duration or a component ablation | VERIFIED |
+--- baseline/appendix/01_algebra_and_model.tex
++++ revised/appendix/01_algebra_and_model.tex
+@@ -97,3 +97,13 @@
+ independent base graphs. Exact checkpoint hashes, YAML copies and these
+ pool counts are linked in the evidence register. No estimate of uncertainty
+ across independent trained models follows from the five refinement seeds.
++
++\subsection{Prior inference details}
++The baseline first denoises a symmetrically corrupted binary membership
++matrix. Its pretrained frozen graph-attention node encoder and conditional
++graph denoiser predict clean-pair logits. Inference uses a skipped reverse
++posterior mixture of the two clean binary states; 50 denoising steps
++produce the probability matrix supplied to construction. This is the
++implemented \texttt{posterior\_mixture\_v2} sampler, rather than a claim
++that the present implementation reproduces every CMD training detail.
++
+--- baseline/appendix/02_secondary_results.tex
++++ revised/appendix/02_secondary_results.tex
+@@ -58,7 +58,8 @@
+ Maximum reorder/exchange sizes are 4/6, with 10 proposals per selector and
+ up to 30 rounds. QAOA uses depth one, four COBYLA starts, 1,024 terminal
+ samples, 50 retained distinct low-energy states and a 16-qubit cutoff.
+-Skipped proposals remain unchanged. These are not fresh positive-alpha
++Time is mean recorded refinement wall time, excluding neural inference
++and loading; skips count over-cutoff proposals. These are not fresh positive-alpha
+ measurements.}
+ \label{tab:archived-qaoa}\papertable{archived_qaoa}
+ \end{table}
+@@ -83,7 +84,8 @@
+ \label{tab:archived-sqa}\papertable{archived_sqa}
+ \end{table}
+ SQA uses coupled Trotter replicas with a decreasing transverse-field
+-schedule. The new program does not repeat this secondary arm. Its archived
++schedule and disabled coefficient bias. The archive's shared alpha 0.5
++option configures its separate biased-SA arm, not the SQA constructor. The new program does not repeat this secondary arm. Its archived
+ failure count and conditional excess distinguish solver coverage from
+ successful-run quality; an undefined excess is not a zero-cost solution.
+ No speed ratio from these simulations is interpreted as hardware latency.
+@@ -100,3 +102,35 @@
+ or to attribute its gains to a positive-alpha objective. The old final
+ SA/QAOA configurations have alpha zero even when an unused CLI alpha
+ default is nonzero.
++
++\subsection{Selected objective-to-route counterexample}
++\label{app:counterexample}
++\begin{figure}[tbp]
++\centering\includegraphics[width=.96\linewidth]{worked_exchange.pdf}
++\caption{Hand-selected development counterexample, not a representative
++success: graph \texttt{cvrp100\_15783}, neighborhood \texttt{\#3} from the
++frozen s7799 panel. Circled customers are movable; other plotted customers
++retain membership. The heatmap is fixed $P$, and the coefficient panel
++shows bias-only assignment increments, excluding penalty widening.
++The 32 feasible assignments are enumerated, with no solver seed. The
++biased argmin is reconstructed before strict incumbent acceptance; full
++customer IDs, assignments, costs and capacity are in the figure manifest.}
++\label{fig:worked}
++\end{figure}
++\begin{figure}[tbp]
++\centering\includegraphics[width=.96\linewidth]{energy_counterexample.pdf}
++\caption{Energy versus reconstructed two-route length for the same selected
++development counterexample as Fig.~\ref{fig:worked}; 32 feasible assignments
++per panel, no stochastic solver. Lower is better on both axes. Bias changes
++the energy ranking, while reconstructed costs depend on shared deterministic
++nearest-neighbor/2-opt ordering. Energies from differently biased objectives
++are not directly comparable routing improvements.}
++\label{fig:fidelity}
++\end{figure}
++For this selected case, the incumbent affected-route cost is 1.192546.
++The unbiased energy minimum reconstructs to 1.025988, the enumerated
++reference, whereas the biased minimum reconstructs to 1.342559.
++Strict incumbent retention rejects the biased candidate. This is an
++objective-to-route disagreement, not an annealer failing to find the
++energy minimum.
++
+--- baseline/appendix/03_reproducibility.tex
++++ revised/appendix/03_reproducibility.tex
+@@ -73,3 +73,79 @@
+ solver/generalization coverage partial and the optional new formulation
+ unrun. Source and local artifact paths support reproducibility within the
+ provided repository; they are not a claim of a public code/data release.
++
++\subsection{Full evidence-panel inventory}
++\begin{table}[tbp]
++\centering\small
++\caption{Evidence panels. Graph counts refer to independent base identities,
++not neighborhoods or solver repeats. Historical references and graph sets
++are distinct from the fresh panel. No reference is a certified global optimum.}
++\label{tab:panels}
++\begin{tabularx}{\linewidth}{@{}lrrX@{}}
++\toprule
++Panel & Graphs & Per-size counts & Role and fixed reference\\
++\midrule
++Archived training & 1,500 & 500/500/500 & Distinct input fingerprints;
++frozen training, with repeated labeled partitions\\
++Development archive & 72 & 24/24/24 & Prior selection history; instance labels\\
++New local-fidelity subset & 24 & 8/8/8 & 96 frozen exchanges; exact assignment
++enumeration under deterministic reconstruction\\
++Archived validation & 45 & 16/16/13 & Previously examined validation; instance labels\\
++Old reserved & 96 & 32/32/32 & Historical outcomes only; strengthened heuristic references\\
++Old spatial stress & 72 & 24/24/24 & Previously examined R/C/RC regimes;
++heuristic instance labels\\
++Fresh independent & 96 & 32/32/32 & Frozen primary contrast; best of two direct
++PyVRP runs per graph\\
++\bottomrule
++\end{tabularx}
++\end{table}
++\subsection{Protocol identities and implementation details}
++At 13:54:04 UTC on 20 October 2026, the protocol, original-v1 scientific
++source hashes, checkpoints, comparison, seeds and output location were
++frozen before generation of fresh graphs. The master seed is 2026102017,
++with size/index child streams. All fresh coordinate/demand fingerprints
++are distinct from the 285 known prior evaluation graphs checked. This is
++evidence of independent generation, not an exhaustive content audit of
++every historical training file. Exact regeneration of the 96 input arrays
++and their hashes is verified in the final validation record.
++
++
++The fixed-read comparison uses eight SA reads and five seeds. Additional
++controls use a requested 25\,ms sampling clock, uniform random bitstrings,
++one/five-start classical local search, and timed classical restarts.
++At least one SA read is completed, so a time cap can be exceeded. Timed
++sampling retains at most eight low-energy states; uniform and SA engines
++can generate different counts. Classical timed search includes
++reconstruction in its clock, while SA reconstructs afterward. Some
++development random/timed rows lack separately measured QUBO construction
++time. Consequently these measurements are sampling-budget diagnostics,
++not claims of exactly matched total computation or objective-evaluation
++counts. Appendix~\ref{app:fixed} reports the observed scopes and counts.
++
++
++Fidelity uses Spearman correlation with average ranks for ties and Kendall
++tau-b. Both have the same low-is-good direction for energy and cost.
++Constant vectors yield missing correlations, not zero; 12 of the 96
++subproblems have undefined correlations in both primary fidelity arms.
++Energy-argmin ties use energy rounded to ten decimal places and then
++lexicographic assignment order. Best/worst tie regret is also retained in
++the artifacts. Regret is $C(\rho(\widehat y_E))-C^*$ before incumbent
++retention. Top-four recall asks whether four energy-ranked feasible
++assignments contain any reconstructed reference minimizer. Development
++intervals average neighborhoods within graph before resampling.
++
++
++Neural inference uses an NVIDIA GeForce RTX 3060 Ti; refinement is CPU
++code on Windows 11 with 12 reported logical processors. The recorded
++environment uses Python 3.12.10, PyTorch 2.11.0+cu128, NumPy 2.5.2, SciPy
++1.18.0 and PyVRP 0.14.0. Fresh total elapsed time includes synchronized
++prior inference, policy construction and the complete refinement call,
++including selection, QUBO building, sampling, reconstruction, repair and
++acceptance. Cached inference time is charged to each arm. Loading,
++warm-up, serialization and report generation are excluded. Aggregate
++subproblem time is not an isolated annealer clock. Pure model-loading
++latency and complete historical training/amortization cost were not
++isolated. Development controls overlapped part of reference generation;
++there is no dedicated-machine utilization trace. These are observed
++wall-time comparisons, not isolated hardware benchmarks.
++
+--- baseline/scripts/build_assets.py
++++ revised/scripts/build_assets.py
+@@ -675,9 +675,15 @@
+         block = old[old.solver == method]
+         assert len(block) == block.instance_id.nunique() == 96
+         rows.append(
+-            f"{label} & {block.gap_after.mean():.3f} & {int(block.skipped_too_large.sum())}"
+-        )
+-    table("archived_qaoa", "lrr", r"Archived reserved method & Gap (\%) & Skipped proposals", rows)
++            f"{label} & {block.gap_after.mean():.3f} & {block.wall_seconds.mean():.3f} & "
++            f"{int(block.skipped_too_large.sum())}"
++        )
++    table(
++        "archived_qaoa",
++        "lrrr",
++        r"Archived reserved method & Gap (\%) & Refine (s) & Skipped proposals",
++        rows,
++    )
+     frozen = json_file(ROOT / "outputs/baseline_freeze_20261001/freeze_manifest.json")
+     configuration = {}
+     for size, artifacts in frozen["artifacts"].items():
+@@ -743,6 +749,11 @@
+     worked_case()
+     archived_and_model_tables()
+     training_inventory()
++    from revision_figures import build_revision_figures
++
++    build_revision_figures(PAPER, RESULTS, frame("fidelity_paired.csv"))
++    rel = "paper/scripts/revision_figures.py"
++    SOURCES[rel] = sha(ROOT / rel)
+     for name in (
+         "energy_counterexample",
+         "primary_paired_ci",
+--- baseline/sections/01_introduction.tex
++++ revised/sections/01_introduction.tex
+@@ -1,65 +1,70 @@
+ \section{Introduction}
+ \label{sec:intro}
+-The capacitated vehicle routing problem (CVRP) couples customer grouping
+-with visit ordering. A predictor that places nearby customers in the same
+-route can be useful without specifying either a feasible partition or an
+-efficient visiting order. This distinction becomes consequential when
+-learned grouping preferences enter an optimization objective: optimizing
+-that objective need not optimize the routes ultimately constructed from it.
++Learned structural models for vehicle routing describe which customers
++are likely to share a vehicle, while local optimization requires an
++explicit objective over route modifications. This paper connects these
++representations: a frozen diffusion-predicted membership matrix becomes
++the coefficients of a bounded two-route exchange QUBO, and sampled
++assignments become feasible routes through a shared reconstruction and
++acceptance interface. The resulting module supports classical QUBO
++sampling and resource-bounded simulated quantum exploration within the
++same routing pipeline.
+ 
+-Constraints Matrix Diffusion (CMD) predicts customer co-membership and
+-incorporates the resulting structure into an autoregressive routing
+-policy~\cite{wang2026cmd}. We study a subsequent use of the same type of
+-information. Starting from frozen feasible neural routes, a local operator
+-reassigns a bounded set of customers between two routes. A fixed matrix of
+-predicted same-route probabilities supplies route-affinity costs and
+-pairwise co-assignment preferences to a quadratic unconstrained binary
+-optimization (QUBO) objective. Its decision variables remain ordinary
+-route-assignment bits and capacity slack bits. No diffusion-matrix entry
+-is optimized as a binary QUBO variable.
++Constraints Matrix Diffusion (CMD) learns customer co-membership and
++incorporates it into constructive routing~\cite{wang2026cmd}. We investigate
++how that information can also guide post-construction reassignment.
++Movable customers receive binary route-assignment variables; fixed
++membership probabilities determine unary route affinities and quadratic
++co-assignment preferences. Capacity slack and squared penalties encode
++integral load constraints. The prior is a fixed structural input, while
++assignment and slack are the decisions. This makes the learned influence
++explicit without changing conventional QUBO variable semantics.
+ 
+-There are three reasons to separate this coefficient construction from a
+-claim of routing improvement. First, the geometric exchange objective is
+-already a surrogate: independent insertion estimates do not capture the
+-interactions introduced by route reconstruction. Second, increasing the
+-bias also increases the capacity-penalty bound, potentially changing
+-annealing behavior independently of the information in the prior.
+-Third, decoding, capacity repair, nearest-neighbor ordering, 2-opt and
+-incumbent retention can account for improvements that a minimum-energy
+-assignment does not provide. Testing only the final incumbent obscures
+-these mechanisms; testing only energy obscures the routing objective.
++The coefficients describe the structural preferences being optimized;
++the capacity bound specifies which ground states are feasible; and the
++reconstruction rule determines the routes whose costs matter in CVRP.
++These layers need separate evaluation because independent insertion
++estimates, joint customer moves and route ordering can induce different
++rankings. Repair and true-cost reranking are likewise substantive
++operations, rather than details interchangeable with energy minimization.
+ 
+-Our questions are therefore: \textbf{RQ1}, does conditioning improve
+-energy--reconstructed-cost agreement? \textbf{RQ2}, does learned information
+-add value beyond neutral, shuffled or geometric controls, and how does
+-proposal ranking affect the result? \textbf{RQ3}, does the complete
+-refinement improve feasible routing outcomes at a useful computational
+-cost? A secondary \textbf{RQ4} concerns the behavior of archived simulated
+-quantum solvers; these historical measurements are separated from the new
+-positive-bias evaluation.
++Bounded local QUBOs provide an interface for studying these questions
++under limited logical resources. Here, ``quantum-compatible'' describes
++the binary quadratic formulation and solver interface. Actual device
++embedding, noise and circuit-resource performance require separate
++evaluation. Exact local enumeration supplies a formulation reference,
++classical search and SA calibrate operational behavior, and direct PyVRP
++provides full-instance quality and compute context. Historical small
++statevector QAOA and simulated quantum annealing (SQA) characterize
++additional backends on their own archived panels.
+ 
+-The answers are mixed or negative under the tested protocol. Development
+-rank correlation improves, but the exact energy-minimum regret comparison
+-is unresolved. An independent, frozen 96-graph evaluation likewise does
+-not resolve a final-cost benefit of positive bias. Geometry and shuffled
+-controls do not establish an information advantage for the diffusion
+-prior. Moreover, the practical direct classical baseline remains stronger.
+-These findings motivate an empirical study of the limits of learned
+-guidance rather than a claim of a superior routing algorithm.
++We make three scientific contributions:
++\begin{enumerate}
++\item \textbf{Formulation and interface.} A diffusion-conditioned local
++exchange objective maps fixed route-membership predictions into unary
++and pairwise coefficients. Its explicit decomposition includes constants,
++slack and a capacity-penalty bound, followed by reconstruction and strict
++feasible true-cost acceptance.
++\item \textbf{Representation-to-objective analysis.} Exhaustive feasible
++assignment enumeration separates energy ranking, argmin reconstruction
++regret and top-four retrieval. Stage diagnostics distinguish sampled
++feasibility, classical repair, reconstruction and incumbent retention.
++Selected-development results identify improved rank agreement and its
++relationship to the assignments returned by the pipeline.
++\item \textbf{Benchmark-oriented solver characterization.} Graph-paired
++refinement comparisons, prior/selector controls and classical reference
++solvers assess transfer to final routes. Separately identified archived
++QAOA/SQA variants characterize simulated solver behavior under explicit
++logical-resource and sampling restrictions.
++\end{enumerate}
+ 
+-The paper makes three bounded contributions:
+-\begin{enumerate}
+-\item A code-traced description and algebraic audit of a fixed-prior
+-two-route assignment objective, including its constants, capacity slack,
+-penalty widening and decision-variable semantics.
+-\item An exhaustive local-fidelity analysis and controlled prior/selection
+-comparisons that distinguish energy minimization from reconstructed
+-routing cost and feasible incumbent improvement.
+-\item An independent graph-paired evaluation with recorded negative and
+-inconclusive results, explicit classical competitors, and reproducible
+-accounting of the experimental scope and its omissions.
+-\end{enumerate}
+-The contribution is the inspected construction and evidence, without a
+-priority claim for learned QUBO regularization or conventional binary
+-encodings. The frozen constructive architecture supplies a common starting
+-point; its components are not causally validated by the refinement study.
++The empirical questions concern objective fidelity (RQ1), the additional
++information and selection effects of learned guidance (RQ2), practical
++reconstructed refinement (RQ3), and historical simulated solver behavior
++(secondary RQ4). Development evidence is exploratory because it also
++selects the bias strength. A frozen 96-graph independent evaluation tests
++the primary final-cost contrast, whose interval includes zero. This
++distinction keeps the local ranking insight separate from an unresolved
++end-to-end effect. The contribution is the specific coefficient mapping,
++interface and mechanism analysis; assignment encodings, structural
++diffusion and learned search already have substantial prior literature.
+--- baseline/sections/02_related_work.tex
++++ revised/sections/02_related_work.tex
+@@ -1,4 +1,4 @@
+-\section{Related work}
++\section{Background and related work}
+ \label{sec:related}
+ \paragraph{Constructive routing and structural diffusion.}
+ Attention-based routing~\cite{kool2019attention} and POMO's multi-start
+@@ -25,10 +25,21 @@
+ 
+ Hybrid genetic search and SWAP* provide strong classical CVRP
+ methods~\cite{vidal2022hgs}. PyVRP supplies a high-performance implementation
+-of hybrid genetic search~\cite{wouda2024pyvrp} and is the direct competitor
+-in our fresh panel. Local relocate/swap implementations are useful
+-controls on identical extracted subproblems, but parity with them would
+-not establish competitiveness with direct classical CVRP optimization.
++of hybrid genetic search~\cite{wouda2024pyvrp}. It supplies the full-instance
++quality/compute benchmark in our fresh panel; local relocate/swap controls
++instead characterize search on an extracted assignment problem.
++
++\paragraph{Learned formulations and objective surrogates.}
++Xue and Gao learn reduced-variable surrogate models for generalized
++assignment with routing constraints~\cite{xue2026formulate}. Okada, Otaki
++and Yoshida learn a quadratic charging-station objective through Bayesian
++optimization, with route and battery feasibility assessed by a separate
++evaluator~\cite{okada2026charging}. These are direct precedents for learned
++surrogates and QUBO coefficient learning in routing-related systems.
++Here, the coefficients follow an explicit fixed-prior affinity mapping;
++they are not fitted to reconstructed route-cost targets. This distinction
++specifies the present objective and its alignment question, rather than
++claiming priority for learned quadratic optimization.
+ 
+ \paragraph{QUBO formulations and hybrid quantum methods.}
+ Binary encodings and squared penalties are standard tools in QUBO/Ising
+@@ -42,6 +53,9 @@
+ Warm-started quantum optimization uses information from classical
+ relaxations in initialization~\cite{egger2021warmstart}; that mechanism
+ differs from changing the objective coefficients with a learned matrix.
++Constraint-preserving alternating operators offer a different route to
++feasible-subspace search~\cite{hadfield2019alternating}, relevant to future
++alternatives to capacity-slack penalties.
+ Holliday, Osaba and Luu formulate route-wise TSP QUBOs within a hybrid
+ tabu search and report D-Wave Advantage execution~\cite{holliday2026hqts}.
+ Their work is an existing hybrid classical/quantum CVRP refinement method,
+@@ -52,12 +66,30 @@
+ measurements.
+ 
+ \paragraph{Positioning of the present study.}
+-The narrowly specified object is a route-affinity and pairwise
+-co-assignment coefficient mapping from fixed learned probabilities to a
+-bounded exchange QUBO. Related learned search, cost transformation,
+-penalty modeling and quantum/classical hybridization make a broad
+-``learning plus QUBO'' novelty claim inappropriate. A focused literature
+-search through 20 October 2026 supports the comparisons above, not a
+-proof of priority. The accompanying related-work matrix records variable
+-semantics, learned inputs, feasibility treatment and overlap. We do not
+-use ``first'' or infer novelty from an inconclusive empirical outcome.
++Table~\ref{tab:positioning} locates the proposed mapping and interface
++among these mechanisms. The meaningful question is how an explicit
++membership-derived energy ranks reconstructed local routes, including
++its penalty and postprocessing effects. The focused literature search
++through 20 October 2026 supports this positioning without establishing
++priority. The fuller related-work matrix records individual references.
++
++\begin{table}[tbp]
++\centering\footnotesize\setlength{\tabcolsep}{3pt}
++\caption{Mechanism comparison. ``Classical'' and ``device'' describe the
++cited work's evaluation, not this study's hardware. Learned signals,
++decision semantics and feasibility interfaces define the comparison.}
++\label{tab:positioning}
++\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}XXX@{}}
++\toprule
++Work / scope & Decisions and learned signal & How information enters & Feasibility / evidence\\
++\midrule
++CMD~\cite{wang2026cmd} & Constructive route choices; membership matrix & Structural guidance to policy & Feasible decoder; neural routing experiments\\
++NeuRewriter / Delegate~\cite{chen2019rewriter,li2021delegate} & Local rewrite or subproblem choice & Learned search location/action & Operator/subsolver with acceptance; classical\\
++NeuroLKH~\cite{xin2021neurolkh} & Tours; edge scores and node penalties & Candidate sets and transformed costs & Tour search; classical\\
++Learn to Formulate~\cite{xue2026formulate} & Reduced assignment surrogate & Learned model parameters & Reconstructed constraints; classical routing-related evidence\\
++Okada et al.~\cite{okada2026charging} & Station bits; learned quadratic response & Bayesian surrogate search & Route/battery evaluator; reported QA and classical solvers\\
++HQTS~\cite{holliday2026hqts} & Route-wise TSP bits; no learned prior & QUBO routing inside tabu search & Hybrid feasibility handling; reported D-Wave device\\
++Present formulation & Local route-assignment/slack bits; fixed membership & Unary affinity and pairwise coefficients & Penalty, repair, rebuild, accept; fresh SA and separate historical simulations\\
++\bottomrule
++\end{tabularx}
++\end{table}
+--- baseline/sections/03_problem_and_baseline.tex
++++ revised/sections/03_problem_and_baseline.tex
+@@ -1,4 +1,4 @@
+-\section{Problem and frozen constructive baseline}
++\section{CVRP and fixed route-membership prior}
+ \label{sec:problem}
+ Let $G=(V,E)$ be a complete Euclidean graph with depot $0$, customer set
+ $V_c=\{1,\ldots,n\}$, coordinates $v_i$, demands $q_i\geq0$, and capacity
+@@ -24,13 +24,9 @@
+ Different high-quality reference routes can induce different valid labels.
+ 
+ \subsection{Constructive model and inference}
+-The baseline first denoises a symmetrically corrupted binary membership
+-matrix. Its pretrained frozen graph-attention node encoder and conditional
+-graph denoiser predict clean-pair logits. Inference uses a skipped reverse
+-posterior mixture of the two clean binary states; 50 denoising steps
+-produce the probability matrix supplied to construction. This is the
+-implemented \texttt{posterior\_mixture\_v2} sampler, rather than a claim
+-that the present implementation reproduces every CMD training detail.
++A frozen node encoder and discrete graph denoiser produce the membership
++prior in 50 inference steps. The implemented posterior-mixture sampler
++and training settings are described in Appendix~\ref{app:model}.
+ 
+ A global Transformer encodes geometry, normalized demand and depot
+ identity. A second Transformer uses global embeddings with a local
+@@ -49,14 +45,3 @@
+ lists the checked model settings and checkpoint provenance. Weighted
+ membership-classification loss is distinct from minimizing route length;
+ its calibration is measured rather than assumed.
+-
+-\begin{figure}[tbp]
+-\centering
+-\includegraphics[width=\linewidth]{architecture_flow.pdf}
+-\caption{Method schematic, not an experimental observation. A frozen neural
+-prior supplies construction, proposal ranking and optional coefficient
+-bias. Only the assignment/slack bits (or supporting position bits) are
+-QUBO decisions. Feasibility and true-cost acceptance follow reconstruction.
+-The fresh primary panel contains 96 graphs and five solver seeds per arm.}
+-\label{fig:flow}
+-\end{figure}
+--- baseline/sections/04_qubo_method.tex
++++ revised/sections/04_qubo_method.tex
+@@ -1,4 +1,4 @@
+-\section{Diffusion-conditioned local QUBO refinement}
++\section{Proposed diffusion-conditioned QUBO formulation}
+ \label{sec:method}
+ \subsection{Two-route exchange and reconstruction}
+ Select routes $a,b$ and a set $U=\{u_1,\ldots,u_m\}$ of movable customers.
+@@ -135,6 +135,21 @@
+ bias is the constant $sm/2$; its span is zero, so it neither changes the
+ assignment ranking nor widens the default penalty.
+ 
++\begin{figure}[tbp]
++\centering\includegraphics[width=\linewidth]{formation_example.pdf}
++\caption{Interpretable coefficient formation on one frozen development
++exchange: the lexicographically first neighborhood with at least four
++movable customers and nonempty fixed sets on both routes, chosen without
++outcome filtering. Circled IDs are movable. Fixed $P$ gives route affinities,
++bias-only $\Delta h$ and upper-triangle $\Delta J$ at alpha 0.25;
++capacity-penalty widening is excluded from those two panels. The last
++panel shows the exactly enumerated energy-minimum feasible assignment
++after deterministic reconstruction, before strict incumbent acceptance.
++This single-case illustration has no stochastic solver seed; loads,
++coefficients, costs and selection identity are in the figure manifest.}
++\label{fig:formation}
++\end{figure}
++
+ \subsection{Supporting reorder operator}
+ For $k$ customers in a route segment, $x_{ip}=1$ places customer $i$ at
+ position $p$. Boundary-inclusive path length is quadratic in these
+@@ -153,37 +168,6 @@
+ identify their best order. Reorder correctness is checked separately;
+ the fresh primary experiment concerns exchange only.
+ 
+-\subsection{Proposal selection, sampling and acceptance}
+-\label{sec:algorithm}
+-The fresh arms build a common eligible pool from archived uncertain-customer
+-and geometry-oriented two-route exchange generators, deduplicate it, and
+-match proposal counts and movable-size strata. Guided ranking minimizes
+-the mean movable-customer value $|a_{ia}-a_{ib}|$. A matched-random arm
+-uses deterministic hash ranking in the same eligible pool. Thus this
+-factor tests \emph{ranking within a shared, partly $P$-dependent pool},
+-not complete removal of learned information from neighborhood generation.
+-
+-For clarity, one refinement run is:
+-\begin{enumerate}
+-\item Infer and cache $P$ and a feasible neural incumbent $\R_0$ once.
+-\item At each round, build and rank the eligible exchange pool. Propose
+-at most two neighborhoods, using the frozen size-stratum rule.
+-\item Extract each still-applicable neighborhood. Build the unbiased or
+-biased QUBO with its default penalty, or apply the chosen classical solver.
+-\item For SA, collect the prescribed reads, discard slack when decoding,
+-and greedily repair capacity-violating assignment prefixes using the
+-geometric surrogate. A failed repair yields no candidate from that read.
+-\item Deduplicate repaired assignments; reconstruct their routes and
+-select the least true-cost feasible candidate, rather than the least-energy
+-sample. Recheck full-instance feasibility.
+-\item Accept only if $C(\R')<C(\R)-10^{-9}$. Stop after a no-improvement
+-round or the three-round cap; remove empty routes between rounds.
+-\end{enumerate}
+-Other solver backends share this interface. Frozen first-round experiments
+-evaluate the same extracted inputs without adaptive changes. In full
+-loops, accepted moves change later routes and neighborhoods; different
+-arms do not share identical subsequent subproblems.
+-
+ \subsection{Size and computational implications}
+ Exchange uses $m+b_a+b_b$ bits, where an omitted or zero-bound slack
+ contributes no bits. Capacity squares couple demands and slack densely;
+--- baseline/sections/05_experimental_design.tex
++++ revised/sections/05_experimental_design.tex
+@@ -1,7 +1,7 @@
+-\section{Experimental design}
++\section{Experimental protocol}
+ \label{sec:design}
+ \subsection{Evidence tiers and independent graph identities}
+-Table~\ref{tab:panels} separates the development selection panel, the
++Appendix Table~\ref{tab:panels} separates the development selection panel, the
+ previously examined historical panels and the newly generated holdout.
+ The old reserved panel cannot serve as untouched confirmation after its
+ results have informed a manuscript. The new panel contains 32 independent
+@@ -10,30 +10,7 @@
+ are uniform integers from 1 through 9. A new seed stream generates base
+ instances directly, rather than repartitioning old graphs.
+ 
+-\begin{table}[tbp]
+-\centering\small
+-\caption{Evidence panels. Graph counts refer to independent base identities,
+-not neighborhoods or solver repeats. Historical references and graph sets
+-are distinct from the fresh panel. No reference is a certified global optimum.}
+-\label{tab:panels}
+-\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+-\toprule
+-Panel & Graphs & Per-size counts & Role and fixed reference\\
+-\midrule
+-Archived training & 1,500 & 500/500/500 & Distinct input fingerprints;
+-frozen training, with repeated labeled partitions\\
+-Development archive & 72 & 24/24/24 & Prior selection history; instance labels\\
+-New local-fidelity subset & 24 & 8/8/8 & 96 frozen exchanges; exact assignment
+-enumeration under deterministic reconstruction\\
+-Archived validation & 45 & 16/16/13 & Previously examined validation; instance labels\\
+-Old reserved & 96 & 32/32/32 & Historical outcomes only; strengthened heuristic references\\
+-Old spatial stress & 72 & 24/24/24 & Previously examined R/C/RC regimes;
+-heuristic instance labels\\
+-Fresh independent & 96 & 32/32/32 & Frozen primary contrast; best of two direct
+-PyVRP runs per graph\\
+-\bottomrule
+-\end{tabularx}
+-\end{table}
++
+ 
+ The positive alpha is selected on 24 development graphs, with four
+ exchange neighborhoods per graph and at most eight movable customers.
+@@ -44,14 +21,9 @@
+ deployable prior or for alpha selection. Development effects are therefore
+ exploratory and may be optimistic.
+ 
+-At 13:54:04 UTC on 20 October 2026, the protocol, original-v1 scientific
+-source hashes, checkpoints, comparison, seeds and output location were
+-frozen before generation of fresh graphs. The master seed is 2026102017,
+-with size/index child streams. All fresh coordinate/demand fingerprints
+-are distinct from the 285 known prior evaluation graphs checked. This is
+-evidence of independent generation, not an exhaustive content audit of
+-every historical training file. Exact regeneration of the 96 input arrays
+-and their hashes is verified in the final validation record.
++The protocol, source and checkpoints were frozen before fresh generation
++on 20 October 2026; Appendix~\ref{app:repro} records seed/hash checks
++and the scope of the independence audit.
+ 
+ For each fresh graph, the reference $C_g^{\mathrm{ref}}$ is the lesser
+ continuous Euclidean cost of feasible PyVRP runs requesting 1\,s with seed
+@@ -99,16 +71,11 @@
+ supervised non-diffusion checkpoint was not identified and is not evaluated.
+ 
+ The fixed-read comparison uses eight SA reads and five seeds. Additional
+-controls use a requested 25\,ms sampling clock, uniform random bitstrings,
+-one/five-start classical local search, and timed classical restarts.
+-At least one SA read is completed, so a time cap can be exceeded. Timed
+-sampling retains at most eight low-energy states; uniform and SA engines
+-can generate different counts. Classical timed search includes
+-reconstruction in its clock, while SA reconstructs afterward. Some
+-development random/timed rows lack separately measured QUBO construction
+-time. Consequently these measurements are sampling-budget diagnostics,
+-not claims of exactly matched total computation or objective-evaluation
+-counts. Appendix~\ref{app:fixed} reports the observed scopes and counts.
++25\,ms sampling and classical controls have different clock scopes;
++reconstruction occurs after the SA clock but within timed classical search.
++Appendix~\ref{app:fixed} and the reproducibility appendix document
++retained counts, cap overruns and missing build measurements. These
++are sampling-budget diagnostics, not exactly matched total computation.
+ 
+ \subsection{Metrics and statistical units}
+ The heuristic-reference gap is
+@@ -125,38 +92,21 @@
+ an interval containing zero is inconclusive. Secondary intervals are
+ exploratory without multiplicity correction or a new winning-method claim.
+ 
+-Fidelity uses Spearman correlation with average ranks for ties and Kendall
+-tau-b. Both have the same low-is-good direction for energy and cost.
+-Constant vectors yield missing correlations, not zero; 12 of the 96
+-subproblems have undefined correlations in both primary fidelity arms.
+-Energy-argmin ties use energy rounded to ten decimal places and then
+-lexicographic assignment order. Best/worst tie regret is also retained in
+-the artifacts. Regret is $C(\rho(\widehat y_E))-C^*$ before incumbent
+-retention. Top-four recall asks whether four energy-ranked feasible
+-assignments contain any reconstructed reference minimizer. Development
+-intervals average neighborhoods within graph before resampling.
++Fidelity uses Spearman and Kendall tau-b, excluding 12 constant-vector
++neighborhoods from correlation estimates. Regret compares the
++energy-minimum assignment's reconstructed cost with the enumerated local
++reference; top-four recall measures retrieval of a reference minimizer.
++Tie rules and within-graph aggregation are specified in Appendix~\ref{app:repro}.
+ 
+ \subsection{Timing, recovery and available scope}
+-Neural inference uses an NVIDIA GeForce RTX 3060 Ti; refinement is CPU
+-code on Windows 11 with 12 reported logical processors. The recorded
+-environment uses Python 3.12.10, PyTorch 2.11.0+cu128, NumPy 2.5.2, SciPy
+-1.18.0 and PyVRP 0.14.0. Fresh total elapsed time includes synchronized
+-prior inference, policy construction and the complete refinement call,
+-including selection, QUBO building, sampling, reconstruction, repair and
+-acceptance. Cached inference time is charged to each arm. Loading,
+-warm-up, serialization and report generation are excluded. Aggregate
+-subproblem time is not an isolated annealer clock. Pure model-loading
+-latency and complete historical training/amortization cost were not
+-isolated. Development controls overlapped part of reference generation;
+-there is no dedicated-machine utilization trace. These are observed
+-wall-time comparisons, not isolated hardware benchmarks.
++Fresh observed totals include synchronized GPU prior inference,
++construction and complete CPU refinement, charging cached inference to
++each arm. Loading, warm-up, training and I/O are excluded. Development
++controls partly overlapped reference generation; there is no isolated-machine
++utilization trace. Hardware, versions and timing qualifications are
++recorded in Appendix~\ref{app:repro}.
+ 
+-The initial writer stopped when an absent sampled energy was represented
+-as NaN and rejected by strict JSON serialization. Original partial files
+-were preserved; a logging-only recovery wrote absent energies as null,
+-retained complete graphs and recomputed incomplete graphs with unchanged
+-scientific source and settings. All 25 overlapping partial-arm costs and
+-routes matched exactly. Canonical recovered rows, source hashes and the
+-incident manifest identify the complete evaluation. No model or alpha
+-was changed after observing fresh outcomes. New SQA/QAOA runs, a fresh
+-OOD/CVRPLIB panel and training-seed replication remain unrun.
++Source identities and logging-only recovery are documented in
++Appendix~\ref{app:repro}. The canonical recovered rows retain all original
++scientific settings. New SQA/QAOA runs, a fresh OOD/CVRPLIB panel and
++training-seed replication remain outside the completed evidence.
+--- baseline/sections/06_results.tex
++++ revised/sections/06_results.tex
+@@ -1,6 +1,6 @@
+ \section{Results}
+ \label{sec:results}
+-\subsection{RQ1: better average ranking does not resolve argmin regret}
++\subsection{RQ1: representation-to-objective fidelity}
+ The independent equation audit passes 36 exhaustive check configurations,
+ including assignment and slack constants, binding/nonbinding capacities,
+ empty fixed sets, zero demands, probability/confidence modes and separate
+@@ -14,8 +14,8 @@
+ selected bias, but the graph-mean regret difference is $-0.0137$ cost units
+ with interval $[-0.0322,0.0021]$. The subproblem-weighted Spearman means,
+ which weight the 84 defined correlations rather than graphs equally,
+-are 0.374 and 0.418. Thus the abstract's descriptive means and the table's
+-graph-weighted means use explicitly different denominators.
++are 0.374 and 0.418. The abstract and headline table both use graph-weighted means;
++subproblem-weighted values are supporting summaries.
+ 
+ \begin{table}[tbp]
+ \centering\small
+@@ -38,33 +38,22 @@
+ adds classical work.
+ 
+ \begin{figure}[tbp]
+-\centering\includegraphics[width=.96\linewidth]{worked_exchange.pdf}
+-\caption{Hand-selected development counterexample, not a representative
+-success: graph \texttt{cvrp100\_15783}, neighborhood \texttt{\#3} from the
+-frozen s7799 panel. Circled customers are movable; other plotted customers
+-retain membership. The heatmap is fixed $P$, and the coefficient panel
+-shows bias-only assignment increments, excluding penalty widening.
+-The 32 feasible assignments are enumerated, with no solver seed. The
+-biased argmin is reconstructed before strict incumbent acceptance; full
+-customer IDs, assignments, costs and capacity are in the figure manifest.}
+-\label{fig:worked}
+-\end{figure}
+-\begin{figure}[tbp]
+-\centering\includegraphics[width=.96\linewidth]{energy_counterexample.pdf}
+-\caption{Energy versus reconstructed two-route length for the same selected
+-development counterexample as Fig.~\ref{fig:worked}; 32 feasible assignments
+-per panel, no stochastic solver. Lower is better on both axes. Bias changes
+-the energy ranking, while reconstructed costs depend on shared deterministic
+-nearest-neighbor/2-opt ordering. Energies from differently biased objectives
+-are not directly comparable routing improvements.}
+-\label{fig:fidelity}
+-\end{figure}
+-For this selected case, the incumbent affected-route cost is 1.192546.
+-The unbiased energy minimum reconstructs to 1.025988, the enumerated
+-reference, whereas the biased minimum reconstructs to 1.342559.
+-Strict incumbent retention rejects the biased candidate. This is an
+-objective-to-route disagreement, not an annealer failing to find the
+-energy minimum.
++\centering\includegraphics[width=\linewidth]{fidelity_distribution.pdf}
++\caption{Paired development fidelity distributions for selected alpha 0.25
++minus zero. Each dot is a mean over up to four neighborhoods in one of
++24 graphs; four neighborhoods per graph enter regret, while constant-vector
++correlations are omitted before graph averaging (84 defined neighborhood
++correlations). The interval marker is the graph mean with a 95\%
++graph-bootstrap CI; dashed lines mark zero. Exact enumeration has no
++solver seed. These are post-selection development effects.}
++\label{fig:fidelity-distribution}
++\end{figure}
++Figure~\ref{fig:fidelity-distribution} shows the graph-level variation
++behind the aggregate fidelity estimates. The coefficient-formation
++example in Fig.~\ref{fig:formation} is selected by graph identity and
++structural criteria before inspecting outcomes. A separately selected
++counterexample in Appendix~\ref{app:counterexample} illustrates why the
++energy minimum can differ from the reconstruction reference.
+ 
+ \subsection{RQ2: controls and proposal ranking}
+ Table~\ref{tab:priors} compares actual diffusion with each control on
+@@ -175,18 +164,18 @@
+ 
+ Direct PyVRP at a requested 3\,s budget has mean cost 10.806 and observed
+ time 3.042\,s, compared with 12.756 and 3.398\,s for biased guided SA
+-including neural inference. It dominates that arm on observed mean
+-quality and elapsed time. Even the 1\,s requested direct arm achieves
+-much lower cost. The learned pipeline is not practically competitive
+-with this direct classical solver at these tested budgets. This conclusion
+-is about measured means, not a dedicated-machine speed ratio or global
+-optimality certificate.
++including neural inference. Direct PyVRP therefore has better observed
++mean quality and elapsed time at these operating points; the requested
++1\,s run also has lower
++cost. This full-instance benchmark calibrates attainable routing quality,
++while the local controls isolate the refinement mechanism. The measured
++means are not a dedicated-machine speed ratio or global optimality certificate.
+ 
+ \begin{figure}[tbp]
+ \centering\includegraphics[width=\linewidth]{quality_time_frontier.pdf}
+ \caption{Observed mean quality/time frontier on 96 fresh graphs. Neural
+ points average five solver seeds per graph and include prior inference,
+-construction and refinement; the inset resolves clustered refinement
++construction and refinement; the detail panel resolves clustered refinement
+ arms. Direct PyVRP has one seed at each of two requested budgets. Gap is
+ relative to the best of those direct runs, not a certified optimum.
+ Reference generation partly overlapped development controls; this plot
+@@ -248,18 +237,17 @@
+ exceed 16 bits, particularly at N100. Appendix~\ref{app:calibration}
+ reports prior calibration; N100's mean score exceeds the reference
+ membership prevalence substantially. These measurements do not show that
+-calibration alone causes the routing failure, but they limit interpreting
++calibration alone explains the unresolved refinement effect, but they limit interpreting
+ the scores as calibrated co-membership likelihoods.
+ 
+-\subsection{RQ4: historical quantum simulations, not a new quantum test}
++\subsection{RQ4: historical resource-bounded quantum simulations}
+ The new panel has no SQA or QAOA arm. The archived reserved experiment
+ used alpha zero, depth-one statevector QAOA and a 16-qubit cutoff, with
+ the same retained-state decoding rule as its uniform-random control.
+ Its pooled QAOA-minus-random gap contrast is $-0.34$ points with the
+ archived interval $[-0.76,0.02]$; QAOA-minus-exact-local is $0.09$ with
+-$[-0.18,0.35]$. Neither resolves an advantage. The additional archived
+-SQA comparison is also unfavorable to SQA on its fixed exchange panel
+-(Appendix~\ref{app:quantum}). These results address simulator behavior
+-under historical protocols, not positive-alpha quantum performance on
+-the fresh panel. They provide no physical finite-shot timing or quantum
+-speedup evidence.
++$[-0.18,0.35]$. The archived SQA table separately reports lower reference-hit rates
++than its classical controls. Appendix~\ref{app:quantum} preserves these
++outcomes, elapsed times and coverage. The historical panels characterize
++simulation behavior under small logical budgets; their gaps are not pooled
++with each other or with the fresh positive-alpha SA results.
+--- baseline/sections/07_discussion.tex
++++ revised/sections/07_discussion.tex
+@@ -1,65 +1,74 @@
+-\section{Discussion and limitations}
++\section{Discussion}
+ \label{sec:discussion}
+-The most consequential finding is the separation between representation
+-quality, surrogate ranking and practical routing. Membership scores can
+-improve a correlation without changing the best assignment on most local
+-problems. Where the energy minimizer changes, its reconstructed route can
+-improve or worsen. The fresh primary interval then remains compatible
+-with both a modest improvement and a small deterioration. A benefit at
+-one stage is insufficient evidence of a useful complete algorithm.
++\paragraph{A. Can membership predictions influence a local assignment energy?}
++The unary-affinity and pairwise preference terms provide an explicit
++translation from fixed membership scores to QUBO coefficients. The
++capacity bound establishes feasible ground-state assignments under the
++stated integral-data assumptions. On selected development assignments,
++graph-weighted rank agreement increases, with a positive correlation
++interval. The accompanying prior controls leave the additional information
++beyond geometry or shuffling unresolved. This local insight is therefore
++about the tested coefficient mapping and selected cases; it does not
++establish a general benefit for every learned prior.
+ 
+-Our coefficient mapping expresses plausible route-grouping preferences,
+-but it is not trained to predict the actual cost-to-go of the specified
+-nearest-neighbor/2-opt reconstruction. Independent insertion costs and a
+-pairwise co-assignment reward cannot model every joint ordering effect.
+-The selected worked case illustrates this mismatch rather than providing
+-a general explanation for every failed assignment. Improving the
+-surrogate would constitute a new formulation requiring a separately
+-versioned comparison and untouched evaluation; no such replacement is
+-introduced here.
++\paragraph{B. How does alignment reach the returned route?}
++Energy ranking, energy argmin, reconstructed route order and accepted
++incumbent are different stages. Argmin regret changes in only 14 of the
++96 development neighborhoods, although correlations can change more
++widely. Independent insertion and pairwise grouping terms approximate
++joint moves without directly representing their NN/2-opt ordering.
++Repair can alter a sampled assignment, and true-cost reranking can
++recover candidates ranked below the energy minimum. Constant energy
++shifts cannot supply a routing benefit. These observations explain why
++correlation and top-four retrieval should be interpreted alongside
++regret and stage-specific costs. Conditional repair/rescoring gains use
++different eligible subsets and cannot be added into causal shares.
+ 
+-The direct PyVRP comparison is the strongest practical objection to the
+-current pipeline. Its substantially lower cost is not explained away by
+-small bias effects or by matching a weak local-search implementation.
+-Nevertheless, the comparison is bounded: the neural arm uses one archived
+-checkpoint per size, short refinement limits and no new tuning, while
+-PyVRP is a mature direct solver. The evidence rejects practical
+-competitiveness at these tested operating points; it does not prove that
+-all diffusion-assisted routing or all local QUBO variants must fail.
++The fresh primary interval leaves transfer to final routing cost
++unresolved under the frozen protocol. Five refinement seeds quantify
++sampler variability within graph, not uncertainty across independently
++trained models. Development alpha selection, the short full-loop cap
++and a partly prior-dependent proposal pool further delimit the result.
++Secondary contrasts remain exploratory without multiplicity correction.
++An interval containing zero supplies neither equivalence nor a claim
++about all diffusion-assisted routing systems.
+ 
+-The prior controls also delimit the interpretation. A distribution-matched
+-geometric score carries no reference-route labels, but reuses the learned
+-score distribution. Shuffling alters fixed-route affinities. The oracle
+-reproduces one heuristic partition rather than a unique target optimum.
+-These are useful controlled alternatives, not exhaustive tests of every
+-possible neural signal. No supervised non-diffusion model or calibrated
+-temperature variant was evaluated. Weighted membership training and
+-reference ambiguity further limit probabilistic interpretations.
++\paragraph{C. What do the classical references teach us?}
++Exact local enumeration identifies the best assignment under the chosen
++reconstruction, so it separates the representation from the sampler.
++LS, SA and uniform controls calibrate the module's operational search
++and postprocessing. Direct PyVRP establishes full-instance quality and
++compute context; its lower observed cost and time in the fresh table
++show the practical distance between this proof-of-concept module and a
++mature solver. These references make the formulation's behavior
++interpretable without assigning identical purposes or budgets to every
++method. The historical quantum tables likewise retain the stronger
++observed classical references on their own panels.
+ 
+-Selection conclusions depend on the candidate pool and adaptation.
+-The first-round and full-loop outcomes differ, and the common eligible
+-pool already contains $P$-informed proposals. The fresh guided ranking is
+-not universally better than matched random. Nor can the difference be
+-attributed solely to a learned operator once different accepted moves
+-cause trajectories to diverge. Classical repair and true-cost sample
+-ranking remain substantive computation in every QUBO arm.
++Timing conclusions concern recorded operating points: neural totals
++exclude loading and training, some local build times are missing, and
++sampling-only clocks differ from reconstruction-inclusive search clocks.
++Reference generation partly overlapped development execution. There is
++no isolated-machine utilization trace or complete training amortization.
++The uniform fresh panel also leaves spatial OOD regimes, larger CVRPLIB
++instances and other vehicle constraints for later evaluation.
+ 
+-Statistically, the independent unit is the graph. Five solver seeds do not
+-quantify neural training-seed uncertainty or independent prior-sampling
+-uncertainty. The development panel both selected alpha and supplies
+-fidelity/control estimates. Secondary comparisons lack multiplicity
+-adjustment, and no power or equivalence guarantee follows from a
+-confidence interval crossing zero. The fresh uniform panel is an
+-independent same-distribution test, not broad generalization to spatial
+-regimes, larger CVRPLIB instances, time windows or fleet restrictions.
++\paragraph{D. What should bounded quantum-compatible optimization test next?}
++Slack bits, dense couplings and coefficient dynamic range determine the
++logical subproblem presented to a backend. The historical 16-qubit cutoff
++and depth-one statevectors expose these constraints; they do not model
++a device's connectivity, noise or finite-shot expectation cost. Compact
++or slack-free feasibility encodings and constraint-preserving
++mixers~\cite{hadfield2019alternating} are testable future alternatives.
++They would need an explicit capacity-feasibility analysis and separate
++resource accounting before a physical-device comparison.
+ 
+-Finally, timing is incomplete in specific, documented ways. Neural totals
+-exclude model loading and training; some local diagnostic build times
+-are missing; sampling-time and reconstruction-inclusive budgets differ;
+-reference generation partly overlapped development execution. Pure model
+-loading and historical training cost are not reconstructed. Archived
+-quantum solvers are classical simulations with coverage limits and exact
+-expectation optimization, not measurements of a physical finite-shot
+-device. These limitations are reflected in the partial experiment
+-registry and do not justify replacing absent results with favorable
+-assumptions.
++Another future direction is to learn quadratic coefficients against the
++cost produced by the actual reconstruction procedure, while preserving
++an independently verified feasibility interface. Learned surrogate
++formulations already have relevant precedents~\cite{xue2026formulate,okada2026charging}.
++No reconstruction-aligned learned replacement, calibrated variant or
++feasible-state mixer is implemented or evaluated here. Each requires a
++new versioned method, development data, frozen selection and untouched
++test panel. Hardware restrictions motivate bounded experiments with
++classical references; they do not predict future quantum competitiveness.
+--- baseline/sections/08_conclusion.tex
++++ revised/sections/08_conclusion.tex
+@@ -1,18 +1,18 @@
+ \section{Conclusion}
+-The studied diffusion-conditioned exchange QUBO uses standard route
+-assignment and slack variables with a fixed learned co-membership input.
+-Its algebra is testable, and its default penalty excludes infeasible
+-ground-state assignments under the stated integral-capacity conditions.
+-Those properties do not make its energy an exact routing objective.
+-
+-On the selected development panel, positive bias improves average rank
+-correlation while its change in energy-minimum reconstruction regret is
+-unresolved. On 96 fresh independent graphs and five solver seeds, the
+-primary gap effect is $-0.131$ percentage points with a 95\% interval
+-$[-0.321,0.032]$, providing no reliable final-cost benefit. Prior controls
+-do not isolate a learned-information advantage, and direct PyVRP remains
+-better and faster in the observed comparison. The defensible result is a
+-controlled account of when learned structural preferences fail to
+-translate into practical routing gains. Future formulation or solver
+-changes require new versioned evidence rather than a stronger claim for
+-the present method.
++We formulated a diffusion-conditioned local exchange QUBO that maps a
++fixed route-membership prior to unary and pairwise coefficients, with
++explicit capacity slack, a default ground-state feasibility bound and a
++solver-independent reconstruction/acceptance interface.
++On 24 development graphs and 96 frozen neighborhoods, the selected bias
++increases graph-weighted Spearman agreement from 0.367 to 0.410, an
++exploratory finding that distinguishes energy alignment from argmin
++regret and downstream acceptance.
++The independent 96-graph test gives a primary gap difference of $-0.131$
++percentage points with 95\% interval $[-0.321,0.032]$, leaving its
++final-cost benefit unresolved.
++Classical references and separate historical simulated QAOA/SQA panels
++make the roles of assignment quality, postprocessing and bounded logical
++resources explicit.
++Reconstruction-aligned coefficient learning and compact feasibility
++encodings offer specific next experiments; they remain unimplemented
++future directions in this study.
+--- baseline/tables/archived_qaoa.tex
++++ revised/tables/archived_qaoa.tex
+@@ -1,12 +1,12 @@
+ % Generated by paper/scripts/build_assets.py; do not edit numbers.
+-\begin{tabular}{@{}lrr@{}}
++\begin{tabular}{@{}lrrr@{}}
+ \toprule
+-Archived reserved method & Gap (\%) & Skipped proposals\\
++Archived reserved method & Gap (\%) & Refine (s) & Skipped proposals\\
+ \midrule
+-Exact reconstructed local reference & 7.027 & 0\\
+-Classical restarts & 7.194 & 0\\
+-Uniform QUBO samples & 7.456 & 61\\
+-Statevector QAOA & 7.121 & 76\\
+-QAOA + classical polish & 6.986 & 76\\
++Exact reconstructed local reference & 7.027 & 6.018 & 0\\
++Classical restarts & 7.194 & 28.175 & 0\\
++Uniform QUBO samples & 7.456 & 10.673 & 61\\
++Statevector QAOA & 7.121 & 244.822 & 76\\
++QAOA + classical polish & 6.986 & 251.850 & 76\\
+ \bottomrule
+ \end{tabular}

@@ -1,0 +1,75 @@
+\section{Artifact record and reproducibility}
+\label{app:repro}
+The original-v1 scientific snapshot is repository commit
+\texttt{3c0cb684546ee5e048f6f7e273c556f31bf50c20}, with uncommitted
+experiment scripts identified by their separately frozen source hashes.
+The combined frozen content hash is
+\begin{center}\small
+\texttt{a6a5f15460819de684ac14f0bedb68faa9f1c5df6c5e130b58b004f9103dc1de}.
+\end{center}
+This content identity, rather than an assertion that the commit alone
+contains every experimental script, defines the run. The prior and policy
+checkpoint hashes match the archived freeze; no checkpoint was altered.
+
+\begin{small}
+\begin{longtable}{@{}p{.28\linewidth}p{.67\linewidth}@{}}
+\caption{Repository-relative evidence map. Long root directories are
+abbreviated in the text below. Public availability of private data or
+checkpoints is not asserted.}\label{tab:artifacts}\\
+\toprule Content & Artifact\\\midrule\endfirsthead
+\toprule Content & Artifact\\\midrule\endhead
+\bottomrule\endfoot
+Frozen design & \artifact{research/experiment_plan/protocol_frozen.json}
+and \artifact{protocol_frozen.md} in the same directory\\
+Algebra and source locations & \artifact{research/experiment_plan/mathematical_audit.md},
+\artifact{code_traceability.csv}, \artifact{coefficient_line_map.csv}\\
+Completed/partial coverage & \artifact{research/experiment_plan/experiment_registry.csv}
+and results-root \artifact{completion_manifest.json}\\
+Fresh independent identities & Results-root
+\artifact{rob_07/dataset_manifest.json}, \artifact{rob_07/examples/}\\
+Canonical fresh outcomes & Results-root
+\artifact{rob_07/recovered/graph_rows.jsonl} and
+\artifact{rob_07/recovered/loop_steps.jsonl}\\
+Logging recovery & Results-root
+\artifact{rob_07/resume_01/recovery_manifest.json}, original prefix,
+and \artifact{rob_07/recovered/finished.json}\\
+Frozen local inputs & Results-root
+\artifact{development/frozen_subproblems.json} and
+\artifact{development/enumerations.jsonl.gz}\\
+Prior/repair sample records & Results-root
+\artifact{selected_controls/rows.jsonl} and \artifact{selected_controls/samples.jsonl}\\
+Mathematical check outputs & Results-root
+\artifact{mat_01/checks.json}, \artifact{mat_01/reorder_proxy_rows.csv}\\
+Timing qualifications & \artifact{research/experiment_plan/timing_and_schema_notes.md}\\
+Paper figures/tables and checks & \artifact{paper/scripts/build_assets.py},
+\artifact{paper/asset_provenance.json}, \artifact{paper/evidence_map.md},
+\artifact{paper/claim_audit.md}\\
+\end{longtable}
+\end{small}
+Here ``results-root'' means
+\artifact{research/experiment_results/original_v1_20261020/}.
+The canonical recovered file contains all 2,880 graph/seed/arm rows.
+The shorter original \artifact{rob_07/graph_rows.jsonl} is deliberately
+preserved as a failed-writer prefix and must not be treated as the complete
+panel. Twenty-five recomputed overlapping arm outcomes agree exactly in
+cost and routes. Only serialization of missing energy changed to null;
+the original frozen scientific source remains unchanged.
+
+The mathematical and existing targeted refinement checks recorded 108
+passing repository tests and one optional-dependency skip. Five additional
+reporting/recovery tests passed. The final data audit independently
+recomputed feasibility and route costs for every fresh final row, verified
+all 96 input hashes and regenerated input arrays from their seed streams.
+The manuscript asset builder repeats the fresh cost/count checks and
+recomputes its primary point estimate before producing tables. These are
+validation checks, not additional experimental observations.
+
+To rebuild manuscript assets without rerunning solvers, execute
+\begin{quote}\ttfamily\small
+.venv/Scripts/python.exe paper/scripts/build\_assets.py
+\end{quote}
+The paper README gives the BibTeX/LaTeX build sequence, provenance checks
+and the author metadata still requiring confirmation. The registry marks
+solver/generalization coverage partial and the optional new formulation
+unrun. Source and local artifact paths support reproducibility within the
+provided repository; they are not a claim of a public code/data release.

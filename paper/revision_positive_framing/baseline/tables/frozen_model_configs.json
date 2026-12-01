@@ -1,0 +1,452 @@
+{
+  "20": {
+    "policy": {
+      "experiment_name": "policy_reinforce_s7799_n20_heldout_cuda",
+      "seed": 42,
+      "dataset": {
+        "name": "s7799_audit_policy_v1_n20",
+        "path": "data/processed/s7799_audit_policy_v1_n20",
+        "cache_size": 0
+      },
+      "validation": {
+        "path": "data/processed/s7799_val100_policy_v1_n20",
+        "cache_size": 0
+      },
+      "output": {
+        "root": "outputs/policy"
+      },
+      "model": {
+        "embedding_dim": 128,
+        "global_num_layers": 5,
+        "global_num_heads": 8,
+        "local_num_layers": 5,
+        "local_num_heads": 8,
+        "feed_forward_dim": 512,
+        "dropout": 0.0,
+        "decoder_num_heads": 8,
+        "clip_constant": 10.0,
+        "adjacency_mode": "hard",
+        "local_threshold": 0.5,
+        "use_local_encoder": true,
+        "use_local_pointer": true,
+        "use_global_pointer": true,
+        "use_savings_bias": true,
+        "use_context_perception": true,
+        "savings_weight": 1.0,
+        "savings_epsilon": 0.01
+      },
+      "prior": {
+        "source": "denoiser",
+        "checkpoint": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n20_cuda_20260816T145222731562Z/checkpoints/best.pt",
+        "num_inference_steps": 50,
+        "threshold": 0.5,
+        "use_probabilities": true
+      },
+      "training": {
+        "epochs": 15,
+        "learning_rate": 0.0001,
+        "weight_decay": 1e-06,
+        "batch_size": 16,
+        "num_starts": 8,
+        "val_num_starts": 8,
+        "start_node_cap": 20,
+        "baseline": "multi_start",
+        "entropy_weight": 0.0,
+        "gradient_clip_norm": 1.0,
+        "early_stop_patience": 0,
+        "check_feasibility": true,
+        "device": "cuda",
+        "deterministic": false,
+        "max_runtime_seconds": 1800
+      },
+      "checkpoint": {
+        "best_metric": "val_best_cost",
+        "minimize": true
+      },
+      "mlflow": {
+        "enabled": false
+      },
+      "reproducibility": {
+        "seed": 42,
+        "deterministic_algorithms": false,
+        "cudnn_deterministic": false,
+        "cudnn_benchmark": true
+      }
+    },
+    "prior": {
+      "experiment_name": "diffusion_denoiser_s7799_stochastic_persize_n20_cuda",
+      "seed": 4331,
+      "dataset": {
+        "name": "s7799_audited_competitive_references_n20",
+        "path": "data/processed/s7799_audit_policy_v1_n20"
+      },
+      "validation": {
+        "path": "data/processed/s7799_val100_policy_v1"
+      },
+      "output": {
+        "root": "outputs/train"
+      },
+      "model": {
+        "hidden_dim": 192,
+        "num_layers": 8,
+        "time_embed_dim": 192,
+        "node_encoder_type": "gat",
+        "gat_num_layers": 5,
+        "gat_num_heads": 8,
+        "gat_dropout": 0.0,
+        "gat_checkpoint": "outputs/train/gat_policy_compare_selected_e5_s4330_20260815T022447868980Z/checkpoints/gat_encoder_best.pt",
+        "freeze_node_encoder": true
+      },
+      "schedule": {
+        "num_timesteps": 700,
+        "beta_start": 0.0001,
+        "beta_end": 0.02
+      },
+      "training": {
+        "epochs": 15,
+        "learning_rate": 0.0003,
+        "batch_size": 4,
+        "device": "cuda",
+        "deterministic": false,
+        "mixed_precision": true,
+        "gradient_accumulation_steps": 4,
+        "gradient_clip_norm": 1.0,
+        "max_runtime_seconds": 3600,
+        "augmentation": false,
+        "weighted_bce": true,
+        "pos_weight_power": 0.5,
+        "same_size_batches": true,
+        "adaptive_threshold": true,
+        "early_stop_patience": 0,
+        "t_sample": "uniform",
+        "stochastic_references": true
+      },
+      "checkpoint": {
+        "best_metric": "route_mean_cost_gap_percent",
+        "minimize": true
+      },
+      "sample_eval": {
+        "every": 1,
+        "per_size": 5,
+        "sizes": [
+          20
+        ],
+        "seed": 24331,
+        "step_stride": 1,
+        "transition_mode": "stochastic",
+        "prior_positive_probability": 0.5
+      },
+      "mlflow": {
+        "enabled": false
+      },
+      "reproducibility": {
+        "seed": 4331,
+        "deterministic_algorithms": false,
+        "cudnn_deterministic": false,
+        "cudnn_benchmark": true
+      }
+    }
+  },
+  "50": {
+    "policy": {
+      "experiment_name": "policy_reinforce_s7799_n50_heldout_cuda",
+      "seed": 42,
+      "dataset": {
+        "name": "s7799_audit_policy_v1_n50",
+        "path": "data/processed/s7799_audit_policy_v1_n50",
+        "cache_size": 0
+      },
+      "validation": {
+        "path": "data/processed/s7799_val100_policy_v1_n50",
+        "cache_size": 0
+      },
+      "output": {
+        "root": "outputs/policy"
+      },
+      "model": {
+        "embedding_dim": 128,
+        "global_num_layers": 5,
+        "global_num_heads": 8,
+        "local_num_layers": 5,
+        "local_num_heads": 8,
+        "feed_forward_dim": 512,
+        "dropout": 0.0,
+        "decoder_num_heads": 8,
+        "clip_constant": 10.0,
+        "adjacency_mode": "hard",
+        "local_threshold": 0.5,
+        "use_local_encoder": true,
+        "use_local_pointer": true,
+        "use_global_pointer": true,
+        "use_savings_bias": true,
+        "use_context_perception": true,
+        "savings_weight": 1.0,
+        "savings_epsilon": 0.01
+      },
+      "prior": {
+        "source": "denoiser",
+        "checkpoint": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n50_cuda_20260816T150806474465Z/checkpoints/best.pt",
+        "num_inference_steps": 50,
+        "threshold": 0.5,
+        "use_probabilities": true
+      },
+      "training": {
+        "epochs": 8,
+        "learning_rate": 0.0001,
+        "weight_decay": 1e-06,
+        "batch_size": 16,
+        "num_starts": 8,
+        "val_num_starts": 8,
+        "start_node_cap": 50,
+        "baseline": "multi_start",
+        "entropy_weight": 0.0,
+        "gradient_clip_norm": 1.0,
+        "early_stop_patience": 0,
+        "check_feasibility": true,
+        "device": "cuda",
+        "deterministic": false,
+        "max_runtime_seconds": 2400
+      },
+      "checkpoint": {
+        "best_metric": "val_best_cost",
+        "minimize": true
+      },
+      "mlflow": {
+        "enabled": false
+      },
+      "reproducibility": {
+        "seed": 42,
+        "deterministic_algorithms": false,
+        "cudnn_deterministic": false,
+        "cudnn_benchmark": true
+      }
+    },
+    "prior": {
+      "experiment_name": "diffusion_denoiser_s7799_stochastic_persize_n50_cuda",
+      "seed": 4331,
+      "dataset": {
+        "name": "s7799_audited_competitive_references_n50",
+        "path": "data/processed/s7799_audit_policy_v1_n50"
+      },
+      "validation": {
+        "path": "data/processed/s7799_val100_policy_v1"
+      },
+      "output": {
+        "root": "outputs/train"
+      },
+      "model": {
+        "hidden_dim": 192,
+        "num_layers": 8,
+        "time_embed_dim": 192,
+        "node_encoder_type": "gat",
+        "gat_num_layers": 5,
+        "gat_num_heads": 8,
+        "gat_dropout": 0.0,
+        "gat_checkpoint": "outputs/train/gat_policy_compare_selected_e5_s4330_20260815T022447868980Z/checkpoints/gat_encoder_best.pt",
+        "freeze_node_encoder": true
+      },
+      "schedule": {
+        "num_timesteps": 700,
+        "beta_start": 0.0001,
+        "beta_end": 0.02
+      },
+      "training": {
+        "epochs": 15,
+        "learning_rate": 0.0003,
+        "batch_size": 4,
+        "device": "cuda",
+        "deterministic": false,
+        "mixed_precision": true,
+        "gradient_accumulation_steps": 4,
+        "gradient_clip_norm": 1.0,
+        "max_runtime_seconds": 3600,
+        "augmentation": false,
+        "weighted_bce": true,
+        "pos_weight_power": 0.5,
+        "same_size_batches": true,
+        "adaptive_threshold": true,
+        "early_stop_patience": 0,
+        "t_sample": "uniform",
+        "stochastic_references": true
+      },
+      "checkpoint": {
+        "best_metric": "route_mean_cost_gap_percent",
+        "minimize": true
+      },
+      "sample_eval": {
+        "every": 1,
+        "per_size": 5,
+        "sizes": [
+          50
+        ],
+        "seed": 24331,
+        "step_stride": 1,
+        "transition_mode": "stochastic",
+        "prior_positive_probability": 0.5
+      },
+      "mlflow": {
+        "enabled": false
+      },
+      "reproducibility": {
+        "seed": 4331,
+        "deterministic_algorithms": false,
+        "cudnn_deterministic": false,
+        "cudnn_benchmark": true
+      }
+    }
+  },
+  "100": {
+    "policy": {
+      "experiment_name": "policy_reinforce_s7799_n100_starts16_cuda",
+      "seed": 42,
+      "dataset": {
+        "name": "s7799_audit_policy_v1_n100",
+        "path": "data/processed/s7799_audit_policy_v1_n100",
+        "cache_size": 0
+      },
+      "validation": {
+        "path": "data/processed/s7799_val100_policy_v1_n100",
+        "cache_size": 0
+      },
+      "output": {
+        "root": "outputs/policy"
+      },
+      "model": {
+        "embedding_dim": 128,
+        "global_num_layers": 5,
+        "global_num_heads": 8,
+        "local_num_layers": 5,
+        "local_num_heads": 8,
+        "feed_forward_dim": 512,
+        "dropout": 0.0,
+        "decoder_num_heads": 8,
+        "clip_constant": 10.0,
+        "adjacency_mode": "hard",
+        "local_threshold": 0.5,
+        "use_local_encoder": true,
+        "use_local_pointer": true,
+        "use_global_pointer": true,
+        "use_savings_bias": true,
+        "use_context_perception": true,
+        "savings_weight": 1.0,
+        "savings_epsilon": 0.01
+      },
+      "prior": {
+        "source": "denoiser",
+        "checkpoint": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n100_cuda_20260816T152405895038Z/checkpoints/best.pt",
+        "num_inference_steps": 50,
+        "threshold": 0.5,
+        "use_probabilities": true
+      },
+      "training": {
+        "epochs": 6,
+        "learning_rate": 0.0001,
+        "weight_decay": 1e-06,
+        "batch_size": 16,
+        "num_starts": 16,
+        "val_num_starts": 16,
+        "start_node_cap": 100,
+        "baseline": "multi_start",
+        "entropy_weight": 0.0,
+        "gradient_clip_norm": 1.0,
+        "early_stop_patience": 0,
+        "check_feasibility": true,
+        "device": "cuda",
+        "deterministic": false,
+        "max_runtime_seconds": 10800
+      },
+      "checkpoint": {
+        "best_metric": "val_best_cost",
+        "minimize": true
+      },
+      "mlflow": {
+        "enabled": false
+      },
+      "alignment": {
+        "track": "legacy_unspecified",
+        "paper_id": null,
+        "claim": "legacy configuration; no paper-fidelity claim",
+        "contract_version": null
+      },
+      "reproducibility": {
+        "seed": 42,
+        "deterministic_algorithms": false,
+        "cudnn_deterministic": false,
+        "cudnn_benchmark": true
+      }
+    },
+    "prior": {
+      "experiment_name": "diffusion_denoiser_s7799_stochastic_persize_n100_cuda",
+      "seed": 4331,
+      "dataset": {
+        "name": "s7799_audited_competitive_references_n100",
+        "path": "data/processed/s7799_audit_policy_v1_n100"
+      },
+      "validation": {
+        "path": "data/processed/s7799_val100_policy_v1"
+      },
+      "output": {
+        "root": "outputs/train"
+      },
+      "model": {
+        "hidden_dim": 192,
+        "num_layers": 8,
+        "time_embed_dim": 192,
+        "node_encoder_type": "gat",
+        "gat_num_layers": 5,
+        "gat_num_heads": 8,
+        "gat_dropout": 0.0,
+        "gat_checkpoint": "outputs/train/gat_policy_compare_selected_e5_s4330_20260815T022447868980Z/checkpoints/gat_encoder_best.pt",
+        "freeze_node_encoder": true
+      },
+      "schedule": {
+        "num_timesteps": 700,
+        "beta_start": 0.0001,
+        "beta_end": 0.02
+      },
+      "training": {
+        "epochs": 15,
+        "learning_rate": 0.0003,
+        "batch_size": 4,
+        "device": "cuda",
+        "deterministic": false,
+        "mixed_precision": true,
+        "gradient_accumulation_steps": 4,
+        "gradient_clip_norm": 1.0,
+        "max_runtime_seconds": 3600,
+        "augmentation": false,
+        "weighted_bce": true,
+        "pos_weight_power": 0.5,
+        "same_size_batches": true,
+        "adaptive_threshold": true,
+        "early_stop_patience": 0,
+        "t_sample": "uniform",
+        "stochastic_references": true
+      },
+      "checkpoint": {
+        "best_metric": "route_mean_cost_gap_percent",
+        "minimize": true
+      },
+      "sample_eval": {
+        "every": 1,
+        "per_size": 5,
+        "sizes": [
+          100
+        ],
+        "seed": 24331,
+        "step_stride": 1,
+        "transition_mode": "stochastic",
+        "prior_positive_probability": 0.5
+      },
+      "mlflow": {
+        "enabled": false
+      },
+      "reproducibility": {
+        "seed": 4331,
+        "deterministic_algorithms": false,
+        "cudnn_deterministic": false,
+        "cudnn_benchmark": true
+      }
+    }
+  }
+}

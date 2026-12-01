@@ -1,0 +1,99 @@
+\section{Coefficient algebra, correctness checks and model settings}
+\label{app:algebra}
+Write a generalized bias as
+\begin{equation}
+B(y)=\sum_i[y_i\ell_{ia}+(1-y_i)\ell_{ib}]
+          +\sum_{i<j}w_{ij}t_{ij}(y).
+\end{equation}
+In probability mode, $\ell_{ir}=s(1-a_{ir})$ and
+$w_{ij}=s(1-2p_{u_i,u_j})$. In confidence mode,
+$\ell_{ir}=s(1-a_{ir})|2a_{ir}-1|$ and
+$w_{ij}=s(1-2p_{u_i,u_j})|2p_{u_i,u_j}-1|$.
+Expanding $t_{ij}$ yields
+\begin{align}
+\Delta\kappa&=\alpha\left(\sum_i\ell_{ib}+\sum_{i<j}w_{ij}\right),\\
+\Delta h_i&=\alpha\left(\ell_{ia}-\ell_{ib}
+                         -\sum_{j\ne i}w_{\min(i,j),\max(i,j)}\right),\\
+\Delta J_{ij}&=2\alpha w_{ij}.
+\end{align}
+The extra objective-range bound is
+$\alpha[\sum_i|\ell_{ia}-\ell_{ib}|+\sum_{i<j}|w_{ij}|]$.
+For any squared linear constraint $A(\sum_k c_kz_k-b)^2$, binary
+idempotence $z_k^2=z_k$ gives constant $Ab^2$, linear coefficient
+$A(c_k^2-2bc_k)$ and upper-triangle pair coefficient $2Ac_kc_l$.
+These expansions specify all assignment, slack and constant terms without
+the symmetric-matrix factor-of-two ambiguity.
+
+The capped slack construction covers every integer from zero to $H$:
+the uncapped powers span $0$ through $2^{b-1}-1$, and adding the final
+weight extends coverage to $H$ without a gap. Equal sums can have several
+bit representations. Ground-state feasibility requires an existing
+feasible assignment, nonnegative representable slack and the stated
+default dominance bound. User-specified smaller penalties or nonintegral
+demands are outside that argument. Low-energy finite samples can still
+violate either assignment capacities or the slack equalities.
+
+The exhaustive audit contains 30 exchange settings across five toy cases
+and six reorder settings. The exchange cases include both capacities
+binding, empty fixed sets, zero demands, nonbinding constraints and active
+zero slack. Both bias modes and alpha values 0, 0.5 and 4 are tested.
+The independent formula includes every slack bit and the energy constant;
+the audit tolerance is $10^{-7}$. Development minimized-slack energy checks
+use $10^{-6}$. The reorder audit enumerates all $2^9$ states for three
+customers and checks the valid-order path objective separately. It is not
+a universal theorem for arbitrary nonmetric costs or custom penalties.
+
+A separate four-customer reorder diagnostic enumerates all 24 orders.
+With a perfect within-route membership oracle, the added ordering bias has
+only floating-point variation, below $10^{-9}$, although true path length
+varies from 3.309508 to 4.702943 in that illustrative instance. This is an
+analytical counterexample to treating membership as visiting-order
+information, not a representative CVRP performance result.
+
+\subsection{Frozen neural configuration}
+\label{app:model}
+\begin{table}[H]
+\centering\small
+\caption{Checked archived checkpoint configurations. Epoch entries are
+configured ceilings, not measured completed training. No model was newly
+trained for this study. All evaluations use 16 starts.}
+\label{tab:model}\papertable{model}
+\end{table}
+The denoisers use a frozen five-layer, eight-head node GAT, an eight-layer
+graph denoiser of width 192, and a 700-step training corruption schedule
+with configured flip probabilities from $10^{-4}$ to $0.02$. Symmetric
+off-diagonal corruption preserves a zero diagonal. Clean membership
+training uses weighted binary cross entropy, with batch positive weight
+$(N_-/\max(N_+,1))^{1/2}$ and uniform training timestep sampling. These
+class weights do not imply calibrated posterior probabilities.
+
+Policy global and local Transformers each have five layers and eight
+heads, width 128 and feed-forward width 512. Their local hard threshold
+is 0.5. The decoder uses both pointers, context perception and a geometric
+savings preference. A representative fusion equation is
+\begin{equation}
+g_i=\sigma(\operatorname{MLP}[h_i^g,h_i^l,|h_i^l-h_i^g|]),\qquad
+\widetilde h_i=h_i^g+g_i\odot(h_i^l-h_i^g),
+\end{equation}
+followed by the implemented residual feed-forward/normalization block.
+The local branch restricts structural attention; it does not remove the
+global feasible-action channel. The route policy uses the cost-minimizing
+multi-start loss
+\begin{equation}
+\mathcal L_{\mathrm{policy}}=
+S^{-1}\sum_{s=1}^S\operatorname{stopgrad}(C_s-\overline C)
+\log\pi_\psi(\R_s\mid G,P),\qquad
+\overline C=S^{-1}\sum_s C_s.
+\end{equation}
+This description credits established construction mechanisms rather than
+claiming architectural novelty or a measured component-level gain.
+
+Denoiser training uses seed 4331; policies use seed 42. The configured
+learning rates are $3\cdot10^{-4}$ and $10^{-4}$ respectively; policy
+weight decay is $10^{-6}$. Configured runtime ceilings are not training
+cost measurements. Materialized training pools contain 500 distinct
+coordinate/demand/capacity fingerprints per size, with 500, 536 and 1,268
+retained labeled partitions at N20/N50/N100. Repeated partitions are not
+independent base graphs. Exact checkpoint hashes, YAML copies and these
+pool counts are linked in the evidence register. No estimate of uncertainty
+across independent trained models follows from the five refinement seeds.

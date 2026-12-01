@@ -1,0 +1,788 @@
+[
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp20_14066",
+    "n_customers": 20,
+    "prior_type": "diffusion",
+    "brier": 0.15279066292826593,
+    "ece": 0.11838323365602839,
+    "mean_probability": 0.3263089779323261,
+    "prevalence": 0.23684210526315788,
+    "confidence": 0.6181219144577258,
+    "precision": 0.54,
+    "recall": 0.6,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 59,
+        "prediction": 0.05610388875702175,
+        "target": 0.05084745762711865
+      },
+      {
+        "bin": 1,
+        "count": 36,
+        "prediction": 0.14591515850689676,
+        "target": 0.2222222222222222
+      },
+      {
+        "bin": 2,
+        "count": 19,
+        "prediction": 0.2573571463948802,
+        "target": 0.05263157894736842
+      },
+      {
+        "bin": 3,
+        "count": 10,
+        "prediction": 0.34625140726566317,
+        "target": 0.1
+      },
+      {
+        "bin": 4,
+        "count": 16,
+        "prediction": 0.4514491856098175,
+        "target": 0.3125
+      },
+      {
+        "bin": 5,
+        "count": 12,
+        "prediction": 0.5626811236143112,
+        "target": 0.25
+      },
+      {
+        "bin": 6,
+        "count": 6,
+        "prediction": 0.6472305953502655,
+        "target": 0.3333333333333333
+      },
+      {
+        "bin": 7,
+        "count": 8,
+        "prediction": 0.7466703504323959,
+        "target": 0.5
+      },
+      {
+        "bin": 8,
+        "count": 15,
+        "prediction": 0.8596155722935994,
+        "target": 0.6666666666666666
+      },
+      {
+        "bin": 9,
+        "count": 9,
+        "prediction": 0.9285544885529412,
+        "target": 0.8888888888888888
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp20_14066",
+    "n_customers": 20,
+    "prior_type": "flat",
+    "brier": 0.25,
+    "ece": 0.26315789473684215,
+    "mean_probability": 0.5,
+    "prevalence": 0.23684210526315788,
+    "confidence": 0.0,
+    "precision": 0.23684210526315788,
+    "recall": 1.0,
+    "bins": [
+      {
+        "bin": 5,
+        "count": 190,
+        "prediction": 0.5,
+        "target": 0.23684210526315788
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp20_14066",
+    "n_customers": 20,
+    "prior_type": "shuffled",
+    "brier": 0.2670614845537308,
+    "ece": 0.24143450274377282,
+    "mean_probability": 0.3263089779323261,
+    "prevalence": 0.23684210526315788,
+    "confidence": 0.6181219144577258,
+    "precision": 0.26,
+    "recall": 0.28888888888888886,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 59,
+        "prediction": 0.05610388875702175,
+        "target": 0.2542372881355932
+      },
+      {
+        "bin": 1,
+        "count": 36,
+        "prediction": 0.14591515850689676,
+        "target": 0.2222222222222222
+      },
+      {
+        "bin": 2,
+        "count": 19,
+        "prediction": 0.2573571463948802,
+        "target": 0.21052631578947367
+      },
+      {
+        "bin": 3,
+        "count": 10,
+        "prediction": 0.34625140726566317,
+        "target": 0.0
+      },
+      {
+        "bin": 4,
+        "count": 16,
+        "prediction": 0.4514491856098175,
+        "target": 0.3125
+      },
+      {
+        "bin": 5,
+        "count": 12,
+        "prediction": 0.5626811236143112,
+        "target": 0.25
+      },
+      {
+        "bin": 6,
+        "count": 6,
+        "prediction": 0.6472305953502655,
+        "target": 0.0
+      },
+      {
+        "bin": 7,
+        "count": 8,
+        "prediction": 0.7466703504323959,
+        "target": 0.375
+      },
+      {
+        "bin": 8,
+        "count": 15,
+        "prediction": 0.8596155722935994,
+        "target": 0.4
+      },
+      {
+        "bin": 9,
+        "count": 9,
+        "prediction": 0.9285544885529412,
+        "target": 0.1111111111111111
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp20_14066",
+    "n_customers": 20,
+    "prior_type": "geometry",
+    "brier": 0.15873599751178682,
+    "ece": 0.09933736824773645,
+    "mean_probability": 0.3263089779323261,
+    "prevalence": 0.23684210526315788,
+    "confidence": 0.6181219144577258,
+    "precision": 0.56,
+    "recall": 0.6222222222222222,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 59,
+        "prediction": 0.05610388875702175,
+        "target": 0.06779661016949153
+      },
+      {
+        "bin": 1,
+        "count": 36,
+        "prediction": 0.14591515850689676,
+        "target": 0.1111111111111111
+      },
+      {
+        "bin": 2,
+        "count": 19,
+        "prediction": 0.2573571463948802,
+        "target": 0.15789473684210525
+      },
+      {
+        "bin": 3,
+        "count": 10,
+        "prediction": 0.34625140726566317,
+        "target": 0.3
+      },
+      {
+        "bin": 4,
+        "count": 16,
+        "prediction": 0.4514491856098175,
+        "target": 0.1875
+      },
+      {
+        "bin": 5,
+        "count": 12,
+        "prediction": 0.5626811236143112,
+        "target": 0.5833333333333334
+      },
+      {
+        "bin": 6,
+        "count": 6,
+        "prediction": 0.6472305953502655,
+        "target": 0.3333333333333333
+      },
+      {
+        "bin": 7,
+        "count": 8,
+        "prediction": 0.7466703504323959,
+        "target": 0.375
+      },
+      {
+        "bin": 8,
+        "count": 15,
+        "prediction": 0.8596155722935994,
+        "target": 0.6
+      },
+      {
+        "bin": 9,
+        "count": 9,
+        "prediction": 0.9285544885529412,
+        "target": 0.7777777777777778
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp20_14066",
+    "n_customers": 20,
+    "prior_type": "oracle_diagnostic",
+    "brier": 0.0,
+    "ece": 0.0,
+    "mean_probability": 0.23684210526315788,
+    "prevalence": 0.23684210526315788,
+    "confidence": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 145,
+        "prediction": 0.0,
+        "target": 0.0
+      },
+      {
+        "bin": 9,
+        "count": 45,
+        "prediction": 1.0,
+        "target": 1.0
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp50_10192",
+    "n_customers": 50,
+    "prior_type": "diffusion",
+    "brier": 0.10314848790728591,
+    "ece": 0.08399267788320704,
+    "mean_probability": 0.22006054944406284,
+    "prevalence": 0.13714285714285715,
+    "confidence": 0.7177965242425169,
+    "precision": 0.46396396396396394,
+    "recall": 0.6130952380952381,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 643,
+        "prediction": 0.029142932711975884,
+        "target": 0.017107309486780714
+      },
+      {
+        "bin": 1,
+        "count": 149,
+        "prediction": 0.14226634030374105,
+        "target": 0.10067114093959731
+      },
+      {
+        "bin": 2,
+        "count": 94,
+        "prediction": 0.2520449633928055,
+        "target": 0.1595744680851064
+      },
+      {
+        "bin": 3,
+        "count": 61,
+        "prediction": 0.35587870390688786,
+        "target": 0.22950819672131148
+      },
+      {
+        "bin": 4,
+        "count": 56,
+        "prediction": 0.44418719730206896,
+        "target": 0.17857142857142858
+      },
+      {
+        "bin": 5,
+        "count": 40,
+        "prediction": 0.5511053040623665,
+        "target": 0.275
+      },
+      {
+        "bin": 6,
+        "count": 61,
+        "prediction": 0.6512877012862534,
+        "target": 0.36065573770491804
+      },
+      {
+        "bin": 7,
+        "count": 61,
+        "prediction": 0.7544358773309676,
+        "target": 0.4918032786885246
+      },
+      {
+        "bin": 8,
+        "count": 52,
+        "prediction": 0.8505259672036538,
+        "target": 0.6153846153846154
+      },
+      {
+        "bin": 9,
+        "count": 8,
+        "prediction": 0.9176964163780212,
+        "target": 1.0
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp50_10192",
+    "n_customers": 50,
+    "prior_type": "flat",
+    "brier": 0.25,
+    "ece": 0.3628571428571429,
+    "mean_probability": 0.5,
+    "prevalence": 0.13714285714285715,
+    "confidence": 0.0,
+    "precision": 0.13714285714285715,
+    "recall": 1.0,
+    "bins": [
+      {
+        "bin": 5,
+        "count": 1225,
+        "prediction": 0.5,
+        "target": 0.13714285714285715
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp50_10192",
+    "n_customers": 50,
+    "prior_type": "shuffled",
+    "brier": 0.20902104004670435,
+    "ece": 0.2123235604909192,
+    "mean_probability": 0.22006054944406284,
+    "prevalence": 0.13714285714285715,
+    "confidence": 0.7177965242425169,
+    "precision": 0.07657657657657657,
+    "recall": 0.10119047619047619,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 643,
+        "prediction": 0.029142932711975884,
+        "target": 0.15241057542768274
+      },
+      {
+        "bin": 1,
+        "count": 149,
+        "prediction": 0.14226634030374105,
+        "target": 0.12751677852348994
+      },
+      {
+        "bin": 2,
+        "count": 94,
+        "prediction": 0.2520449633928055,
+        "target": 0.13829787234042554
+      },
+      {
+        "bin": 3,
+        "count": 61,
+        "prediction": 0.35587870390688786,
+        "target": 0.18032786885245902
+      },
+      {
+        "bin": 4,
+        "count": 56,
+        "prediction": 0.44418719730206896,
+        "target": 0.17857142857142858
+      },
+      {
+        "bin": 5,
+        "count": 40,
+        "prediction": 0.5511053040623665,
+        "target": 0.075
+      },
+      {
+        "bin": 6,
+        "count": 61,
+        "prediction": 0.6512877012862534,
+        "target": 0.08196721311475409
+      },
+      {
+        "bin": 7,
+        "count": 61,
+        "prediction": 0.7544358773309676,
+        "target": 0.04918032786885246
+      },
+      {
+        "bin": 8,
+        "count": 52,
+        "prediction": 0.8505259672036538,
+        "target": 0.11538461538461539
+      },
+      {
+        "bin": 9,
+        "count": 8,
+        "prediction": 0.9176964163780212,
+        "target": 0.0
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp50_10192",
+    "n_customers": 50,
+    "prior_type": "geometry",
+    "brier": 0.11236406251697183,
+    "ece": 0.08660927477663344,
+    "mean_probability": 0.22006054944406284,
+    "prevalence": 0.13714285714285715,
+    "confidence": 0.7177965242425169,
+    "precision": 0.42342342342342343,
+    "recall": 0.5595238095238095,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 643,
+        "prediction": 0.029142932711975884,
+        "target": 0.03265940902021773
+      },
+      {
+        "bin": 1,
+        "count": 149,
+        "prediction": 0.14226634030374105,
+        "target": 0.0738255033557047
+      },
+      {
+        "bin": 2,
+        "count": 94,
+        "prediction": 0.2520449633928055,
+        "target": 0.19148936170212766
+      },
+      {
+        "bin": 3,
+        "count": 61,
+        "prediction": 0.35587870390688786,
+        "target": 0.18032786885245902
+      },
+      {
+        "bin": 4,
+        "count": 56,
+        "prediction": 0.44418719730206896,
+        "target": 0.23214285714285715
+      },
+      {
+        "bin": 5,
+        "count": 40,
+        "prediction": 0.5511053040623665,
+        "target": 0.125
+      },
+      {
+        "bin": 6,
+        "count": 61,
+        "prediction": 0.6512877012862534,
+        "target": 0.3442622950819672
+      },
+      {
+        "bin": 7,
+        "count": 61,
+        "prediction": 0.7544358773309676,
+        "target": 0.5409836065573771
+      },
+      {
+        "bin": 8,
+        "count": 52,
+        "prediction": 0.8505259672036538,
+        "target": 0.5576923076923077
+      },
+      {
+        "bin": 9,
+        "count": 8,
+        "prediction": 0.9176964163780212,
+        "target": 0.75
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp50_10192",
+    "n_customers": 50,
+    "prior_type": "oracle_diagnostic",
+    "brier": 0.0,
+    "ece": 0.0,
+    "mean_probability": 0.13714285714285715,
+    "prevalence": 0.13714285714285715,
+    "confidence": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 1057,
+        "prediction": 0.0,
+        "target": 0.0
+      },
+      {
+        "bin": 9,
+        "count": 168,
+        "prediction": 1.0,
+        "target": 1.0
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp100_0727",
+    "n_customers": 100,
+    "prior_type": "diffusion",
+    "brier": 0.09027310048881186,
+    "ece": 0.173320448187114,
+    "mean_probability": 0.2644766125105547,
+    "prevalence": 0.09252525252525252,
+    "confidence": 0.5681302714483304,
+    "precision": 0.43009478672985785,
+    "recall": 0.7925764192139738,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 1324,
+        "prediction": 0.06946632578642617,
+        "target": 0.0
+      },
+      {
+        "bin": 1,
+        "count": 1263,
+        "prediction": 0.1443897286578954,
+        "target": 0.003167062549485352
+      },
+      {
+        "bin": 2,
+        "count": 693,
+        "prediction": 0.24540526281187544,
+        "target": 0.017316017316017316
+      },
+      {
+        "bin": 3,
+        "count": 467,
+        "prediction": 0.347943220837979,
+        "target": 0.047109207708779445
+      },
+      {
+        "bin": 4,
+        "count": 359,
+        "prediction": 0.4460318416440055,
+        "target": 0.15877437325905291
+      },
+      {
+        "bin": 5,
+        "count": 330,
+        "prediction": 0.5517832040786743,
+        "target": 0.22424242424242424
+      },
+      {
+        "bin": 6,
+        "count": 266,
+        "prediction": 0.646577718338572,
+        "target": 0.4473684210526316
+      },
+      {
+        "bin": 7,
+        "count": 208,
+        "prediction": 0.7473614892134299,
+        "target": 0.6442307692307693
+      },
+      {
+        "bin": 8,
+        "count": 40,
+        "prediction": 0.8152876675128937,
+        "target": 0.9
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp100_0727",
+    "n_customers": 100,
+    "prior_type": "flat",
+    "brier": 0.25,
+    "ece": 0.4074747474747475,
+    "mean_probability": 0.5,
+    "prevalence": 0.09252525252525252,
+    "confidence": 0.0,
+    "precision": 0.09252525252525252,
+    "recall": 1.0,
+    "bins": [
+      {
+        "bin": 5,
+        "count": 4950,
+        "prediction": 0.5,
+        "target": 0.09252525252525252
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp100_0727",
+    "n_customers": 100,
+    "prior_type": "shuffled",
+    "brier": 0.158373343166775,
+    "ece": 0.1836792729787453,
+    "mean_probability": 0.2644766125105547,
+    "prevalence": 0.09252525252525252,
+    "confidence": 0.5681302714483304,
+    "precision": 0.08293838862559241,
+    "recall": 0.15283842794759825,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 1324,
+        "prediction": 0.06946632578642617,
+        "target": 0.09138972809667674
+      },
+      {
+        "bin": 1,
+        "count": 1263,
+        "prediction": 0.1443897286578954,
+        "target": 0.0934283452098179
+      },
+      {
+        "bin": 2,
+        "count": 693,
+        "prediction": 0.24540526281187544,
+        "target": 0.09668109668109669
+      },
+      {
+        "bin": 3,
+        "count": 467,
+        "prediction": 0.347943220837979,
+        "target": 0.09635974304068523
+      },
+      {
+        "bin": 4,
+        "count": 359,
+        "prediction": 0.4460318416440055,
+        "target": 0.10306406685236769
+      },
+      {
+        "bin": 5,
+        "count": 330,
+        "prediction": 0.5517832040786743,
+        "target": 0.10303030303030303
+      },
+      {
+        "bin": 6,
+        "count": 266,
+        "prediction": 0.646577718338572,
+        "target": 0.09022556390977443
+      },
+      {
+        "bin": 7,
+        "count": 208,
+        "prediction": 0.7473614892134299,
+        "target": 0.04807692307692308
+      },
+      {
+        "bin": 8,
+        "count": 40,
+        "prediction": 0.8152876675128937,
+        "target": 0.05
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp100_0727",
+    "n_customers": 100,
+    "prior_type": "geometry",
+    "brier": 0.09402521609246113,
+    "ece": 0.173320448187114,
+    "mean_probability": 0.2644766125105547,
+    "prevalence": 0.09252525252525252,
+    "confidence": 0.5681302714483304,
+    "precision": 0.39928909952606634,
+    "recall": 0.7358078602620087,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 1324,
+        "prediction": 0.06946632578642617,
+        "target": 0.0
+      },
+      {
+        "bin": 1,
+        "count": 1263,
+        "prediction": 0.1443897286578954,
+        "target": 0.006334125098970704
+      },
+      {
+        "bin": 2,
+        "count": 693,
+        "prediction": 0.24540526281187544,
+        "target": 0.01875901875901876
+      },
+      {
+        "bin": 3,
+        "count": 467,
+        "prediction": 0.347943220837979,
+        "target": 0.11134903640256959
+      },
+      {
+        "bin": 4,
+        "count": 359,
+        "prediction": 0.4460318416440055,
+        "target": 0.13370473537604458
+      },
+      {
+        "bin": 5,
+        "count": 330,
+        "prediction": 0.5517832040786743,
+        "target": 0.21212121212121213
+      },
+      {
+        "bin": 6,
+        "count": 266,
+        "prediction": 0.646577718338572,
+        "target": 0.38345864661654133
+      },
+      {
+        "bin": 7,
+        "count": 208,
+        "prediction": 0.7473614892134299,
+        "target": 0.6201923076923077
+      },
+      {
+        "bin": 8,
+        "count": 40,
+        "prediction": 0.8152876675128937,
+        "target": 0.9
+      }
+    ]
+  },
+  {
+    "base_graph_id": "cvrp_s7799_n20-50-100_x66667_cvrp100_0727",
+    "n_customers": 100,
+    "prior_type": "oracle_diagnostic",
+    "brier": 0.0,
+    "ece": 0.0,
+    "mean_probability": 0.09252525252525252,
+    "prevalence": 0.09252525252525252,
+    "confidence": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 4492,
+        "prediction": 0.0,
+        "target": 0.0
+      },
+      {
+        "bin": 9,
+        "count": 458,
+        "prediction": 1.0,
+        "target": 1.0
+      }
+    ]
+  }
+]

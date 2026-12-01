@@ -1,0 +1,45 @@
+path,line,operation,source,source_sha256
+src/vrp_diffusion_quantum/quantum/annealing_solver.py,66,np.random.default_rng,    rng = np.random.default_rng(seed),f187257f012d1fa1986a95b25e35226ba65ba373322df0fb3da62412dc0354d5
+src/vrp_diffusion_quantum/quantum/neighborhoods.py,253,_validate_routes,"    _validate_routes(instance, routes)",ec780e112d24db074f139327f9645559bdfd6286e4cbc001e6203bb9e57a8cfd
+src/vrp_diffusion_quantum/quantum/neighborhoods.py,302,_validate_routes,"    _validate_routes(instance, routes)",ec780e112d24db074f139327f9645559bdfd6286e4cbc001e6203bb9e57a8cfd
+src/vrp_diffusion_quantum/quantum/neighborhoods.py,350,_validate_routes,"    _validate_routes(instance, routes)",ec780e112d24db074f139327f9645559bdfd6286e4cbc001e6203bb9e57a8cfd
+src/vrp_diffusion_quantum/quantum/neighborhoods.py,430,_validate_routes,"    _validate_routes(instance, routes)",ec780e112d24db074f139327f9645559bdfd6286e4cbc001e6203bb9e57a8cfd
+src/vrp_diffusion_quantum/quantum/neighborhoods.py,511,_validate_routes,"    _validate_routes(instance, routes)",ec780e112d24db074f139327f9645559bdfd6286e4cbc001e6203bb9e57a8cfd
+src/vrp_diffusion_quantum/quantum/qaoa_solver.py,194,np.random.default_rng,        rng = np.random.default_rng(self.seed),846505529397bd1622bd4a80095fe5df692ad9cceae00d89b15b4f6a95fd6797
+src/vrp_diffusion_quantum/quantum/qaoa_solver.py,239,np.random.default_rng,        rng = np.random.default_rng(self.seed),846505529397bd1622bd4a80095fe5df692ad9cceae00d89b15b4f6a95fd6797
+src/vrp_diffusion_quantum/quantum/qubo.py,211,np.random.default_rng,    rng = np.random.default_rng(seed),7cfd32f1d99c1a92d002035237b902ab3e61dcfdffeea68b331dd9a857d4872a
+src/vrp_diffusion_quantum/quantum/qubo.py,156,self.add_constant,        self.add_constant(weight * rhs * rhs),7cfd32f1d99c1a92d002035237b902ab3e61dcfdffeea68b331dd9a857d4872a
+src/vrp_diffusion_quantum/quantum/qubo.py,153,self.add_linear,"            self.add_linear(i, weight * (a_i * a_i - 2.0 * rhs * a_i))",7cfd32f1d99c1a92d002035237b902ab3e61dcfdffeea68b331dd9a857d4872a
+src/vrp_diffusion_quantum/quantum/qubo.py,155,self.add_quadratic,"                self.add_quadratic(i, j, weight * 2.0 * a_i * a_j)",7cfd32f1d99c1a92d002035237b902ab3e61dcfdffeea68b331dd9a857d4872a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,152,builder.record_penalty,"    builder.record_penalty(""diffusion_bias_alpha"", config.alpha)",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,234,builder.record_penalty,"    builder.record_penalty(""diffusion_bias_alpha"", config.alpha)",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,224,builder.add_linear,"        builder.add_linear(i, float(linear[i, 0] - linear[i, 1]))",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,225,builder.add_constant,"        builder.add_constant(float(linear[i, 1]))",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,140,builder.add_linear,"            builder.add_linear(reorder.variable(i, 0), weight * _cost(p, config.mode))",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,143,builder.add_linear,"            builder.add_linear(reorder.variable(i, k - 1), weight * _cost(p, config.mode))",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,230,builder.add_constant,            builder.add_constant(w)  # [y_i == y_j] = 1 - y_i - y_j + 2 y_i y_j,08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,231,builder.add_linear,"            builder.add_linear(i, -w)",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,232,builder.add_linear,"            builder.add_linear(j, -w)",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,233,builder.add_quadratic,"            builder.add_quadratic(i, j, 2.0 * w)",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_bias.py,149,builder.add_quadratic,"                builder.add_quadratic(                     reorder.variable(i, position), reorder.variable(j, position + 1), cost                 )",08633886fd97e8036e221ecbf3ac77330cbd679e469bf206ceb9cb2b77d2a17a
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,207,builder.record_penalty,"    builder.record_penalty(""capacity"", penalty_weight)",a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,174,builder.add_linear,"        builder.add_linear(i, float(insertion[i, 0] - insertion[i, 1]))",a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,175,builder.add_constant,"        builder.add_constant(float(insertion[i, 1]))",a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,201,builder.add_squared_penalty,"        builder.add_squared_penalty(first_terms, float(upper_first), penalty_weight)",a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,206,builder.add_squared_penalty,"        builder.add_squared_penalty(second_terms, float(lower_second), penalty_weight)",a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,181,builder.add_constant,            builder.add_constant(w)  # [y_i == y_j] = 1 - y_i - y_j + 2 y_i y_j,a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,182,builder.add_linear,"            builder.add_linear(i, -w)",a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,183,builder.add_linear,"            builder.add_linear(j, -w)",a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_exchange.py,184,builder.add_quadratic,"            builder.add_quadratic(i, j, 2.0 * w)",a5b811a48d0df0df0352f439757d19dbcff8bf40bcd2cbc44e3c4f0671df8a58
+src/vrp_diffusion_quantum/quantum/qubo_reorder.py,106,builder.record_penalty,"    builder.record_penalty(""permutation"", penalty_weight)",c24c92770c53f0d14583ee59a0061c0b7fc24f9318eddad3347eecfff635bbdc
+src/vrp_diffusion_quantum/quantum/qubo_reorder.py,95,builder.add_linear,"        builder.add_linear(var(i, 0), float(distances[start, i + 1]))",c24c92770c53f0d14583ee59a0061c0b7fc24f9318eddad3347eecfff635bbdc
+src/vrp_diffusion_quantum/quantum/qubo_reorder.py,96,builder.add_linear,"        builder.add_linear(var(i, k - 1), float(distances[i + 1, end]))",c24c92770c53f0d14583ee59a0061c0b7fc24f9318eddad3347eecfff635bbdc
+src/vrp_diffusion_quantum/quantum/qubo_reorder.py,103,builder.add_squared_penalty,"        builder.add_squared_penalty({var(i, p): 1.0 for p in range(k)}, 1.0, penalty_weight)",c24c92770c53f0d14583ee59a0061c0b7fc24f9318eddad3347eecfff635bbdc
+src/vrp_diffusion_quantum/quantum/qubo_reorder.py,105,builder.add_squared_penalty,"        builder.add_squared_penalty({var(i, p): 1.0 for i in range(k)}, 1.0, penalty_weight)",c24c92770c53f0d14583ee59a0061c0b7fc24f9318eddad3347eecfff635bbdc
+src/vrp_diffusion_quantum/quantum/qubo_reorder.py,101,builder.add_quadratic,"                    builder.add_quadratic(var(i, p), var(j, p + 1), float(distances[i + 1, j + 1]))",c24c92770c53f0d14583ee59a0061c0b7fc24f9318eddad3347eecfff635bbdc
+src/vrp_diffusion_quantum/quantum/refinement.py,172,np.random.default_rng,        rng = np.random.default_rng(self.seed),f5654d0c64a778a924f04ac6c9675d57c82affb105697483f28c3b20db4a5104
+src/vrp_diffusion_quantum/quantum/refinement.py,207,np.random.default_rng,        rng = np.random.default_rng(self.seed),f5654d0c64a778a924f04ac6c9675d57c82affb105697483f28c3b20db4a5104
+src/vrp_diffusion_quantum/quantum/refinement.py,284,repair_exchange,"        assignment = repair_exchange(exchange, decode_exchange(exchange, sample.x))",f5654d0c64a778a924f04ac6c9675d57c82affb105697483f28c3b20db4a5104
+src/vrp_diffusion_quantum/quantum/refinement.py,262,repair_reorder,"        order = decoded if decoded is not None else repair_reorder(reorder, sample.x)",f5654d0c64a778a924f04ac6c9675d57c82affb105697483f28c3b20db4a5104
+src/vrp_diffusion_quantum/quantum/refinement.py,591,validate_routes,"    if not validate_routes(instance, current).feasible:",f5654d0c64a778a924f04ac6c9675d57c82affb105697483f28c3b20db4a5104
+src/vrp_diffusion_quantum/quantum/refinement.py,620,validate_routes,"            feasible = validate_routes(instance, [r for r in candidate if r]).feasible",f5654d0c64a778a924f04ac6c9675d57c82affb105697483f28c3b20db4a5104

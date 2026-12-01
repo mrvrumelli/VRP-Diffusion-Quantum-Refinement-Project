@@ -1,0 +1,65 @@
+\section{Discussion and limitations}
+\label{sec:discussion}
+The most consequential finding is the separation between representation
+quality, surrogate ranking and practical routing. Membership scores can
+improve a correlation without changing the best assignment on most local
+problems. Where the energy minimizer changes, its reconstructed route can
+improve or worsen. The fresh primary interval then remains compatible
+with both a modest improvement and a small deterioration. A benefit at
+one stage is insufficient evidence of a useful complete algorithm.
+
+Our coefficient mapping expresses plausible route-grouping preferences,
+but it is not trained to predict the actual cost-to-go of the specified
+nearest-neighbor/2-opt reconstruction. Independent insertion costs and a
+pairwise co-assignment reward cannot model every joint ordering effect.
+The selected worked case illustrates this mismatch rather than providing
+a general explanation for every failed assignment. Improving the
+surrogate would constitute a new formulation requiring a separately
+versioned comparison and untouched evaluation; no such replacement is
+introduced here.
+
+The direct PyVRP comparison is the strongest practical objection to the
+current pipeline. Its substantially lower cost is not explained away by
+small bias effects or by matching a weak local-search implementation.
+Nevertheless, the comparison is bounded: the neural arm uses one archived
+checkpoint per size, short refinement limits and no new tuning, while
+PyVRP is a mature direct solver. The evidence rejects practical
+competitiveness at these tested operating points; it does not prove that
+all diffusion-assisted routing or all local QUBO variants must fail.
+
+The prior controls also delimit the interpretation. A distribution-matched
+geometric score carries no reference-route labels, but reuses the learned
+score distribution. Shuffling alters fixed-route affinities. The oracle
+reproduces one heuristic partition rather than a unique target optimum.
+These are useful controlled alternatives, not exhaustive tests of every
+possible neural signal. No supervised non-diffusion model or calibrated
+temperature variant was evaluated. Weighted membership training and
+reference ambiguity further limit probabilistic interpretations.
+
+Selection conclusions depend on the candidate pool and adaptation.
+The first-round and full-loop outcomes differ, and the common eligible
+pool already contains $P$-informed proposals. The fresh guided ranking is
+not universally better than matched random. Nor can the difference be
+attributed solely to a learned operator once different accepted moves
+cause trajectories to diverge. Classical repair and true-cost sample
+ranking remain substantive computation in every QUBO arm.
+
+Statistically, the independent unit is the graph. Five solver seeds do not
+quantify neural training-seed uncertainty or independent prior-sampling
+uncertainty. The development panel both selected alpha and supplies
+fidelity/control estimates. Secondary comparisons lack multiplicity
+adjustment, and no power or equivalence guarantee follows from a
+confidence interval crossing zero. The fresh uniform panel is an
+independent same-distribution test, not broad generalization to spatial
+regimes, larger CVRPLIB instances, time windows or fleet restrictions.
+
+Finally, timing is incomplete in specific, documented ways. Neural totals
+exclude model loading and training; some local diagnostic build times
+are missing; sampling-time and reconstruction-inclusive budgets differ;
+reference generation partly overlapped development execution. Pure model
+loading and historical training cost are not reconstructed. Archived
+quantum solvers are classical simulations with coverage limits and exact
+expectation optimization, not measurements of a physical finite-shot
+device. These limitations are reflected in the partial experiment
+registry and do not justify replacing absent results with favorable
+assumptions.

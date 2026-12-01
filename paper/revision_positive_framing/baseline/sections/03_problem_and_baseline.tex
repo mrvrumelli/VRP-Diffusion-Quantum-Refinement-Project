@@ -1,0 +1,62 @@
+\section{Problem and frozen constructive baseline}
+\label{sec:problem}
+Let $G=(V,E)$ be a complete Euclidean graph with depot $0$, customer set
+$V_c=\{1,\ldots,n\}$, coordinates $v_i$, demands $q_i\geq0$, and capacity
+$Q>0$. Distances are $d_{ij}=\lVert v_i-v_j\rVert_2$. A feasible solution
+$\R$ is a collection of ordered depot-to-depot routes that visits each
+customer once and has load at most $Q$ on every route. Its objective is
+\begin{equation}
+C(\R)=\sum_{r\in\R}\sum_{(i,j)\text{ consecutive in }(0,r,0)}d_{ij}.
+\label{eq:true-cost}
+\end{equation}
+There are no split deliveries, fixed vehicle charges or fleet-size cap.
+Vehicle count can decrease when an exchange empties a route. Empty routes
+have zero cost and are removed between refinement rounds. Dataset indices
+in the implementation are zero-based customer IDs with the depot omitted;
+the mathematical notation here uses the usual depot/customer separation.
+
+For a supervised reference partition, define
+$M_{ij}=\ind\{i,j\text{ share a route}\}$ for $i\ne j$ and $M_{ii}=0$.
+The learned symmetric matrix $P=(p_{ij})\in[0,1]^{n\times n}$ estimates this
+membership relation, with diagonal zero. It is not an adjacency matrix of
+consecutive visits. Thresholding $P$ need not produce a transitive
+partition, and the learned scores need not be calibrated probabilities.
+Different high-quality reference routes can induce different valid labels.
+
+\subsection{Constructive model and inference}
+The baseline first denoises a symmetrically corrupted binary membership
+matrix. Its pretrained frozen graph-attention node encoder and conditional
+graph denoiser predict clean-pair logits. Inference uses a skipped reverse
+posterior mixture of the two clean binary states; 50 denoising steps
+produce the probability matrix supplied to construction. This is the
+implemented \texttt{posterior\_mixture\_v2} sampler, rather than a claim
+that the present implementation reproduces every CMD training detail.
+
+A global Transformer encodes geometry, normalized demand and depot
+identity. A second Transformer uses global embeddings with a local
+membership mask at threshold $0.5$. Learned feature-wise gated fusion
+combines global and local representations. A capacity-aware dual-pointer
+decoder combines global and local attention; visited and capacity masks
+enforce feasible actions, while a depot action starts a new route.
+Policy training uses a POMO-style shared-baseline objective on multiple
+starts. Evaluation greedily decodes 16 initial-customer starts and retains
+the least-cost feasible solution. The prior and this initial solution are
+cached and shared by all refinement arms for that graph.
+
+Each size uses an archived denoiser and policy checkpoint. No network is
+retrained in the new experimental program, and no new architecture
+ablation is inferred from the pipeline results. Appendix~\ref{app:model}
+lists the checked model settings and checkpoint provenance. Weighted
+membership-classification loss is distinct from minimizing route length;
+its calibration is measured rather than assumed.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{architecture_flow.pdf}
+\caption{Method schematic, not an experimental observation. A frozen neural
+prior supplies construction, proposal ranking and optional coefficient
+bias. Only the assignment/slack bits (or supporting position bits) are
+QUBO decisions. Feasibility and true-cost acceptance follow reconstruction.
+The fresh primary panel contains 96 graphs and five solver seeds per arm.}
+\label{fig:flow}
+\end{figure}

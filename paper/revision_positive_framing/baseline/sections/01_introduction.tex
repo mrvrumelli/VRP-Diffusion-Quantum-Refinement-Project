@@ -1,0 +1,65 @@
+\section{Introduction}
+\label{sec:intro}
+The capacitated vehicle routing problem (CVRP) couples customer grouping
+with visit ordering. A predictor that places nearby customers in the same
+route can be useful without specifying either a feasible partition or an
+efficient visiting order. This distinction becomes consequential when
+learned grouping preferences enter an optimization objective: optimizing
+that objective need not optimize the routes ultimately constructed from it.
+
+Constraints Matrix Diffusion (CMD) predicts customer co-membership and
+incorporates the resulting structure into an autoregressive routing
+policy~\cite{wang2026cmd}. We study a subsequent use of the same type of
+information. Starting from frozen feasible neural routes, a local operator
+reassigns a bounded set of customers between two routes. A fixed matrix of
+predicted same-route probabilities supplies route-affinity costs and
+pairwise co-assignment preferences to a quadratic unconstrained binary
+optimization (QUBO) objective. Its decision variables remain ordinary
+route-assignment bits and capacity slack bits. No diffusion-matrix entry
+is optimized as a binary QUBO variable.
+
+There are three reasons to separate this coefficient construction from a
+claim of routing improvement. First, the geometric exchange objective is
+already a surrogate: independent insertion estimates do not capture the
+interactions introduced by route reconstruction. Second, increasing the
+bias also increases the capacity-penalty bound, potentially changing
+annealing behavior independently of the information in the prior.
+Third, decoding, capacity repair, nearest-neighbor ordering, 2-opt and
+incumbent retention can account for improvements that a minimum-energy
+assignment does not provide. Testing only the final incumbent obscures
+these mechanisms; testing only energy obscures the routing objective.
+
+Our questions are therefore: \textbf{RQ1}, does conditioning improve
+energy--reconstructed-cost agreement? \textbf{RQ2}, does learned information
+add value beyond neutral, shuffled or geometric controls, and how does
+proposal ranking affect the result? \textbf{RQ3}, does the complete
+refinement improve feasible routing outcomes at a useful computational
+cost? A secondary \textbf{RQ4} concerns the behavior of archived simulated
+quantum solvers; these historical measurements are separated from the new
+positive-bias evaluation.
+
+The answers are mixed or negative under the tested protocol. Development
+rank correlation improves, but the exact energy-minimum regret comparison
+is unresolved. An independent, frozen 96-graph evaluation likewise does
+not resolve a final-cost benefit of positive bias. Geometry and shuffled
+controls do not establish an information advantage for the diffusion
+prior. Moreover, the practical direct classical baseline remains stronger.
+These findings motivate an empirical study of the limits of learned
+guidance rather than a claim of a superior routing algorithm.
+
+The paper makes three bounded contributions:
+\begin{enumerate}
+\item A code-traced description and algebraic audit of a fixed-prior
+two-route assignment objective, including its constants, capacity slack,
+penalty widening and decision-variable semantics.
+\item An exhaustive local-fidelity analysis and controlled prior/selection
+comparisons that distinguish energy minimization from reconstructed
+routing cost and feasible incumbent improvement.
+\item An independent graph-paired evaluation with recorded negative and
+inconclusive results, explicit classical competitors, and reproducible
+accounting of the experimental scope and its omissions.
+\end{enumerate}
+The contribution is the inspected construction and evidence, without a
+priority claim for learned QUBO regularization or conventional binary
+encodings. The frozen constructive architecture supplies a common starting
+point; its components are not causally validated by the refinement study.

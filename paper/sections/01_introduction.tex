@@ -1,0 +1,70 @@
+\section{Introduction}
+\label{sec:intro}
+Learned structural models for vehicle routing describe which customers
+are likely to share a vehicle, while local optimization requires an
+explicit objective over route modifications. This paper connects these
+representations: a frozen diffusion-predicted membership matrix becomes
+the coefficients of a bounded two-route exchange QUBO, and sampled
+assignments become feasible routes through a shared reconstruction and
+acceptance interface. The resulting module supports classical QUBO
+sampling and resource-bounded simulated quantum exploration within the
+same routing pipeline.
+
+Constraints Matrix Diffusion (CMD) learns customer co-membership and
+incorporates it into constructive routing~\cite{wang2026cmd}. We investigate
+how that information can also guide post-construction reassignment.
+Movable customers receive binary route-assignment variables; fixed
+membership probabilities determine unary route affinities and quadratic
+co-assignment preferences. Capacity slack and squared penalties encode
+integral load constraints. The prior is a fixed structural input, while
+assignment and slack are the decisions. This makes the learned influence
+explicit without changing conventional QUBO variable semantics.
+
+The coefficients describe the structural preferences being optimized;
+the capacity bound specifies which ground states are feasible; and the
+reconstruction rule determines the routes whose costs matter in CVRP.
+These layers need separate evaluation because independent insertion
+estimates, joint customer moves and route ordering can induce different
+rankings. Repair and true-cost reranking are likewise substantive
+operations, rather than details interchangeable with energy minimization.
+
+Bounded local QUBOs provide an interface for studying these questions
+under limited logical resources. Here, ``quantum-compatible'' describes
+the binary quadratic formulation and solver interface. Actual device
+embedding, noise and circuit-resource performance require separate
+evaluation. Exact local enumeration supplies a formulation reference,
+classical search and SA calibrate operational behavior, and direct PyVRP
+provides full-instance quality and compute context. Historical small
+statevector QAOA and simulated quantum annealing (SQA) characterize
+additional backends on their own archived panels.
+
+We make three scientific contributions:
+\begin{enumerate}
+\item \textbf{Formulation and interface.} A diffusion-conditioned local
+exchange objective maps fixed route-membership predictions into unary
+and pairwise coefficients. Its explicit decomposition includes constants,
+slack and a capacity-penalty bound, followed by reconstruction and strict
+feasible true-cost acceptance.
+\item \textbf{Representation-to-objective analysis.} Exhaustive feasible
+assignment enumeration separates energy ranking, argmin reconstruction
+regret and top-four retrieval. Stage diagnostics distinguish sampled
+feasibility, classical repair, reconstruction and incumbent retention.
+Selected-development results identify improved rank agreement and its
+relationship to the assignments returned by the pipeline.
+\item \textbf{Benchmark-oriented solver characterization.} Graph-paired
+refinement comparisons, prior/selector controls and classical reference
+solvers assess transfer to final routes. Separately identified archived
+QAOA/SQA variants characterize simulated solver behavior under explicit
+logical-resource and sampling restrictions.
+\end{enumerate}
+
+The empirical questions concern objective fidelity (RQ1), the additional
+information and selection effects of learned guidance (RQ2), practical
+reconstructed refinement (RQ3), and historical simulated solver behavior
+(secondary RQ4). Development evidence is exploratory because it also
+selects the bias strength. A frozen 96-graph independent evaluation tests
+the primary final-cost contrast, whose interval includes zero. This
+distinction keeps the local ranking insight separate from an unresolved
+end-to-end effect. The contribution is the specific coefficient mapping,
+interface and mechanism analysis; assignment encodings, structural
+diffusion and learned search already have substantial prior literature.

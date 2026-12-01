@@ -1,0 +1,78 @@
+\section{Quantum-compatible and classical refinement framework}
+\label{sec:framework}
+The interface connects a frozen prior to routing through five operations:
+select a neighborhood, build its energy, obtain candidate assignments,
+reconstruct feasible routes and accept a strict true-cost improvement.
+Figure~\ref{fig:flow} distinguishes the paths evaluated on the new panel
+from the historical simulated backends. A backend can change without
+changing the meaning of the prior or the route-cost acceptance criterion.
+The interface is solver-independent; the evaluated algorithms still have
+different search spaces, clocks and stopping rules.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{architecture_flow.pdf}
+\caption{Refinement interface and evidence boundaries. Solid blue paths
+are evaluated with classical SA/search on the fresh 96-graph panel,
+five solver seeds per local arm. The dashed simulated QAOA/SQA branch
+belongs only to separate historical alpha-zero panels. Fixed $P$
+conditions selection and coefficients; assignment/slack bits are optimized.
+All candidates pass through reconstruction and true-cost acceptance.
+This schematic reports no physical-device execution.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Proposal selection and adaptive acceptance}
+The fresh arms build a common eligible pool from uncertain-customer and
+geometry-oriented two-route exchange generators, deduplicate it, and
+match proposal counts and movable-size strata. Guided ranking minimizes
+the mean movable-customer affinity margin $|a_{ia}-a_{ib}|$; matched-random
+ranking uses a deterministic hash in that same pool. The factor therefore
+compares rankings within a partly $P$-dependent candidate generator.
+
+\begin{enumerate}
+\item Infer and cache $P$ and a feasible neural incumbent $\R_0$ once.
+\item At each round, build and rank the eligible pool and propose at most
+two neighborhoods under the frozen size-stratum rule.
+\item Extract each still-applicable neighborhood and build its QUBO, or
+pass its assignment/reconstruction problem to the classical backend.
+\item For SA, collect the prescribed reads, discard slack for decoding,
+and greedily repair capacity violations using the geometric surrogate.
+Failed repairs supply no candidate.
+\item Deduplicate repaired assignments, reconstruct routes and select the
+least true-cost feasible candidate. Recheck full-instance feasibility.
+\item Accept only if $C(\R')<C(\R)-10^{-9}$. Remove empty routes and stop
+after a no-improvement round or the three-round cap.
+\end{enumerate}
+Frozen first-round controls retain the same extracted inputs. Adaptive
+loops change later routes and neighborhoods after accepted moves, so
+full trajectories cease to be identical even with a shared initialization.
+
+\subsection{Distinct roles of reference solvers}
+Exact feasible-assignment enumeration gives the best reconstruction
+within a fixed exchange; Held--Karp supplies the corresponding exact
+reorder-path reference. These isolate formulation and sampling effects
+without certifying global CVRP optimality. Relocate/swap restarts assess
+classical search on the assignment module. SA and uniform bitstrings
+characterize energy-biased versus neutral QUBO sampling with shared
+postprocessing. Direct PyVRP solves the full instance independently and
+provides a mature quality/compute yardstick. These roles do not imply
+common total budgets or identical feasible search spaces.
+
+\subsection{Historical simulated quantum backends}
+The archived reserved panel uses depth-one NumPy statevector QAOA,
+at most 16 logical qubits, four COBYLA starts and exact energy-expectation
+optimization. Its 1,024 terminal samples and at most 50 retained distinct
+low-energy states precede shared decoding; a matched uniform-state
+control uses the same retention/cutoff rule. A separate historical
+development panel uses path-integral Monte Carlo SQA. Both historical
+studies use alpha zero and remain distinct from the fresh positive-bias
+SA evaluation. Their outcomes, failures, skips and elapsed times are
+reported in Appendix~\ref{app:quantum}.
+
+The logical cutoff, depth and sample restrictions permit NISQ-inspired
+solver characterization, while statevector expectations and classical
+SQA exclude physical noise and finite-shot expectation-estimation cost.
+Quantum compatibility therefore establishes a modeling interface.
+Compact constraints and feasible-state mixers offer future design
+alternatives~\cite{hadfield2019alternating}; they are not evaluated
+variants of the present formulation.

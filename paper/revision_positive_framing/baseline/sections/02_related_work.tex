@@ -1,0 +1,63 @@
+\section{Related work}
+\label{sec:related}
+\paragraph{Constructive routing and structural diffusion.}
+Attention-based routing~\cite{kool2019attention} and POMO's multi-start
+reinforcement learning~\cite{kwon2020pomo} supply established foundations
+for learned construction. Discrete-state diffusion~\cite{austin2021discrete}
+provides a general denoising framework. DIFUSCO represents combinatorial
+solutions with graph-based diffusion and evaluates traveling-salesperson
+and independent-set problems~\cite{sun2023difusco}. CMD specifically learns
+a route-membership matrix and uses it in routing construction~\cite{wang2026cmd}.
+Our neural baseline is CMD-inspired; neither membership prediction nor
+global/local feature integration is introduced here. We investigate a
+fixed prediction after construction, in local assignment coefficients.
+
+\paragraph{Learned improvement and classical routing.}
+NeuRewriter learns region and rewriting choices for iterative
+improvement~\cite{chen2019rewriter}; Learning to Delegate learns which
+routing subproblems to pass to a subsolver~\cite{li2021delegate}.
+NeuroLKH uses predicted edge scores and node penalties to guide candidate
+sets and transformed distances~\cite{xin2021neurolkh}. These works already
+establish that learning can influence search location and search costs.
+Our use of a fixed same-route prior differs from training a move-selection
+policy or predicting tour adjacency, but this difference alone does not
+establish methodological novelty or practical superiority.
+
+Hybrid genetic search and SWAP* provide strong classical CVRP
+methods~\cite{vidal2022hgs}. PyVRP supplies a high-performance implementation
+of hybrid genetic search~\cite{wouda2024pyvrp} and is the direct competitor
+in our fresh panel. Local relocate/swap implementations are useful
+controls on identical extracted subproblems, but parity with them would
+not establish competitiveness with direct classical CVRP optimization.
+
+\paragraph{QUBO formulations and hybrid quantum methods.}
+Binary encodings and squared penalties are standard tools in QUBO/Ising
+modeling~\cite{lucas2014ising,glover2019qubo}. Position variables encode an
+order, while assignment variables encode a partition; auxiliary slack
+turns integral inequalities into equalities. Our formulation uses these
+conventional semantics. Its learned terms modify preferences among local
+assignments and do not replace the feasibility encoding.
+
+QAOA alternates objective and mixing operators~\cite{farhi2014qaoa}.
+Warm-started quantum optimization uses information from classical
+relaxations in initialization~\cite{egger2021warmstart}; that mechanism
+differs from changing the objective coefficients with a learned matrix.
+Holliday, Osaba and Luu formulate route-wise TSP QUBOs within a hybrid
+tabu search and report D-Wave Advantage execution~\cite{holliday2026hqts}.
+Their work is an existing hybrid classical/quantum CVRP refinement method,
+so neither route-wise QUBO refinement nor hybridization is new here.
+Our exchange changes route membership, and our new experiments use
+classical simulated annealing. The archived QAOA and simulated quantum
+annealing (SQA) results are classical simulations and are not hardware
+measurements.
+
+\paragraph{Positioning of the present study.}
+The narrowly specified object is a route-affinity and pairwise
+co-assignment coefficient mapping from fixed learned probabilities to a
+bounded exchange QUBO. Related learned search, cost transformation,
+penalty modeling and quantum/classical hybridization make a broad
+``learning plus QUBO'' novelty claim inappropriate. A focused literature
+search through 20 October 2026 supports the comparisons above, not a
+proof of priority. The accompanying related-work matrix records variable
+semantics, learned inputs, feasibility treatment and overlap. We do not
+use ``first'' or infer novelty from an inconclusive empirical outcome.

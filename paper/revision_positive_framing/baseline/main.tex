@@ -1,0 +1,69 @@
+\providecommand{\paperroot}{./}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{float}
+\graphicspath{{\paperroot figures/}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\artifact}[1]{\path{#1}}
+\newcommand{\papertable}[1]{\input{\paperroot tables/#1.tex}}
+\newtheorem{proposition}{Proposition}
+\title{A Controlled Study of Diffusion-Guided Local QUBO Optimization\\
+for Capacitated Vehicle Routing}
+\author{Merve \and Hassan \and Mustafa Mert}
+\date{20 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Predicted customer route membership can guide constructive vehicle routing,
+but its value as a local optimization objective is less direct. We examine
+a diffusion-conditioned two-route exchange QUBO whose binary variables
+assign movable customers to routes; a fixed learned probability matrix
+changes its linear and quadratic coefficients. Independent equation checks
+and exhaustive assignment enumeration distinguish surrogate energy from
+the cost of deterministically reconstructed feasible routes. On 96 frozen
+development subproblems from 24 graphs, a selected positive bias increases
+mean subproblem Spearman correlation from 0.374 to 0.418, but its change in
+graph-averaged energy-minimum routing regret remains inconclusive. After
+freezing the protocol, we generate 96 independent graphs with 20, 50, or
+100 customers and compare biased and unbiased simulated annealing using
+five solver seeds. The mean paired heuristic-reference gap difference is
+$-0.131$ percentage points, with a 95\% graph-bootstrap interval of
+$[-0.321,0.032]$. Development controls do not resolve an advantage over
+geometry-derived or shuffled priors. Direct PyVRP achieves substantially
+better routing quality with lower observed mean elapsed time than the
+tested learned pipeline. These results establish neither reliable
+final-cost improvement from the bias nor quantum advantage. They identify
+surrogate fidelity, classical reconstruction, and computation accounting
+as necessary parts of evaluating learned local QUBO guidance.
+\end{abstract}
+\noindent\textbf{Keywords:} capacitated vehicle routing; learned guidance;
+diffusion; QUBO; surrogate fidelity; local search; reproducibility.
+
+\input{\paperroot sections/01_introduction.tex}
+\input{\paperroot sections/02_related_work.tex}
+\input{\paperroot sections/03_problem_and_baseline.tex}
+\input{\paperroot sections/04_qubo_method.tex}
+\input{\paperroot sections/05_experimental_design.tex}
+\input{\paperroot sections/06_results.tex}
+\input{\paperroot sections/07_discussion.tex}
+\input{\paperroot sections/08_conclusion.tex}
+\bibliographystyle{plainnat}
+\bibliography{\paperroot references}
+\appendix
+\input{\paperroot appendix/01_algebra_and_model.tex}
+\input{\paperroot appendix/02_secondary_results.tex}
+\input{\paperroot appendix/03_reproducibility.tex}
+\end{document}

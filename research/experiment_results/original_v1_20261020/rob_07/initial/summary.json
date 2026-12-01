@@ -1,0 +1,54 @@
+{
+ "examples": "C:\\Users\\Administrator\\Documents\\GitHub\\VRP-Diffusion-Quantum-Refinement-Project\\research\\experiment_results\\original_v1_20261020\\rob_07\\dataset_manifest.json",
+ "assignment": {
+  "20": {
+   "policy": "outputs/policy/policy_reinforce_s7799_n20_heldout_cuda_20260828T081136097007Z/checkpoints/best.pt",
+   "policy_sha256": "6b2a840c897f4c8d55b368005c918bd4616ad030a5b9357f946efd034a308877",
+   "prior": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n20_cuda_20260816T145222731562Z/checkpoints/best.pt",
+   "prior_sha256": "6ff75ed0ae7c4d2981ab41440b9dd5787d83ab18ae9ad712987bbd9941f02b0c"
+  },
+  "50": {
+   "policy": "outputs/policy/policy_reinforce_s7799_n50_heldout_cuda_20260828T082044076031Z/checkpoints/best.pt",
+   "policy_sha256": "fd254a1300b444b4f9eeee40dca02967a4feb5eefbfcc902fff75a0cedade233",
+   "prior": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n50_cuda_20260816T150806474465Z/checkpoints/best.pt",
+   "prior_sha256": "b0a37f8e513248280586efa0f64f0a5c4108f94f592e8e5d3cedc6b20e425626"
+  },
+  "100": {
+   "policy": "outputs/policy/policy_reinforce_s7799_n100_starts16_cuda_20260924T165104398879Z/checkpoints/best.pt",
+   "policy_sha256": "03dc96e6cd1fa0fa4704bcaa406548acb895f430002a952060998be1bd8333ce",
+   "prior": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n100_cuda_20260816T152405895038Z/checkpoints/best.pt",
+   "prior_sha256": "83356d0b4bc09ed56002c8da591ab529334e9f533088460fca2b7728b1d8e688"
+  }
+ },
+ "starts": 16,
+ "steps": 50,
+ "seed": 0,
+ "sampler": "posterior_mixture_v2",
+ "references": "instance labels",
+ "by_size": {
+  "20": {
+   "instances": 32,
+   "feasible": 32,
+   "mean_gap_percent": 8.512217198862599,
+   "mean_prior_seconds": 1.8122831906257488,
+   "mean_policy_seconds": 0.24762660937813052,
+   "mean_total_seconds": 2.0599098000038794
+  },
+  "50": {
+   "instances": 32,
+   "feasible": 32,
+   "mean_gap_percent": 21.105266767931287,
+   "mean_prior_seconds": 2.104870534373731,
+   "mean_policy_seconds": 0.7165693374990951,
+   "mean_total_seconds": 2.821439871872826
+  },
+  "100": {
+   "instances": 32,
+   "feasible": 32,
+   "mean_gap_percent": 24.700260658785318,
+   "mean_prior_seconds": 3.686091796875189,
+   "mean_policy_seconds": 1.2177973718780777,
+   "mean_total_seconds": 4.903889168753267
+  }
+ }
+}

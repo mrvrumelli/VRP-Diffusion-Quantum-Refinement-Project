@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-10-20T13:42:38.808999+00:00",
+  "per_size": 1,
+  "alphas": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "reads": 8,
+  "sweeps": 32,
+  "source_commit": "3c0cb684546ee5e048f6f7e273c556f31bf50c20",
+  "max_m": 8,
+  "max_candidates_per_graph": 4,
+  "status": "exploratory",
+  "oracle_used_for_selection": false,
+  "selection_rule": "minimum graph-mean feasible argmin regret of actual diffusion P; ties smaller positive alpha"
+}

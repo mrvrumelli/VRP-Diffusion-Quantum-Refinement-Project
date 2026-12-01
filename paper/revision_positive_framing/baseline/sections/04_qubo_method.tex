@@ -1,0 +1,197 @@
+\section{Diffusion-conditioned local QUBO refinement}
+\label{sec:method}
+\subsection{Two-route exchange and reconstruction}
+Select routes $a,b$ and a set $U=\{u_1,\ldots,u_m\}$ of movable customers.
+The remaining customers $F_a,F_b$ retain route membership, with fixed
+loads $f_r=\sum_{j\in F_r}q_j$. The bit $y_i=1$ assigns $u_i$ to route
+$a$, and $y_i=0$ assigns it to $b$. The resulting loads are
+\begin{equation}
+L_a=f_a+\sum_iq_{u_i}y_i,\qquad
+L_b=f_b+\sum_iq_{u_i}(1-y_i).
+\label{eq:loads}
+\end{equation}
+We write $\F=\{y\in\{0,1\}^m:L_a,L_b\leq Q\}$ for feasible assignments.
+Extracted neighborhoods inherit at least the feasible incumbent assignment.
+
+Given an assignment, reconstruction sorts each route's customer IDs,
+applies deterministic nearest-neighbor ordering and then 2-opt. All
+customers in the two affected routes can change visit order, including
+fixed customers; ``fixed'' means fixed membership, not fixed position.
+Write $\rho(y)$ for the reconstructed full solution, with other routes
+unchanged. The best enumerated assignment under $C(\rho(y))$ is a local
+reconstruction reference, not a globally optimal CVRP solution.
+
+\subsection{Geometric surrogate}
+Let $I_{ir}$ be the cheapest single insertion of $u_i$ into the fixed
+customers of route $r$, in their incumbent order, with depot boundaries:
+\begin{equation}
+I_{ir}=\min_{(j,k)\text{ consecutive in }(0,F_r,0)}
+       (d_{j,u_i}+d_{u_i,k}-d_{jk}).
+\end{equation}
+Define $t_{ij}(y)=1-y_i-y_j+2y_iy_j=\ind\{y_i=y_j\}$ and
+$g_{ij}=\gamma d_{u_i,u_j}/\max(m-1,1)$ for $i<j$. The geometric objective is
+\begin{equation}
+S(y)=\sum_i\big[y_iI_{ia}+(1-y_i)I_{ib}\big]
+        +\sum_{i<j}g_{ij}t_{ij}(y),\qquad\gamma=1.
+\label{eq:surrogate}
+\end{equation}
+The insertion terms neglect simultaneous-insertion interactions; dispersion
+discourages co-assigning distant movable customers. Neither term computes
+the route ordering subsequently selected by $\rho$.
+
+\subsection{Fixed-prior coefficient bias}
+Route affinities and the geometric scale are
+\begin{equation}
+a_{ir}=\begin{cases}|F_r|^{-1}\sum_{j\in F_r}p_{u_i,j},&F_r\ne\varnothing,\\
+1/2,&F_r=\varnothing,\end{cases}
+\qquad s=\operatorname{mean}\{I_{ir}:I_{ir}>0\},
+\end{equation}
+with $s=1$ when there is no positive insertion cost. The probability-mode
+bias is
+\begin{align}
+B(y;P)&=s\sum_i\big[y_i(1-a_{ia})+(1-y_i)(1-a_{ib})\big]\nonumber\\
+ &\quad+\sum_{i<j}w_{ij}t_{ij}(y),
+ \qquad w_{ij}=s(1-2p_{u_i,u_j}).
+\label{eq:bias}
+\end{align}
+High affinity lowers route-assignment cost; a pair with $p_{u_i,u_j}>1/2$
+receives a negative co-assignment preference. These are soft preferences,
+not transitivity or feasibility constraints.
+
+We use the upper-triangle convention
+$E(z)=\kappa+\sum_i h_i z_i+\sum_{i<j}J_{ij}z_i z_j$;
+off-diagonal coefficients are counted once. The bias-only increments are
+\begin{align}
+\Delta\kappa&=\alpha s\sum_i(1-a_{ib})+\alpha\sum_{i<j}w_{ij},\nonumber\\
+\Delta h_i&=\alpha\left[s(a_{ib}-a_{ia})-
+                       \sum_{j\ne i}w_{\min(i,j),\max(i,j)}\right],\nonumber\\
+\Delta J_{ij}&=2\alpha w_{ij},\qquad i<j.
+\label{eq:increments}
+\end{align}
+The constant must be retained when checking energies, even though it does
+not alter the minimizer. These increments exclude the separate changes to
+capacity-penalty coefficients described below. Throughout, $P$ is fixed;
+$y$ and auxiliary slack are the optimized bits.
+
+The implemented confidence mode replaces $1-p$ by
+$(1-p)|2p-1|$ and $1-2p$ by $(1-2p)|2p-1|$.
+For affinities, confidence is applied after averaging fixed-route
+probabilities. Appendix~\ref{app:algebra} gives its coefficient mapping.
+Both modes enter correctness checks; the new primary evaluation freezes
+\emph{probability mode} and $\alpha=0.25$.
+
+\subsection{Capacity slack and penalty dominance}
+For an active route constraint, encode $u_r\in\{0,\ldots,Q-f_r\}$ as a
+weighted sum of binary slack bits. Given integral bound $H>0$, let
+$b=\lfloor\log_2H\rfloor+1$ and use weights
+\begin{equation}
+1,2,\ldots,2^{b-2},\quad H-(2^{b-1}-1).
+\label{eq:slack}
+\end{equation}
+For $b=1$ this list contains only $H=1$; for $H=0$ it is empty. The subset
+sums cover exactly $0,\ldots,H$, possibly with multiple representations.
+Capacities and demands must be integral for this exact encoding. A
+constraint with $f_r+\sum_iq_{u_i}\leq Q$ cannot bind and is omitted.
+An active constraint can have zero slack bits when $Q-f_r=0$.
+
+The full objective is
+\begin{equation}
+E_\alpha(y,u;P)=S(y)+\alpha B(y;P)
+       +A_\alpha\sum_{r\text{ active}}(L_r(y)+u_r-Q)^2.
+\label{eq:full-energy}
+\end{equation}
+The second route is implemented equivalently as
+$\sum_iq_{u_i}y_i-u_b=f_b+\sum_iq_{u_i}-Q$.
+For probability mode, a bound on the range of the unconstrained objective is
+\begin{align}
+D_\alpha&=\sum_i|I_{ia}-I_{ib}|+\sum_{i<j}g_{ij}\nonumber\\
+&\quad+\alpha\left[s\sum_i|a_{ib}-a_{ia}|+
+                         \sum_{i<j}|w_{ij}|\right],\nonumber\\
+A_\alpha&=1.5\max(D_\alpha,10^{-9}).
+\label{eq:penalty-bound}
+\end{align}
+\begin{proposition}
+If a feasible assignment exists and demands, fixed loads and capacity are
+integral, every capacity-violating state has greater energy than every
+feasible assignment represented with zero penalty under the default
+$A_\alpha$ in Eq.~\eqref{eq:penalty-bound}.
+\end{proposition}
+\begin{proof}
+The objective range over assignments is bounded by $D_\alpha$ by summing
+the absolute linear-choice differences and pairwise term ranges. Every
+feasible assignment has representable nonnegative slack for each active
+constraint and hence a zero-penalty state. Any capacity violation produces
+an integral equality residual of magnitude at least one for any
+nonnegative slack, so pays at least $A_\alpha>D_\alpha$. Inactive
+constraints are feasible for every assignment. The penalty therefore
+dominates any improvement in the unconstrained objective.
+\end{proof}
+This is a ground-state assignment-feasibility statement. It does not make
+arbitrary sampled states feasible, nor does it compare feasible states
+with deliberately incorrect slack. Larger $A_\alpha$ also changes
+coefficient ranges and the annealer's scaled temperature schedule. We
+therefore include an unbiased objective with the widened positive-bias
+penalty as an explicit control. With flat $p_{ij}=1/2$, probability-mode
+bias is the constant $sm/2$; its span is zero, so it neither changes the
+assignment ranking nor widens the default penalty.
+
+\subsection{Supporting reorder operator}
+For $k$ customers in a route segment, $x_{ip}=1$ places customer $i$ at
+position $p$. Boundary-inclusive path length is quadratic in these
+$k^2$ bits, with one-hot penalties
+\begin{equation}
+A_x\sum_i(\sum_p x_{ip}-1)^2+
+A_x\sum_p(\sum_i x_{ip}-1)^2.
+\end{equation}
+On valid permutations, the unbiased objective equals the exact segment
+path cost. Held--Karp dynamic programming~\cite{held1962dynamic} supplies
+an exact order control. Invalid states are repaired by a subset dynamic
+program that first maximizes agreement with the sampled bits and then
+minimizes path cost. The optional transition bias uses membership as a
+proxy for adjacency, which is intrinsically limited: an ideal membership
+oracle is constant across customers already in one route and cannot
+identify their best order. Reorder correctness is checked separately;
+the fresh primary experiment concerns exchange only.
+
+\subsection{Proposal selection, sampling and acceptance}
+\label{sec:algorithm}
+The fresh arms build a common eligible pool from archived uncertain-customer
+and geometry-oriented two-route exchange generators, deduplicate it, and
+match proposal counts and movable-size strata. Guided ranking minimizes
+the mean movable-customer value $|a_{ia}-a_{ib}|$. A matched-random arm
+uses deterministic hash ranking in the same eligible pool. Thus this
+factor tests \emph{ranking within a shared, partly $P$-dependent pool},
+not complete removal of learned information from neighborhood generation.
+
+For clarity, one refinement run is:
+\begin{enumerate}
+\item Infer and cache $P$ and a feasible neural incumbent $\R_0$ once.
+\item At each round, build and rank the eligible exchange pool. Propose
+at most two neighborhoods, using the frozen size-stratum rule.
+\item Extract each still-applicable neighborhood. Build the unbiased or
+biased QUBO with its default penalty, or apply the chosen classical solver.
+\item For SA, collect the prescribed reads, discard slack when decoding,
+and greedily repair capacity-violating assignment prefixes using the
+geometric surrogate. A failed repair yields no candidate from that read.
+\item Deduplicate repaired assignments; reconstruct their routes and
+select the least true-cost feasible candidate, rather than the least-energy
+sample. Recheck full-instance feasibility.
+\item Accept only if $C(\R')<C(\R)-10^{-9}$. Stop after a no-improvement
+round or the three-round cap; remove empty routes between rounds.
+\end{enumerate}
+Other solver backends share this interface. Frozen first-round experiments
+evaluate the same extracted inputs without adaptive changes. In full
+loops, accepted moves change later routes and neighborhoods; different
+arms do not share identical subsequent subproblems.
+
+\subsection{Size and computational implications}
+Exchange uses $m+b_a+b_b$ bits, where an omitted or zero-bound slack
+contributes no bits. Capacity squares couple demands and slack densely;
+the assignment bias has up to $m(m-1)/2$ pair terms. Its pairwise scale can
+grow quadratically with $m$, whereas the insertion sum grows linearly;
+the implemented dispersion term alone is normalized by $m-1$. These are
+properties to measure, not evidence that one scale is an implementation
+error. A dense QUBO representation requires quadratic storage in the
+logical bit count, and exhaustive assignment evaluation requires up to
+$2^m$ reconstructions. Reconstruction and repair are additional costs.
+No complexity advantage over classical routing follows from the encoding.

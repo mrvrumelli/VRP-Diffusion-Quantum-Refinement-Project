@@ -1,0 +1,95 @@
+\section{Background and related work}
+\label{sec:related}
+\paragraph{Constructive routing and structural diffusion.}
+Attention-based routing~\cite{kool2019attention} and POMO's multi-start
+reinforcement learning~\cite{kwon2020pomo} supply established foundations
+for learned construction. Discrete-state diffusion~\cite{austin2021discrete}
+provides a general denoising framework. DIFUSCO represents combinatorial
+solutions with graph-based diffusion and evaluates traveling-salesperson
+and independent-set problems~\cite{sun2023difusco}. CMD specifically learns
+a route-membership matrix and uses it in routing construction~\cite{wang2026cmd}.
+Our neural baseline is CMD-inspired; neither membership prediction nor
+global/local feature integration is introduced here. We investigate a
+fixed prediction after construction, in local assignment coefficients.
+
+\paragraph{Learned improvement and classical routing.}
+NeuRewriter learns region and rewriting choices for iterative
+improvement~\cite{chen2019rewriter}; Learning to Delegate learns which
+routing subproblems to pass to a subsolver~\cite{li2021delegate}.
+NeuroLKH uses predicted edge scores and node penalties to guide candidate
+sets and transformed distances~\cite{xin2021neurolkh}. These works already
+establish that learning can influence search location and search costs.
+Our use of a fixed same-route prior differs from training a move-selection
+policy or predicting tour adjacency, but this difference alone does not
+establish methodological novelty or practical superiority.
+
+Hybrid genetic search and SWAP* provide strong classical CVRP
+methods~\cite{vidal2022hgs}. PyVRP supplies a high-performance implementation
+of hybrid genetic search~\cite{wouda2024pyvrp}. It supplies the full-instance
+quality/compute benchmark in our fresh panel; local relocate/swap controls
+instead characterize search on an extracted assignment problem.
+
+\paragraph{Learned formulations and objective surrogates.}
+Xue and Gao learn reduced-variable surrogate models for generalized
+assignment with routing constraints~\cite{xue2026formulate}. Okada, Otaki
+and Yoshida learn a quadratic charging-station objective through Bayesian
+optimization, with route and battery feasibility assessed by a separate
+evaluator~\cite{okada2026charging}. These are direct precedents for learned
+surrogates and QUBO coefficient learning in routing-related systems.
+Here, the coefficients follow an explicit fixed-prior affinity mapping;
+they are not fitted to reconstructed route-cost targets. This distinction
+specifies the present objective and its alignment question, rather than
+claiming priority for learned quadratic optimization.
+
+\paragraph{QUBO formulations and hybrid quantum methods.}
+Binary encodings and squared penalties are standard tools in QUBO/Ising
+modeling~\cite{lucas2014ising,glover2019qubo}. Position variables encode an
+order, while assignment variables encode a partition; auxiliary slack
+turns integral inequalities into equalities. Our formulation uses these
+conventional semantics. Its learned terms modify preferences among local
+assignments and do not replace the feasibility encoding.
+
+QAOA alternates objective and mixing operators~\cite{farhi2014qaoa}.
+Warm-started quantum optimization uses information from classical
+relaxations in initialization~\cite{egger2021warmstart}; that mechanism
+differs from changing the objective coefficients with a learned matrix.
+Constraint-preserving alternating operators offer a different route to
+feasible-subspace search~\cite{hadfield2019alternating}, relevant to future
+alternatives to capacity-slack penalties.
+Holliday, Osaba and Luu formulate route-wise TSP QUBOs within a hybrid
+tabu search and report D-Wave Advantage execution~\cite{holliday2026hqts}.
+Their work is an existing hybrid classical/quantum CVRP refinement method,
+so neither route-wise QUBO refinement nor hybridization is new here.
+Our exchange changes route membership, and our new experiments use
+classical simulated annealing. The archived QAOA and simulated quantum
+annealing (SQA) results are classical simulations and are not hardware
+measurements.
+
+\paragraph{Positioning of the present study.}
+Table~\ref{tab:positioning} locates the proposed mapping and interface
+among these mechanisms. The meaningful question is how an explicit
+membership-derived energy ranks reconstructed local routes, including
+its penalty and postprocessing effects. The focused literature search
+through 20 October 2026 supports this positioning without establishing
+priority. The fuller related-work matrix records individual references.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Mechanism comparison. ``Classical'' and ``device'' describe the
+cited work's evaluation, not this study's hardware. Learned signals,
+decision semantics and feasibility interfaces define the comparison.}
+\label{tab:positioning}
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}XXX@{}}
+\toprule
+Work / scope & Decisions and learned signal & How information enters & Feasibility / evidence\\
+\midrule
+CMD~\cite{wang2026cmd} & Constructive route choices; membership matrix & Structural guidance to policy & Feasible decoder; neural routing experiments\\
+NeuRewriter / Delegate~\cite{chen2019rewriter,li2021delegate} & Local rewrite or subproblem choice & Learned search location/action & Operator/subsolver with acceptance; classical\\
+NeuroLKH~\cite{xin2021neurolkh} & Tours; edge scores and node penalties & Candidate sets and transformed costs & Tour search; classical\\
+Learn to Formulate~\cite{xue2026formulate} & Reduced assignment surrogate & Learned model parameters & Reconstructed constraints; classical routing-related evidence\\
+Okada et al.~\cite{okada2026charging} & Station bits; learned quadratic response & Bayesian surrogate search & Route/battery evaluator; reported QA and classical solvers\\
+HQTS~\cite{holliday2026hqts} & Route-wise TSP bits; no learned prior & QUBO routing inside tabu search & Hybrid feasibility handling; reported D-Wave device\\
+Present formulation & Local route-assignment/slack bits; fixed membership & Unary affinity and pairwise coefficients & Penalty, repair, rebuild, accept; fresh SA and separate historical simulations\\
+\bottomrule
+\end{tabularx}
+\end{table}

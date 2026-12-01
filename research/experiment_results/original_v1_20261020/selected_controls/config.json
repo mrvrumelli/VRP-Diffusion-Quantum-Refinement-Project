@@ -1,0 +1,13 @@
+{
+  "alpha": 0.25,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "budget_s": 0.025,
+  "timed_budget_scope": "sampling only, then up to eight energy-ranked states reconstructed; classical budget includes reconstruction",
+  "penalty_control": "unbiased S with positive-alpha penalty; original-v1 geometry and reconstruction unchanged"
+}

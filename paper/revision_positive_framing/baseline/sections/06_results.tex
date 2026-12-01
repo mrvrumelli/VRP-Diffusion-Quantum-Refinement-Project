@@ -1,0 +1,265 @@
+\section{Results}
+\label{sec:results}
+\subsection{RQ1: better average ranking does not resolve argmin regret}
+The independent equation audit passes 36 exhaustive check configurations,
+including assignment and slack constants, binding/nonbinding capacities,
+empty fixed sets, zero demands, probability/confidence modes and separate
+three-customer reorder checks. On development, every minimized-slack
+assignment energy is additionally checked against an independently
+expanded formula. These checks validate the implemented energy on the
+tested cases; they do not validate it as a routing-cost surrogate.
+
+Table~\ref{tab:fidelity} shows graph-weighted fidelity on 24 graphs and 96
+frozen exchanges. Spearman and Kendall correlations increase for the
+selected bias, but the graph-mean regret difference is $-0.0137$ cost units
+with interval $[-0.0322,0.0021]$. The subproblem-weighted Spearman means,
+which weight the 84 defined correlations rather than graphs equally,
+are 0.374 and 0.418. Thus the abstract's descriptive means and the table's
+graph-weighted means use explicitly different denominators.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Development fidelity: 96 exchanges from 24 graphs, exact feasible
+assignment enumeration, no stochastic solver. Each graph receives equal
+weight; missing constant-vector correlations are excluded within graph.
+Differences are positive bias minus zero, with 95\% graph-bootstrap
+intervals. Hit/recall differences are percentage points. These are
+post-selection exploratory effects.}
+\label{tab:fidelity}
+\papertable{fidelity}
+\end{table}
+
+Energy-minimum routing regret improves in nine subproblems, worsens in
+five and is unchanged in 82. Exact reconstructed-reference hits increase
+from 45 to 51 of 96; their difference interval includes zero. Top-four
+recall increases, suggesting that a useful assignment can be present
+without being ranked first. This does not establish a deployable
+improvement, because reconstructing and reranking several candidates
+adds classical work.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=.96\linewidth]{worked_exchange.pdf}
+\caption{Hand-selected development counterexample, not a representative
+success: graph \texttt{cvrp100\_15783}, neighborhood \texttt{\#3} from the
+frozen s7799 panel. Circled customers are movable; other plotted customers
+retain membership. The heatmap is fixed $P$, and the coefficient panel
+shows bias-only assignment increments, excluding penalty widening.
+The 32 feasible assignments are enumerated, with no solver seed. The
+biased argmin is reconstructed before strict incumbent acceptance; full
+customer IDs, assignments, costs and capacity are in the figure manifest.}
+\label{fig:worked}
+\end{figure}
+\begin{figure}[tbp]
+\centering\includegraphics[width=.96\linewidth]{energy_counterexample.pdf}
+\caption{Energy versus reconstructed two-route length for the same selected
+development counterexample as Fig.~\ref{fig:worked}; 32 feasible assignments
+per panel, no stochastic solver. Lower is better on both axes. Bias changes
+the energy ranking, while reconstructed costs depend on shared deterministic
+nearest-neighbor/2-opt ordering. Energies from differently biased objectives
+are not directly comparable routing improvements.}
+\label{fig:fidelity}
+\end{figure}
+For this selected case, the incumbent affected-route cost is 1.192546.
+The unbiased energy minimum reconstructs to 1.025988, the enumerated
+reference, whereas the biased minimum reconstructs to 1.342559.
+Strict incumbent retention rejects the biased candidate. This is an
+objective-to-route disagreement, not an annealer failing to find the
+energy minimum.
+
+\subsection{RQ2: controls and proposal ranking}
+Table~\ref{tab:priors} compares actual diffusion with each control on
+identical neighborhoods and five SA seeds. All pooled fixed-read cost
+intervals include zero. In particular, actual diffusion minus the
+distribution-matched geometric prior is $-0.000016$, with interval
+$[-0.004183,0.004497]$. This does not resolve learned information beyond
+geometry under this test. Flat and no-bias controls coincide in routing
+outcomes, as expected from the constant-offset calculation. The
+penalty-only control likewise prevents interpreting a generic penalty
+change as demonstrated learned-information benefit. An oracle matrix is
+not automatically the best surrogate guide: matching one reference
+partition does not directly optimize reconstruction cost.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Development prior controls: 96 frozen neighborhoods, 24 graphs,
+five seeds, eight reads of 32 SA sweeps. Negative differences favor actual
+diffusion, in local reconstructed cost units after incumbent retention.
+Each graph is averaged before 95\% bootstrap intervals. The selected
+positive alpha is 0.25; oracle membership is diagnostic only.}
+\label{tab:priors}\papertable{priors}
+\end{table}
+
+Table~\ref{tab:first} reports the first-round selector factorial without
+adaptive changes. Affinity-margin ranking has a larger descriptive
+retained gain on this frozen development pool. Overlapping individual-arm
+intervals are not a paired test of selector superiority, and this selected
+pool does not characterize every possible exchange.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Frozen first-round development factorial. The two rankings select
+from the same four-candidate-per-graph archive subset and match proposal
+counts and movable-size strata. There are 24 graphs and five SA seeds;
+negative retained local cost change is improvement. Intervals average
+within graph first. These outcomes are distinct from adaptive full loops.}
+\label{tab:first}\papertable{first_round}
+\end{table}
+
+On fresh adaptive loops, affinity-margin ranking is worse than matched
+random ranking in the observed gap contrasts: guided minus random is
+$0.812$ percentage points at alpha zero, interval $[0.400,1.225]$, and
+$0.677$ at alpha 0.25, interval $[0.266,1.083]$. These are exploratory
+comparisons from the frozen secondary arms, without multiplicity
+adjustment. They contradict a blanket assertion that this guided ranking
+improves full-loop routing. They do not contradict every possible use of
+uncertainty, because the eligible pool, ranking score and later adaptive
+states define the tested selection mechanism.
+
+\subsection{RQ3: independent final-cost comparison}
+Table~\ref{tab:primary} gives the primary effect. The pooled paired
+heuristic-reference gap difference is $-0.131$ percentage points, interval
+$[-0.321,0.032]$. The paired absolute-cost difference is $-0.01254$,
+interval $[-0.02851,0.00131]$. Every per-size cost and gap interval includes
+zero. Of the 96 graph-averaged comparisons, 38 favor positive bias, 30
+favor zero bias and 28 are unchanged within the recorded tolerance.
+The standardized paired gap effect is $-0.149$. Neither endpoint supports
+a reliable improvement claim; none establishes equivalence.
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Fresh primary contrast, guided SA alpha 0.25 minus guided SA alpha
+zero. Five solver seeds are averaged within each graph. Pooled bootstrap
+sampling preserves the three size strata; per-size intervals use 32
+independent graphs. Cost units are continuous Euclidean route length;
+gap differences are percentage points relative to one fixed heuristic
+reference per graph.}
+\label{tab:primary}\papertable{primary}
+\end{table}
+\begin{figure}[tbp]
+\centering\includegraphics[width=.78\linewidth]{primary_paired_ci.pdf}
+\caption{Fresh primary gap difference by customer count, 32 independent
+graphs per size and five solver seeds averaged within graph. Error bars
+are 95\% graph-bootstrap intervals; negative favors alpha 0.25. All three
+intervals contain the zero-effect reference. Source: canonical recovered
+graph rows and the primary confidence-interval table.}
+\label{fig:primary}
+\end{figure}
+
+Table~\ref{tab:main} reports every frozen fresh arm, including absolute
+cost and observed total time. All 2,880 final solutions are feasible;
+incumbent retention makes this compatible with infeasible raw samples.
+The biased guided arm improves the initial graph-mean cost on 89 graphs,
+but improving a weak starting solution is different from outperforming
+its unbiased control or a direct classical solver.
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Fresh 96-graph panel, five solver seeds per refinement arm.
+Metrics first average solver repeats within graph. ``Improved'' counts
+graph means strictly below their neural starting cost, not bias wins.
+Total neural-arm time includes the cached prior, construction and complete
+refinement; loading/warm-up are excluded. Direct PyVRP uses one seed at
+each requested budget and is rescored against the same per-graph
+heuristic references. All final refinement solutions are feasible.}
+\label{tab:main}\papertable{fresh_main}
+\end{table}
+
+Biased guided SA is worse than five-start guided classical search by
+$0.505$ gap percentage points, exploratory interval $[0.255,0.766]$,
+while using $0.242$\,s less mean total time. Adding biased SA before
+classical polishing changes gap by $-0.113$ points relative to classical
+alone, interval $[-0.287,0.046]$. Its absolute-cost interval is negative,
+but the gap interval is unresolved and comparisons are multiple and
+exploratory. Selecting only the favorable endpoint would misrepresent
+this secondary evidence.
+
+Direct PyVRP at a requested 3\,s budget has mean cost 10.806 and observed
+time 3.042\,s, compared with 12.756 and 3.398\,s for biased guided SA
+including neural inference. It dominates that arm on observed mean
+quality and elapsed time. Even the 1\,s requested direct arm achieves
+much lower cost. The learned pipeline is not practically competitive
+with this direct classical solver at these tested budgets. This conclusion
+is about measured means, not a dedicated-machine speed ratio or global
+optimality certificate.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{quality_time_frontier.pdf}
+\caption{Observed mean quality/time frontier on 96 fresh graphs. Neural
+points average five solver seeds per graph and include prior inference,
+construction and refinement; the inset resolves clustered refinement
+arms. Direct PyVRP has one seed at each of two requested budgets. Gap is
+relative to the best of those direct runs, not a certified optimum.
+Reference generation partly overlapped development controls; this plot
+is not an isolated hardware benchmark.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Repair, rescoring and coefficient resources}
+Table~\ref{tab:repair} separates assignment feasibility from full QUBO
+slack feasibility. In the positive-bias fixed-read control, approximately
+54.0\% of sampled assignment prefixes are capacity-feasible, but only
+23.2\% of full states satisfy the slack equalities. About 80.8\% of
+retained samples yield a feasible assignment after repair. A failed sample
+does not make the final solution infeasible: the incumbent remains
+available and every accepted route set is independently validated.
+
+The mean conditional gain from rescoring the reconstructed samples is
+larger than the mean conditional raw-to-repaired gain in these diagnostics.
+The conditions and denominators differ when a lowest-energy or raw
+feasible candidate is missing, so these are not additive causal effects.
+All-sample reconstruction and top-four energy filtering are compared on
+the same already reconstructed states. An implementation reconstructing
+only four states would have a different practical budget. The final
+pipeline therefore cannot be described as simply accepting a QUBO
+ground state.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Development fixed-read stage diagnostics: 96 neighborhoods,
+24 graphs, five seeds, eight samples per run (3,840 samples per arm).
+Sample rates and conditional cost gains are averaged within graph.
+Rescoring compares the repaired lowest-energy sample with the best
+reconstructed sample; raw-to-repaired gain requires a raw feasible
+candidate. Missing quantities are excluded rather than filled with zero.
+Incumbent retention and final graph feasibility are separate stages.}
+\label{tab:repair}\papertable{repair}
+\end{table}
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{repair_contribution.pdf}
+\caption{Development repair diagnostics, 24 graphs and 96 frozen
+neighborhoods, five seeds and eight SA reads. Left: full-state, assignment
+and post-repair sample feasibility. Right: conditional local-cost gains,
+whose differing eligible subsets prevent an additive attribution.
+Final graph incumbents are always feasible. Source: stage diagnostic rows.}
+\label{fig:repair}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Logical resources for the 96 frozen development exchanges at
+alpha 0.25, 32 neighborhoods per size. Density counts nonzero upper-triangle
+quadratic terms. The last column is a hypothetical coverage restriction
+under the historical 16-qubit cutoff, not new QAOA execution.}
+\label{tab:resources}\papertable{resources}
+\end{table}
+
+Table~\ref{tab:resources} shows that a small movable set does not imply the
+same logical bit count after slack. Some of these development problems
+exceed 16 bits, particularly at N100. Appendix~\ref{app:calibration}
+reports prior calibration; N100's mean score exceeds the reference
+membership prevalence substantially. These measurements do not show that
+calibration alone causes the routing failure, but they limit interpreting
+the scores as calibrated co-membership likelihoods.
+
+\subsection{RQ4: historical quantum simulations, not a new quantum test}
+The new panel has no SQA or QAOA arm. The archived reserved experiment
+used alpha zero, depth-one statevector QAOA and a 16-qubit cutoff, with
+the same retained-state decoding rule as its uniform-random control.
+Its pooled QAOA-minus-random gap contrast is $-0.34$ points with the
+archived interval $[-0.76,0.02]$; QAOA-minus-exact-local is $0.09$ with
+$[-0.18,0.35]$. Neither resolves an advantage. The additional archived
+SQA comparison is also unfavorable to SQA on its fixed exchange panel
+(Appendix~\ref{app:quantum}). These results address simulator behavior
+under historical protocols, not positive-alpha quantum performance on
+the fresh panel. They provide no physical finite-shot timing or quantum
+speedup evidence.

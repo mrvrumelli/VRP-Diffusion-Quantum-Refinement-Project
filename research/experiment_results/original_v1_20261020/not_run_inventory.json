@@ -1,0 +1,42 @@
+[
+  {
+    "item": "new_statevector_QAOA",
+    "status": "NOT_RUN",
+    "reason": "Secondary diagnostic; original archived outcomes audited, new low-budget classical primary prioritized. No hardware execution or simulator speedup inferred."
+  },
+  {
+    "item": "new_SQA",
+    "status": "NOT_RUN",
+    "reason": "Secondary diagnostic; no new simulated-annealing quantum surrogate run in this package."
+  },
+  {
+    "item": "supervised_nondiffusion_prior",
+    "status": "OPTIONAL_NOT_RUN",
+    "reason": "No MatrixPredictor/supervised checkpoint identified in outputs/train by name; comparison script retrains from scratch, which was not undertaken."
+  },
+  {
+    "item": "new_reorder_solver_matrix",
+    "status": "NOT_RUN",
+    "reason": "Exchange is the primary task. Reorder math and 24-permutation membership-proxy diagnostic completed; archived exact/restarted refinement rows audited."
+  },
+  {
+    "item": "fresh_OOD_or_CVRPLIB",
+    "status": "NOT_RUN",
+    "reason": "Primary fresh panel uses the registered uniform distribution; additional independent benchmark panel and protocol require a separate resource allocation."
+  },
+  {
+    "item": "training_seed_uncertainty_and_cost",
+    "status": "NOT_RUN",
+    "reason": "Frozen archived checkpoint per size used; no retraining or full historical training-runtime reconstruction."
+  },
+  {
+    "item": "isolated_model_loading_latency",
+    "status": "NOT_MEASURED",
+    "reason": "Overall inference accounting includes loading/warm-up/I/O; per-instance synchronized inference measured, pure loading not isolated."
+  },
+  {
+    "item": "proposed_v2",
+    "status": "NOT_RUN",
+    "reason": "Optional new formulation not introduced; original-v1 preserved."
+  }
+]

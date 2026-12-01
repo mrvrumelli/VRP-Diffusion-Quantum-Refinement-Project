@@ -1,0 +1,44 @@
+[
+  {
+    "size": "20",
+    "kind": "policy",
+    "path": "outputs/policy/policy_reinforce_s7799_n20_heldout_cuda_20260828T081136097007Z/checkpoints/best.pt",
+    "expected": "6b2a840c897f4c8d55b368005c918bd4616ad030a5b9357f946efd034a308877",
+    "actual": "6b2a840c897f4c8d55b368005c918bd4616ad030a5b9357f946efd034a308877"
+  },
+  {
+    "size": "20",
+    "kind": "prior",
+    "path": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n20_cuda_20260816T145222731562Z/checkpoints/best.pt",
+    "expected": "6ff75ed0ae7c4d2981ab41440b9dd5787d83ab18ae9ad712987bbd9941f02b0c",
+    "actual": "6ff75ed0ae7c4d2981ab41440b9dd5787d83ab18ae9ad712987bbd9941f02b0c"
+  },
+  {
+    "size": "50",
+    "kind": "policy",
+    "path": "outputs/policy/policy_reinforce_s7799_n50_heldout_cuda_20260828T082044076031Z/checkpoints/best.pt",
+    "expected": "fd254a1300b444b4f9eeee40dca02967a4feb5eefbfcc902fff75a0cedade233",
+    "actual": "fd254a1300b444b4f9eeee40dca02967a4feb5eefbfcc902fff75a0cedade233"
+  },
+  {
+    "size": "50",
+    "kind": "prior",
+    "path": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n50_cuda_20260816T150806474465Z/checkpoints/best.pt",
+    "expected": "b0a37f8e513248280586efa0f64f0a5c4108f94f592e8e5d3cedc6b20e425626",
+    "actual": "b0a37f8e513248280586efa0f64f0a5c4108f94f592e8e5d3cedc6b20e425626"
+  },
+  {
+    "size": "100",
+    "kind": "policy",
+    "path": "outputs/policy/policy_reinforce_s7799_n100_starts16_cuda_20260924T165104398879Z/checkpoints/best.pt",
+    "expected": "03dc96e6cd1fa0fa4704bcaa406548acb895f430002a952060998be1bd8333ce",
+    "actual": "03dc96e6cd1fa0fa4704bcaa406548acb895f430002a952060998be1bd8333ce"
+  },
+  {
+    "size": "100",
+    "kind": "prior",
+    "path": "outputs/train/diffusion_denoiser_s7799_stochastic_persize_n100_cuda_20260816T152405895038Z/checkpoints/best.pt",
+    "expected": "83356d0b4bc09ed56002c8da591ab529334e9f533088460fca2b7728b1d8e688",
+    "actual": "83356d0b4bc09ed56002c8da591ab529334e9f533088460fca2b7728b1d8e688"
+  }
+]

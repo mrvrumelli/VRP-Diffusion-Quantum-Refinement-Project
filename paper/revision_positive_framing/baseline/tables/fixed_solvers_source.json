@@ -1,0 +1,74 @@
+[
+  {
+    "method": "Classical, one start",
+    "graphs": 24,
+    "runs": 480,
+    "hit_fraction": 0.78125,
+    "retained_excess": 0.02944280540224715,
+    "observed_seconds": 0.021255022917648598,
+    "sample_or_start_count": 1.0
+  },
+  {
+    "method": "Classical, five starts",
+    "graphs": 24,
+    "runs": 480,
+    "hit_fraction": 0.9020833333333332,
+    "retained_excess": 0.008432042373589197,
+    "observed_seconds": 0.09400839833385059,
+    "sample_or_start_count": 5.0
+  },
+  {
+    "method": "SA, alpha zero",
+    "graphs": 24,
+    "runs": 480,
+    "hit_fraction": 0.5104166666666666,
+    "retained_excess": 0.04612414792097704,
+    "observed_seconds": 0.05419621854046757,
+    "sample_or_start_count": 8.0
+  },
+  {
+    "method": "SA, positive alpha",
+    "graphs": 24,
+    "runs": 480,
+    "hit_fraction": 0.5499999999999999,
+    "retained_excess": 0.044543691161539924,
+    "observed_seconds": 0.05611792062494109,
+    "sample_or_start_count": 8.0
+  },
+  {
+    "method": "Uniform, eight samples",
+    "graphs": 24,
+    "runs": 480,
+    "hit_fraction": 0.6479166666666667,
+    "retained_excess": 0.04004943998333213,
+    "observed_seconds": 0.03048048375064051,
+    "sample_or_start_count": 8.0
+  },
+  {
+    "method": "SA, 25 ms sampling",
+    "graphs": 24,
+    "runs": 480,
+    "hit_fraction": 0.4916666666666667,
+    "retained_excess": 0.043762520907152026,
+    "observed_seconds": 0.07572559104076694,
+    "sample_or_start_count": 7.979166666666667
+  },
+  {
+    "method": "Uniform, 25 ms sampling",
+    "graphs": 24,
+    "runs": 480,
+    "hit_fraction": 0.5333333333333333,
+    "retained_excess": 0.04516413542866365,
+    "observed_seconds": 0.07076717708508416,
+    "sample_or_start_count": 8.0
+  },
+  {
+    "method": "Classical, 25 ms search",
+    "graphs": 24,
+    "runs": 480,
+    "hit_fraction": 0.8145833333333332,
+    "retained_excess": 0.022888052073605752,
+    "observed_seconds": 0.048908430626094436,
+    "sample_or_start_count": 10.891666666666666
+  }
+]
